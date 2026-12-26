@@ -1,0 +1,374 @@
+{
+  "root": ".",
+  "generated_at": "2026-12-26T09:50:34Z",
+  "checks": {
+    "passed": true,
+    "page_count": 7,
+    "asset_count": 18,
+    "nested_prefix_violations": 0,
+    "missing_files": 0,
+    "unreferenced_assets": 0,
+    "inline_data_uris": 0
+  },
+  "pages": [
+    {
+      "file": "index.html",
+      "bytes": 42834,
+      "local_refs": [
+        "assets/client/app-decorative.webp",
+        "assets/client/app-injection.webp",
+        "assets/client/app-masterbatch.webp",
+        "assets/client/app-ps-sheet.webp",
+        "assets/client/app-xps.webp",
+        "assets/client/favicon.svg",
+        "assets/client/intro-loop.mp4",
+        "assets/client/intro-loop.webm",
+        "assets/client/intro-poster.webp",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "file": "urunler.html",
+      "bytes": 25616,
+      "local_refs": [
+        "assets/client/favicon.svg",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "assets/client/rgpps-black.webp",
+        "assets/client/rgpps-crystal.webp",
+        "assets/client/rgpps-honey.webp",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "file": "uygulamalar.html",
+      "bytes": 37150,
+      "local_refs": [
+        "assets/client/favicon.svg",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "file": "kalite-laboratuvar.html",
+      "bytes": 62280,
+      "local_refs": [
+        "assets/client/favicon.svg",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "file": "surdurulebilirlik.html",
+      "bytes": 42360,
+      "local_refs": [
+        "assets/client/favicon.svg",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "file": "hakkimizda-iletisim.html",
+      "bytes": 23990,
+      "local_refs": [
+        "assets/client/favicon.svg",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "file": "spa.html",
+      "bytes": 177791,
+      "local_refs": [
+        "assets/client/app-decorative.webp",
+        "assets/client/app-injection.webp",
+        "assets/client/app-masterbatch.webp",
+        "assets/client/app-ps-sheet.webp",
+        "assets/client/app-xps.webp",
+        "assets/client/favicon.svg",
+        "assets/client/intro-loop.mp4",
+        "assets/client/intro-loop.webm",
+        "assets/client/intro-poster.webp",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "assets/client/rgpps-black.webp",
+        "assets/client/rgpps-crystal.webp",
+        "assets/client/rgpps-honey.webp",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/client/app-decorative.webp",
+      "mime": "image/webp",
+      "bytes": 13746,
+      "sha256": "b878d0499750ac77760437461825021fa97ba948e4cb4caa967b6314792572d9",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/app-injection.webp",
+      "mime": "image/webp",
+      "bytes": 40424,
+      "sha256": "405983f9485a5beb10aac4da9b7d2ed34fffe10d467a228bd5bd195bb2205763",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/app-masterbatch.webp",
+      "mime": "image/webp",
+      "bytes": 131820,
+      "sha256": "c743fc739e8641742b514191799d556f75c86769c14baca75c31b914e07e1939",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/app-ps-sheet.webp",
+      "mime": "image/webp",
+      "bytes": 11400,
+      "sha256": "c06605a7e7274475137632e1ff410f8c840a4cd6c249ddaf9dbfdf7c6cc1d8ad",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/app-xps.webp",
+      "mime": "image/webp",
+      "bytes": 41748,
+      "sha256": "1b930946666bb65cb00859f49130a7b646b5caa1fe4bb4bee8925825bbfed77c",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/favicon.svg",
+      "mime": "image/svg+xml",
+      "bytes": 1049,
+      "sha256": "ff50f9a84f0ff3f69fde202c03422b914d4019a7dba3e9188cc8143c0596b8c9",
+      "referenced_by": [
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "spa.html",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "path": "assets/client/fonts/Outfit.woff2",
+      "mime": "font/woff2",
+      "bytes": 45148,
+      "sha256": "3f66efa4188b387e23fd7fae64c29132608b36c866d87c01d7681f3b7042efad",
+      "referenced_by": [
+        "reprovon.css"
+      ]
+    },
+    {
+      "path": "assets/client/intro-loop.mp4",
+      "mime": "video/mp4",
+      "bytes": 1705856,
+      "sha256": "303db97e9bb9b631251e1ade590a9589a15312644a0f223423e0a0194432667d",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/intro-loop.webm",
+      "mime": "video/webm",
+      "bytes": 1560379,
+      "sha256": "acd49bba302f5a8683119bcaa95e595ee9c15974e7cef131da7448be560a7e24",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/intro-poster.webp",
+      "mime": "image/webp",
+      "bytes": 62368,
+      "sha256": "93d487e875e940862345a1b7f6e9f727b152689ab2e34d9f30265d6aed9355c8",
+      "referenced_by": [
+        "index.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/logo-dark-bg.svg",
+      "mime": "image/svg+xml",
+      "bytes": 5144,
+      "sha256": "f7efd9785c4ee8c80aa80ecd5d0f99fc4642ce7ab7ba0b0d2c9fe6666573f1ca",
+      "referenced_by": [
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "spa.html",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "path": "assets/client/logo-light-bg.svg",
+      "mime": "image/svg+xml",
+      "bytes": 5144,
+      "sha256": "3d91ffc87c0876db8a665544ce8031b4dfec9b19dc7c4d61fea6941943d0e9fb",
+      "referenced_by": [
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "spa.html",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "path": "assets/client/rgpps-black.webp",
+      "mime": "image/webp",
+      "bytes": 28022,
+      "sha256": "4e23a3e6f9b6815b2ac14f6d18d320bd3588e66df0989cfa87723c0cfbb1783b",
+      "referenced_by": [
+        "spa.html",
+        "urunler.html"
+      ]
+    },
+    {
+      "path": "assets/client/rgpps-crystal.webp",
+      "mime": "image/webp",
+      "bytes": 29366,
+      "sha256": "6f532b80c5d69ea2b009809b5db14758a9da83eb29f1210ae8009921ac051ee2",
+      "referenced_by": [
+        "spa.html",
+        "urunler.html"
+      ]
+    },
+    {
+      "path": "assets/client/rgpps-honey.webp",
+      "mime": "image/webp",
+      "bytes": 26922,
+      "sha256": "42579fade6c06b17c4f1a1421e89c7130bbe7c2e0e3229cd5ef18e607cbe4a0c",
+      "referenced_by": [
+        "spa.html",
+        "urunler.html"
+      ]
+    },
+    {
+      "path": "docs/REPROVON-rGPPS-TDS.pdf",
+      "mime": "application/pdf",
+      "bytes": 43286,
+      "sha256": "f23ca96fa8757a6c2f539d252ba0935fe24686b8e05b8115b335446ea95be0e2",
+      "referenced_by": [
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "spa.html",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "path": "reprovon.css",
+      "mime": "text/css",
+      "bytes": 52234,
+      "sha256": "ea15eb80735e5572386d58daf1519487f946d7ed7b92ce48fc9176a05fff7c64",
+      "referenced_by": [
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "spa.html",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "path": "reprovon.js",
+      "mime": "text/javascript",
+      "bytes": 29234,
+      "sha256": "d06de7297b1110a21d14195abcc41e70b0d0ad238a7ee36c9176849d30398efe",
+      "referenced_by": [
+        "hakkimizda-iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "spa.html",
+        "surdurulebilirlik.html",
+        "urunler.html",
+        "uygulamalar.html"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sürdürülebilirlik · REPROVON</title>
+<meta name="description" content="Sürdürülebilirlik beyanı, yıllık 80.000 kg CO₂e karbon azaltımı, çevre, atık yönetimi ve İSG politikalarımız.">
+<link rel="icon" type="image/svg+xml" href="assets/client/favicon.svg">
+<script>
+(function () {
+  try {
+    var s = localStorage.getItem('reprovon-theme') || 'auto';
+    var m = (s === 'light' || s === 'dark') ? s : 'auto';
+    var t = m === 'auto' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : m;
+    document.documentElement.dataset.themeMode = m;
+    document.documentElement.dataset.theme = t;
+  } catch (e) {
+    document.documentElement.dataset.themeMode = 'auto';
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+</script>
+<link rel="stylesheet" href="reprovon.css">
+<script defer src="reprovon.js"></script>
+</head>
+<body data-page="surdurulebilirlik" data-title-tr="Sürdürülebilirlik · REPROVON" data-title-en="Sustainability · REPROVON">
+<a class="skip-link" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand-logo" href="index.html" aria-label="REPROVON Ana Sayfa" data-aria-tr="REPROVON Ana Sayfa" data-aria-en="REPROVON Home">
+      <img id="navLogoImg" src="assets/client/logo-light-bg.svg" data-logo-light="assets/client/logo-light-bg.svg" data-logo-dark="assets/client/logo-dark-bg.svg" alt="REPROVON" width="150" height="25">
+    </a>
+    <nav class="desktop-nav" aria-label="Ana menü" data-aria-tr="Ana menü" data-aria-en="Main navigation">
+      <a class="nav-link" href="urunler.html" data-nav-slug="urunler" data-tr="Ürünler" data-en="Products">Ürünler</a>
+      <a class="nav-link" href="uygulamalar.html" data-nav-slug="uygulamalar" data-tr="Uygulama Alanları" data-en="Applications">Uygulama Alanları</a>
+      <a class="nav-link" href="kalite-laboratuvar.html" data-nav-slug="kalite-laboratuvar" data-tr="Kalite &amp; Laboratuvar" data-en="Quality &amp; Lab">Kalite &amp; Laboratuvar</a>
+      <a class="nav-link is-active" href="surdurulebilirlik.html" aria-current="page" data-nav-slug="surdurulebilirlik" data-tr="Sürdürülebilirlik" data-en="Sustainability">Sürdürülebilirlik</a>
+      <a class="nav-link" href="hakkimizda-iletisim.html" data-nav-slug="hakkimizda-iletisim" data-tr="Hakkımızda &amp; İletişim" data-en="About &amp; Contact">Hakkımızda &amp; İletişim</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="lang-toggle" id="langToggle" aria-pressed="false" aria-label="Switch language to English">
+        <span class="lang-toggle__opt is-current" data-lang-opt="tr">TR</span>
+        <span class="lang-toggle__sep" aria-hidden="true">|</span>
+        <span class="lang-toggle__opt" data-lang-opt="en">EN</span>
+      </button>
+      <a class="btn btn--primary btn--sm header-cta" href="hakkimizda-iletisim.html#numune-talep" data-tr="Numune &amp; Teklif" data-en="Sample &amp; Quote">Numune &amp; Teklif</a>
+      <div class="theme-control">
+        <button type="button" class="theme-icon-btn" id="themeMenuBtn" data-mode="auto" aria-expanded="false" aria-controls="themeMenu" aria-haspopup="menu" aria-label="Görünüm modu: Otomatik">
+          <svg class="ico-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+          <svg class="ico-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="ico-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="theme-popover" id="themeMenu" role="menu" hidden>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="true" data-theme-choice="auto">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+            <span data-tr="Otomatik" data-en="Auto">Otomatik</span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="light">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <span data-tr="Gündüz" data-en="Day">Gündüz</span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-choice="dark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span data-tr="Gece" data-en="Night">Gece</span>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menüyü aç">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobileDrawer" hidden>
+  <ul class="mobile-drawer__list">
+    <li><a class="mobile-drawer__link" href="urunler.html" data-nav-slug="urunler"><span data-tr="Ürünler" data-en="Products">Ürünler</span><span aria-hidden="true">→</span></a></li>
+    <li><a class="mobile-drawer__link" href="uygulamalar.html" data-nav-slug="uygulamalar"><span data-tr="Uygulama Alanları" data-en="Applications">Uygulama Alanları</span><span aria-hidden="true">→</span></a></li>
+    <li><a class="mobile-drawer__link" href="kalite-laboratuvar.html" data-nav-slug="kalite-laboratuvar"><span data-tr="Kalite &amp; Laboratuvar" data-en="Quality &amp; Lab">Kalite &amp; Laboratuvar</span><span aria-hidden="true">→</span></a></li>
+    <li><a class="mobile-drawer__link is-active" href="surdurulebilirlik.html" aria-current="page" data-nav-slug="surdurulebilirlik"><span data-tr="Sürdürülebilirlik" data-en="Sustainability">Sürdürülebilirlik</span><span aria-hidden="true">→</span></a></li>
+    <li><a class="mobile-drawer__link" href="hakkimizda-iletisim.html" data-nav-slug="hakkimizda-iletisim"><span data-tr="Hakkımızda &amp; İletişim" data-en="About &amp; Contact">Hakkımızda &amp; İletişim</span><span aria-hidden="true">→</span></a></li>
+  </ul>
+  <div class="mobile-drawer__actions">
+    <a class="btn btn--primary" href="hakkimizda-iletisim.html#numune-talep" data-tr="Numune &amp; Teklif" data-en="Sample &amp; Quote">Numune &amp; Teklif</a>
+    <button type="button" class="lang-toggle" aria-pressed="false" aria-label="Switch language to English">
+      <span class="lang-toggle__opt is-current" data-lang-opt="tr">TR</span>
+      <span class="lang-toggle__sep" aria-hidden="true">|</span>
+      <span class="lang-toggle__opt" data-lang-opt="en">EN</span>
+    </button>
+  </div>
+</div>
+<main id="main">
+  <section class="page-opener" aria-labelledby="page-h1">
+    <div class="wrap">
+      <span class="eyebrow" data-tr="SÜRDÜRÜLEBİLİRLİK · EN 15343, REACH &amp; İSG" data-en="SUSTAINABILITY · EN 15343, REACH &amp; OHS">SÜRDÜRÜLEBİLİRLİK · EN 15343, REACH &amp; İSG</span>
+      <h1 id="page-h1" data-tr="Sürdürülebilirlik beyanı, çevre, atık yönetimi ve İSG politikaları" data-en="Sustainability statement, environmental, waste, and OHS policies">Sürdürülebilirlik beyanı, çevre, atık yönetimi ve İSG politikaları</h1>
+      <p class="lead" data-tr="EPS geri kazanımı, EN 15343 ve REACH izlenebilirliği, yıllık 80.000&nbsp;kg CO₂e karbon tasarrufu ve kurumsal politikalarımız." data-en="Our EPS recovery approach, EN 15343 &amp; REACH traceability, 80,000&nbsp;kg CO₂e annual carbon savings, and corporate policies.">EPS geri kazanımı, EN 15343 ve REACH izlenebilirliği, yıllık 80.000&nbsp;kg CO₂e karbon tasarrufu ve kurumsal politikalarımız.</p>
+      <div class="btn-row mt-24">
+        <a class="btn btn--primary" href="hakkimizda-iletisim.html#numune-talep" data-tr="Numune &amp; Teklif Al" data-en="Request Sample &amp; Quote">Numune &amp; Teklif Al</a>
+        <a class="btn btn--outline" href="docs/REPROVON-rGPPS-TDS.pdf" target="_blank" rel="noopener" data-tr="TDS İndir (PDF)" data-en="Download TDS (PDF)">TDS İndir (PDF)</a>
+      </div>
+    </div>
+  </section>
+  <div class="jumpnav-bar">
+  <nav class="wrap page-jumpnav" aria-label="Sayfa içi bağlantılar" data-aria-tr="Sayfa içi bağlantılar" data-aria-en="On this page">
+    <a class="jumpnav-link" href="#surdurulebilirlik-beyani" data-tr="Sürdürülebilirlik Beyanı →" data-en="Statement →">Sürdürülebilirlik Beyanı →</a>
+    <a class="jumpnav-link" href="#karbon-ayak-izi" data-tr="Karbon Azaltımı →" data-en="Carbon Savings →">Karbon Azaltımı →</a>
+    <a class="jumpnav-link" href="#cevre-politikasi" data-tr="Çevre Politikası →" data-en="Environmental Policy →">Çevre Politikası →</a>
+    <a class="jumpnav-link" href="#atik-yonetimi" data-tr="Atık Yönetimi →" data-en="Waste Policy →">Atık Yönetimi →</a>
+    <a class="jumpnav-link" href="#isg-politikasi" data-tr="İSG Politikası →" data-en="OHS Policy →">İSG Politikası →</a>
+  </nav>
+  </div>
+
+  <section class="section" id="surdurulebilirlik-beyani" aria-labelledby="beyan-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-tr="SÜRDÜRÜLEBİLİRLİK BEYANIMIZ" data-en="SUSTAINABILITY STATEMENT">SÜRDÜRÜLEBİLİRLİK BEYANIMIZ</span>
+        <h2 id="beyan-h" data-tr="Döngüyü Kapatıyor, Geleceği Kazanıyoruz" data-en="Closing the Loop, Winning the Future">Döngüyü Kapatıyor, Geleceği Kazanıyoruz</h2>
+        <p data-tr="Sürdürülebilirliğin yalnızca çevresel bir sorumluluk değil, aynı zamanda modern sanayi için en akılcı üretim stratejisi olduğuna inanıyoruz. Genleştirilmiş polistiren (EPS) atıklarını ileri geri dönüşüm teknolojileriyle yeniden ekonomiye kazandırarak hem doğal kaynakları koruyor hem de iş ortaklarımıza rekabetçi bir üretim altyapısı sunuyoruz." data-en="We believe that sustainability is not merely an environmental responsibility, but the smartest manufacturing strategy for modern industry. By recovering expanded polystyrene (EPS) waste through advanced recycling technologies and reintegrating it into the economy, we protect natural resources while providing our partners with a competitive production advantage.">Sürdürülebilirliğin yalnızca çevresel bir sorumluluk değil, aynı zamanda modern sanayi için en akılcı üretim stratejisi olduğuna inanıyoruz. Genleştirilmiş polistiren (EPS) atıklarını ileri geri dönüşüm teknolojileriyle yeniden ekonomiye kazandırarak hem doğal kaynakları koruyor hem de iş ortaklarımıza rekabetçi bir üretim altyapısı sunuyoruz.</p>
+        <div class="meta-tags">
+          <span class="meta-tag" data-tr="EN 15343 İzlenebilirlik" data-en="EN 15343 Traceability">EN 15343 İzlenebilirlik</span>
+          <span class="meta-tag" data-tr="AB REACH / SVHC" data-en="EU REACH / SVHC">AB REACH / SVHC</span>
+          <span class="meta-tag" data-tr="Her Sevkiyatta CoA &amp; TDS" data-en="CoA &amp; TDS Every Shipment">Her Sevkiyatta CoA &amp; TDS</span>
+        </div>
+      </div>
+
+      <div class="editorial-grid editorial-grid--2">
+        <article class="editorial-block">
+          <span class="editorial-block__num">01</span>
+          <h3 data-tr="Döngüsel Ekonomi" data-en="Circular Economy">Döngüsel Ekonomi</h3>
+          <p data-tr="Hacimli EPS atıklarının doğada veya depolama sahalarında atıl kalmasını önleyerek yüksek saflıkta geri dönüştürülmüş GPPS (rGPPS) granüllere dönüştürüyor; fosil bazlı birincil hammadde kullanımını azaltıyoruz." data-en="We prevent voluminous EPS waste from ending up in landfills or incineration by transforming it into high-purity recycled GPPS (rGPPS) granules, reducing reliance on fossil-based virgin raw materials.">Hacimli EPS atıklarının doğada veya depolama sahalarında atıl kalmasını önleyerek yüksek saflıkta geri dönüştürülmüş GPPS (rGPPS) granüllere dönüştürüyor; fosil bazlı birincil hammadde kullanımını azaltıyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">02</span>
+          <h3 data-tr="Düşük Karbon ve Enerji Tasarrufu" data-en="Lower Carbon &amp; Energy Savings">Düşük Karbon ve Enerji Tasarrufu</h3>
+          <p data-tr="Geri dönüştürülmüş hammadde üretim süreçlerimizle, birincil polistiren üretimine kıyasla yaşam döngüsü sera gazı (CO₂) emisyonlarında ve birincil enerji tüketiminde önemli ölçüde tasarruf sağlıyoruz." data-en="Compared to virgin polystyrene production, our recycling processes deliver substantial reductions in life-cycle greenhouse gas (CO₂) emissions and primary energy demand.">Geri dönüştürülmüş hammadde üretim süreçlerimizle, birincil polistiren üretimine kıyasla yaşam döngüsü sera gazı (CO₂) emisyonlarında ve birincil enerji tüketiminde önemli ölçüde tasarruf sağlıyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">03</span>
+          <h3 data-tr="Şeffaflık ve İzlenebilirlik" data-en="Transparency &amp; Traceability">Şeffaflık ve İzlenebilirlik</h3>
+          <p data-tr="Yeşil aklamaya (greenwashing) yer vermeyen, kanıtlanabilir bir tedarik zinciri sunuyoruz. Üretim süreçlerimizi EN 15343 izlenebilirlik standartları ve AB REACH / SVHC güvenlik kriterleri doğrultusunda yönetiyor; her sevkiyatı Analiz Sertifikası (CoA) ve Teknik Bilgi Föyü (TDS) ile belgeliyoruz." data-en="We maintain a verifiable supply chain free from greenwashing. Our operations align with EN 15343 traceability standards and EU REACH / SVHC safety criteria, supported by Certificates of Analysis (CoA) and Technical Data Sheets (TDS) for every shipment.">Yeşil aklamaya (greenwashing) yer vermeyen, kanıtlanabilir bir tedarik zinciri sunuyoruz. Üretim süreçlerimizi EN 15343 izlenebilirlik standartları ve AB REACH / SVHC güvenlik kriterleri doğrultusunda yönetiyor; her sevkiyatı Analiz Sertifikası (CoA) ve Teknik Bilgi Föyü (TDS) ile belgeliyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">04</span>
+          <h3 data-tr="Sürdürülebilir Maliyet Avantajı" data-en="Sustainable Cost Advantage">Sürdürülebilir Maliyet Avantajı</h3>
+          <p data-tr="Kendi laboratuvar ve Ar-Ge altyapımızla üretim hatlarına özel MFI aralıkları ve renk çözümleri geliştirerek, iş ortaklarımızın hem çevresel hedeflerine ulaşmalarına hem de operasyonel maliyetlerini düşürmelerine doğrudan katkı sağlıyoruz." data-en="Through our in-house laboratory and R&amp;D capabilities, we tailor MFI ranges and color portfolios to specific production lines—helping our partners achieve their environmental targets while optimizing manufacturing costs.">Kendi laboratuvar ve Ar-Ge altyapımızla üretim hatlarına özel MFI aralıkları ve renk çözümleri geliştirerek, iş ortaklarımızın hem çevresel hedeflerine ulaşmalarına hem de operasyonel maliyetlerini düşürmelerine doğrudan katkı sağlıyoruz.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="karbon-ayak-izi" aria-labelledby="impact-h">
+    <div class="wrap carbon-split">
+      <div class="carbon-highlight">
+        <span class="eyebrow" data-tr="KARBON AZALTIMI" data-en="CARBON SAVINGS">KARBON AZALTIMI</span>
+        <p class="carbon-highlight__num" data-kpi-count="single" data-tr="80.000&nbsp;kg CO₂e" data-en="80,000&nbsp;kg CO₂e">80.000&nbsp;kg CO₂e</p>
+        <p class="carbon-highlight__sub" data-tr="Yıllık karbon tasarrufu" data-en="Annual carbon savings">Yıllık karbon tasarrufu</p>
+      </div>
+      <div>
+        <h2 id="impact-h" data-tr="REPROVON ile yıllık 80.000&nbsp;kg CO₂e tasarruf" data-en="80,000&nbsp;kg CO₂e annual savings with REPROVON">REPROVON ile yıllık 80.000&nbsp;kg CO₂e tasarruf</h2>
+        <p class="mt-14 muted-copy" data-tr="REPROVON'un geri dönüşüm odaklı çözümleri, EPS atıklarını yeniden ekonomiye kazandırırken işletmeler için sürdürülebilir üretim seçenekleri oluşturur." data-en="REPROVON's recycling solutions return EPS waste to the economy while creating sustainable production options for industrial manufacturers.">REPROVON'un geri dönüşüm odaklı çözümleri, EPS atıklarını yeniden ekonomiye kazandırırken işletmeler için sürdürülebilir üretim seçenekleri oluşturur.</p>
+        <ul class="kv-list mt-24">
+          <li><span class="kv-list__key" data-tr="Ormanın yıllık karbon tutumu eşdeğeri" data-en="Equivalent annual forest carbon uptake">Ormanın yıllık karbon tutumu eşdeğeri</span><span class="kv-list__val" data-kpi-count="single" data-tr="35.000&nbsp;m²" data-en="35,000&nbsp;m²">35.000&nbsp;m²</span></li>
+          <li><span class="kv-list__key" data-tr="Dünyanın çevresini uçakla turlama eşdeğeri" data-en="Equivalent flights around the world">Dünyanın çevresini uçakla turlama eşdeğeri</span><span class="kv-list__val" data-kpi-count="single">17×</span></li>
+          <li><span class="kv-list__key" data-tr="Fosil yakıt tüketimi karbon salımı eşdeğeri" data-en="Equivalent fossil fuel carbon emissions">Fosil yakıt tüketimi karbon salımı eşdeğeri</span><span class="kv-list__val" data-kpi-count="single" data-tr="28.750&nbsp;L" data-en="28,750&nbsp;L">28.750&nbsp;L</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cevre-politikasi" aria-labelledby="cevre-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-tr="ÇEVRE POLİTİKAMIZ" data-en="ENVIRONMENTAL POLICY">ÇEVRE POLİTİKAMIZ</span>
+        <h2 id="cevre-h" data-tr="Doğaya Saygılı, İzlenebilir ve Sürekli İyileşen Üretim" data-en="Environmentally Responsible, Traceable, and Continuously Improving Production">Doğaya Saygılı, İzlenebilir ve Sürekli İyileşen Üretim</h2>
+        <p data-tr="REPROVON olarak, geri dönüştürülmüş polimer üretimi faaliyetlerimizin her aşamasında çevreyi korumayı ve doğal kaynakları verimli kullanmayı temel kurumsal sorumluluğumuz kabul ediyoruz. Çevre yönetim yaklaşımımızı uluslararası standartlar doğrultusunda aşağıdaki ilkeler üzerine inşa ediyoruz:" data-en="At REPROVON, we regard environmental protection and the efficient use of natural resources as a core corporate responsibility across every stage of our recycled polymer manufacturing operations. Our environmental management approach is built on the following principles:">REPROVON olarak, geri dönüştürülmüş polimer üretimi faaliyetlerimizin her aşamasında çevreyi korumayı ve doğal kaynakları verimli kullanmayı temel kurumsal sorumluluğumuz kabul ediyoruz. Çevre yönetim yaklaşımımızı uluslararası standartlar doğrultusunda aşağıdaki ilkeler üzerine inşa ediyoruz:</p>
+      </div>
+      <div class="editorial-grid editorial-grid--2">
+        <article class="editorial-block">
+          <span class="editorial-block__num">01</span>
+          <h3 data-tr="Çevrenin Korunması ve Kirliliğin Önlenmesi" data-en="Environmental Protection &amp; Pollution Prevention">Çevrenin Korunması ve Kirliliğin Önlenmesi</h3>
+          <p data-tr="Üretim süreçlerimizden kaynaklanabilecek emisyon, atık ve enerji kayıplarını kaynağında kontrol altına alarak çevre kirliliğini önlemeyi ve karbon ayak izimizi azaltmayı hedefliyoruz." data-en="We aim to prevent environmental pollution and reduce our carbon footprint by controlling emissions, waste, and energy losses at their source throughout our production processes.">Üretim süreçlerimizden kaynaklanabilecek emisyon, atık ve enerji kayıplarını kaynağında kontrol altına alarak çevre kirliliğini önlemeyi ve karbon ayak izimizi azaltmayı hedefliyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">02</span>
+          <h3 data-tr="Yasal ve Diğer Şartlara Tam Uyum" data-en="Compliance Obligations">Yasal ve Diğer Şartlara Tam Uyum</h3>
+          <p data-tr="Ulusal çevre mevzuatı başta olmak üzere, faaliyetlerimize uygulanabilir tüm yasal yükümlülüklere, uluslararası standartlara ve müşteri gerekliliklerine eksiksiz uyum sağlıyoruz." data-en="We ensure full compliance with all applicable national environmental legislation, international standards, regulatory mandates, and customer requirements.">Ulusal çevre mevzuatı başta olmak üzere, faaliyetlerimize uygulanabilir tüm yasal yükümlülüklere, uluslararası standartlara ve müşteri gerekliliklerine eksiksiz uyum sağlıyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">03</span>
+          <h3 data-tr="Kaynak Verimliliği ve Döngüsel Katkı" data-en="Resource Efficiency &amp; Circular Contribution">Kaynak Verimliliği ve Döngüsel Katkı</h3>
+          <p data-tr="Genleştirilmiş polistiren (EPS) atıklarını yeniden ekonomiye kazandırırken kendi tesis içi enerji, su ve hammadde verimliliğimizi en üst düzeyde tutuyoruz." data-en="While reintegrating expanded polystyrene (EPS) waste into the circular economy, we optimize internal energy, water, and raw material efficiency across our operations.">Genleştirilmiş polistiren (EPS) atıklarını yeniden ekonomiye kazandırırken kendi tesis içi enerji, su ve hammadde verimliliğimizi en üst düzeyde tutuyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">04</span>
+          <h3 data-tr="Sürekli İyileştirme ve Çevre Bilinci" data-en="Continual Improvement &amp; Environmental Awareness">Sürekli İyileştirme ve Çevre Bilinci</h3>
+          <p data-tr="Çevre performansımızı düzenli olarak ölçüyor, yönetim sistemimizi sürekli iyileştiriyor ve tüm çalışanlarımız ile tedarikçilerimizin çevre bilincini artırmayı taahhüt ediyoruz." data-en="We regularly monitor our environmental performance, continually improve our environmental management system, and foster environmental awareness among all employees and supply chain partners.">Çevre performansımızı düzenli olarak ölçüyor, yönetim sistemimizi sürekli iyileştiriyor ve tüm çalışanlarımız ile tedarikçilerimizin çevre bilincini artırmayı taahhüt ediyoruz.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="atik-yonetimi" aria-labelledby="atik-h">
+    <div class="wrap waste-split">
+      <div>
+        <span class="eyebrow" data-tr="ATIK YÖNETİMİ POLİTİKAMIZ" data-en="WASTE MANAGEMENT POLICY">ATIK YÖNETİMİ POLİTİKAMIZ</span>
+        <h2 id="atik-h" data-tr="Sıfır Kayıp ve Tam Geri Kazanım Odaklı Atık Yönetimi" data-en="Zero-Loss and Full-Recovery Waste Management">Sıfır Kayıp ve Tam Geri Kazanım Odaklı Atık Yönetimi</h2>
+        <p class="mt-14 muted-copy" data-tr="Hammadde girişinden nihai ürün sevkiyatına kadar tüm operasyonlarımızda atık oluşumunu kaynağında önlemeyi ve döngüsel ekonomiyi desteklemeyi temel görevimiz kabul ediyoruz." data-en="From raw material intake to final product dispatch, we regard preventing waste at its source and advancing the circular economy as a core operational responsibility.">Hammadde girişinden nihai ürün sevkiyatına kadar tüm operasyonlarımızda atık oluşumunu kaynağında önlemeyi ve döngüsel ekonomiyi desteklemeyi temel görevimiz kabul ediyoruz.</p>
+        <div class="waste-pillars">
+          <article class="waste-pillar">
+            <h3 data-tr="Kaynağında Önleme ve Azaltma" data-en="Source Prevention &amp; Reduction">Kaynağında Önleme ve Azaltma</h3>
+            <p data-tr="Üretim süreçlerimizi ve ürün tasarımlarımızı dayanıklı, yeniden kullanılabilir ve geri dönüştürülebilir çözümler üzerine kurgulayarak proses atıklarını ve zararlı madde riskini en aza indiriyoruz." data-en="We design our production processes and material formulations around durability, reusability, and recyclability—minimizing process scrap and hazardous substance risks.">Üretim süreçlerimizi ve ürün tasarımlarımızı dayanıklı, yeniden kullanılabilir ve geri dönüştürülebilir çözümler üzerine kurgulayarak proses atıklarını ve zararlı madde riskini en aza indiriyoruz.</p>
+          </article>
+          <article class="waste-pillar">
+            <h3 data-tr="Sınıflandırma ve Ayrı Toplama" data-en="Segregation &amp; Safe Handling">Sınıflandırma ve Ayrı Toplama</h3>
+            <p data-tr="Farklı türdeki atıkları oluştukları noktada birbirine karıştırmadan sınıflandırıyor; toprak, su, hava ve insan sağlığına zarar vermeyecek güvenli koşullarda geçici olarak depolayıp lisanslı kanallarla yönetiyoruz." data-en="Different waste streams are classified and collected separately at their point of generation without cross-contamination, and temporarily stored under safe conditions that protect soil, water, air, and human health.">Farklı türdeki atıkları oluştukları noktada birbirine karıştırmadan sınıflandırıyor; toprak, su, hava ve insan sağlığına zarar vermeyecek güvenli koşullarda geçici olarak depolayıp lisanslı kanallarla yönetiyoruz.</p>
+          </article>
+          <article class="waste-pillar">
+            <h3 data-tr="İkincil Hammaddeye Dönüşüm" data-en="Secondary Raw Material Recovery">İkincil Hammaddeye Dönüşüm</h3>
+            <p data-tr="Kaçınılmaz olarak ortaya çıkan süreç atıklarını yeniden işleyerek ikincil hammaddeye dönüştürüyor; doğal kaynak ve enerji tüketimini azaltan kapalı döngü bir üretim modeli yürütüyoruz." data-en="Unavoidable operational residues are reprocessed into secondary raw materials, maintaining a closed-loop manufacturing model that conserves natural resources and energy.">Kaçınılmaz olarak ortaya çıkan süreç atıklarını yeniden işleyerek ikincil hammaddeye dönüştürüyor; doğal kaynak ve enerji tüketimini azaltan kapalı döngü bir üretim modeli yürütüyoruz.</p>
+          </article>
+        </div>
+      </div>
+      <figure class="waste-diagram">
+        <svg viewBox="0 0 640 460" fill="none" role="img" aria-label="REPROVON sıfır kayıp ve kapalı döngü atık yönetimi şeması" data-aria-tr="REPROVON sıfır kayıp ve kapalı döngü atık yönetimi şeması" data-aria-en="REPROVON zero-loss closed-loop waste management flow schematic">
+  <text x="24" y="24" fill="var(--ink-accent)" font-family="Outfit, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8" data-tr="SIFIR KAYIP · KAPALI DÖNGÜ MODELİ" data-en="ZERO-LOSS · CLOSED-LOOP MODEL">SIFIR KAYIP · KAPALI DÖNGÜ MODELİ</text>
+  <line x1="56" y1="146" x2="56" y2="178" stroke="var(--ink-accent)" stroke-width="2"/>
+  <path d="M50 172L56 180L62 172" stroke="var(--ink-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56" y1="286" x2="56" y2="318" stroke="var(--ink-accent)" stroke-width="2"/>
+  <path d="M50 312L56 320L62 312" stroke="var(--ink-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M524 375H572C580 375 584 370 584 362V106C584 98 580 93 572 93H532" stroke="var(--ink-accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M538 87L528 93L538 99" stroke="var(--ink-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="608" y="234" text-anchor="middle" fill="var(--ink-accent)" font-family="Outfit, sans-serif" font-size="12" font-weight="700" letter-spacing="1" transform="rotate(-90 608 234)" data-tr="KAPALI DÖNGÜ" data-en="CLOSED LOOP">KAPALI DÖNGÜ</text>
+  <rect x="24" y="42" width="500" height="102" rx="0" fill="var(--bg-subtle)" stroke="var(--line-control)" stroke-width="1"/>
+  <circle cx="56" cy="93" r="16" fill="var(--brand-action)"/>
+  <text x="56" y="98" text-anchor="middle" fill="var(--ink-on-dark)" font-family="Outfit, sans-serif" font-size="12" font-weight="700">01</text>
+  <text x="88" y="72" fill="var(--ink-accent)" font-family="Outfit, sans-serif" font-size="12" font-weight="700" data-tr="01 / KAYNAĞINDA ÖNLEME" data-en="01 / SOURCE PREVENTION">01 / KAYNAĞINDA ÖNLEME</text>
+  <text x="88" y="98" fill="var(--brand-forest)" font-family="Outfit, sans-serif" font-size="16" font-weight="600" data-tr="Dayanıklı &amp; Geri Dönüştürülebilir Proses" data-en="Durable &amp; Recyclable Processes">Dayanıklı &amp; Geri Dönüştürülebilir Proses</text>
+  <text x="88" y="122" fill="var(--ink-muted)" font-family="Outfit, sans-serif" font-size="12.5" data-tr="Proses atığı ve zararlı madde riski minimize edilir" data-en="Minimizing process scrap &amp; hazardous substance risk">Proses atığı ve zararlı madde riski minimize edilir</text>
+  <rect x="24" y="182" width="500" height="102" rx="0" fill="var(--bg-subtle)" stroke="var(--line-control)" stroke-width="1"/>
+  <circle cx="56" cy="233" r="16" fill="var(--bg-primary)" stroke="var(--ink-accent)" stroke-width="2"/>
+  <text x="56" y="238" text-anchor="middle" fill="var(--brand-forest)" font-family="Outfit, sans-serif" font-size="12" font-weight="700">02</text>
+  <text x="88" y="212" fill="var(--ink-accent)" font-family="Outfit, sans-serif" font-size="12" font-weight="700" data-tr="02 / AYRI TOPLAMA &amp; DEPOLAMA" data-en="02 / SEGREGATION &amp; SAFE HANDLING">02 / AYRI TOPLAMA &amp; DEPOLAMA</text>
+  <text x="88" y="238" fill="var(--brand-forest)" font-family="Outfit, sans-serif" font-size="16" font-weight="600" data-tr="Karışmadan Sınıflandırma &amp; Lisanslı Kanal" data-en="Source Segregation &amp; Licensed Channels">Karışmadan Sınıflandırma &amp; Lisanslı Kanal</text>
+  <text x="88" y="262" fill="var(--ink-muted)" font-family="Outfit, sans-serif" font-size="12.5" data-tr="Toprak · Su · Hava · İnsan sağlığı koruma standardı" data-en="Soil · Water · Air · Human health protection">Toprak · Su · Hava · İnsan sağlığı koruma standardı</text>
+  <rect x="24" y="322" width="500" height="102" rx="0" fill="var(--bg-subtle)" stroke="var(--line-control)" stroke-width="1"/>
+  <circle cx="56" cy="373" r="16" fill="var(--brand-action)"/>
+  <text x="56" y="378" text-anchor="middle" fill="var(--ink-on-dark)" font-family="Outfit, sans-serif" font-size="12" font-weight="700">03</text>
+  <text x="88" y="352" fill="var(--ink-accent)" font-family="Outfit, sans-serif" font-size="12" font-weight="700" data-tr="03 / İKİNCİL HAMMADDE" data-en="03 / SECONDARY RECOVERY">03 / İKİNCİL HAMMADDE</text>
+  <text x="88" y="378" fill="var(--brand-forest)" font-family="Outfit, sans-serif" font-size="16" font-weight="600" data-tr="Kapalı Döngü EPS → rGPPS Geri Kazanım" data-en="Closed-Loop EPS → rGPPS Recovery">Kapalı Döngü EPS → rGPPS Geri Kazanım</text>
+  <text x="88" y="402" fill="var(--ink-muted)" font-family="Outfit, sans-serif" font-size="12.5" data-tr="24.000 ton/yıl kapasite · 10.000 m² · Bursa" data-en="24,000 t/yr capacity · 10,000 m² · Bursa">24.000 ton/yıl kapasite · 10.000 m² · Bursa</text>
+</svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="isg-politikasi" aria-labelledby="isg-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-tr="İŞ SAĞLIĞI VE GÜVENLİĞİ (İSG) POLİTİKAMIZ" data-en="OCCUPATIONAL HEALTH &amp; SAFETY (OHS) POLICY">İŞ SAĞLIĞI VE GÜVENLİĞİ (İSG) POLİTİKAMIZ</span>
+        <h2 id="isg-h" data-tr="Önce İnsan, Güvenli Çalışma Ortamı ve Sıfır Kaza Hedefi" data-en="People First, Safe Workplace, and Zero-Accident Commitment">Önce İnsan, Güvenli Çalışma Ortamı ve Sıfır Kaza Hedefi</h2>
+        <p data-tr="REPROVON olarak; tüm çalışanlarımızın, ziyaretçilerimizin ve iş ortaklarımızın sağlığını ve güvenliğini korumayı en öncelikli kurumsal sorumluluğumuz olarak görüyoruz." data-en="At REPROVON, we regard protecting the health and safety of all our employees, visitors, and business partners as our highest corporate priority.">REPROVON olarak; tüm çalışanlarımızın, ziyaretçilerimizin ve iş ortaklarımızın sağlığını ve güvenliğini korumayı en öncelikli kurumsal sorumluluğumuz olarak görüyoruz.</p>
+        <div class="meta-tags">
+          <span class="meta-tag" data-tr="Sıfır Kaza Hedefi" data-en="Zero-Accident Commitment">Sıfır Kaza Hedefi</span>
+          <span class="meta-tag" data-tr="Proaktif Risk Analizi" data-en="Proactive Risk Assessments">Proaktif Risk Analizi</span>
+          <span class="meta-tag" data-tr="Düzenli İSG Eğitimi" data-en="Regular OHS Training">Düzenli İSG Eğitimi</span>
+        </div>
+      </div>
+      <div class="editorial-grid editorial-grid--2">
+        <article class="editorial-block">
+          <span class="editorial-block__num">01</span>
+          <h3 data-tr="Güvenli Çalışma Koşulları ve Risk Önleme" data-en="Safe Working Conditions &amp; Risk Prevention">Güvenli Çalışma Koşulları ve Risk Önleme</h3>
+          <p data-tr="İş kazalarını ve meslek hastalıklarını önlemek amacıyla tehlikeleri kaynağında tespit ediyor, proaktif risk analizleriyle güvenli ve sağlıklı çalışma alanları oluşturuyoruz." data-en="To prevent occupational accidents and work-related illnesses, we identify hazards at their source and create safe, healthy working environments through proactive risk assessments.">İş kazalarını ve meslek hastalıklarını önlemek amacıyla tehlikeleri kaynağında tespit ediyor, proaktif risk analizleriyle güvenli ve sağlıklı çalışma alanları oluşturuyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">02</span>
+          <h3 data-tr="Yasal Şartlara ve Standartlara Tam Uyum" data-en="Full Legal &amp; Regulatory Compliance">Yasal Şartlara ve Standartlara Tam Uyum</h3>
+          <p data-tr="Yürürlükteki tüm iş sağlığı ve güvenliği mevzuatına, idari düzenlemelere ve ilgili standartlara eksiksiz uyum sağlıyoruz." data-en="We maintain strict compliance with all applicable occupational health and safety legislation, regulatory mandates, and relevant industry standards.">Yürürlükteki tüm iş sağlığı ve güvenliği mevzuatına, idari düzenlemelere ve ilgili standartlara eksiksiz uyum sağlıyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">03</span>
+          <h3 data-tr="Eğitim, Katılım ve İSG Kültürü" data-en="Training, Participation &amp; Safety Culture">Eğitim, Katılım ve İSG Kültürü</h3>
+          <p data-tr="Tüm çalışanlarımızın bireysel İSG sorumluluklarının farkında olmalarını sağlamak için düzenli eğitimler veriyor; çalışan katılımı ve istişaresiyle kurum genelinde güçlü bir güvenlik bilinci oluşturuyoruz." data-en="We provide regular training to ensure every employee understands their individual OHS responsibilities, fostering a strong safety culture through active employee consultation and participation.">Tüm çalışanlarımızın bireysel İSG sorumluluklarının farkında olmalarını sağlamak için düzenli eğitimler veriyor; çalışan katılımı ve istişaresiyle kurum genelinde güçlü bir güvenlik bilinci oluşturuyoruz.</p>
+        </article>
+        <article class="editorial-block">
+          <span class="editorial-block__num">04</span>
+          <h3 data-tr="Sürekli İyileştirme" data-en="Continual Improvement">Sürekli İyileştirme</h3>
+          <p data-tr="İş sağlığı ve güvenliği performansımızı düzenli olarak gözden geçiriyor, hedeflerimiz doğrultusunda sistemimizi sürekli iyileştiriyoruz." data-en="We regularly review our occupational health and safety performance and continually improve our management system in line with our safety objectives.">İş sağlığı ve güvenliği performansımızı düzenli olarak gözden geçiriyor, hedeflerimiz doğrultusunda sistemimizi sürekli iyileştiriyoruz.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="kurumsal-altbilgi">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" aria-label="REPROVON Ana Sayfa" data-aria-tr="REPROVON Ana Sayfa" data-aria-en="REPROVON Home">
+          <img src="assets/client/logo-dark-bg.svg" alt="REPROVON" width="156" height="26">
+        </a>
+        <address class="footer-address">
+          Ovaakça Santral Mh. 9. Çalışkan Sk. No:1-1/A-1/B<br>
+          Osmangazi / Bursa, Türkiye
+        </address>
+        <div class="footer-links-stack">
+          <a class="footer-email" href="mailto:info@reprovon.com">info@reprovon.com</a>
+          <a class="footer-map-link" href="https://www.openstreetmap.org/search?query=Ovaak%C3%A7a+Santral+Osmangazi+Bursa" target="_blank" rel="noopener" data-tr="Haritada aç →" data-en="Open in map →">Haritada aç →</a>
+        </div>
+        <div class="cert-badges" aria-label="Standartlar ve uyumluluk" data-aria-tr="Standartlar ve uyumluluk" data-aria-en="Standards and compliance">
+          <span class="cert-badge">ISO 9001</span>
+          <span class="cert-badge">EN 15343</span>
+          <span class="cert-badge">REACH / SVHC</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-tr="Hızlı Menü" data-en="Quick Menu">Hızlı Menü</h3>
+        <ul>
+          <li><a href="urunler.html" data-tr="Ürünler (GPPS)" data-en="Products (GPPS)">Ürünler (GPPS)</a></li>
+          <li><a href="uygulamalar.html" data-tr="Uygulama Alanları" data-en="Applications">Uygulama Alanları</a></li>
+          <li><a href="kalite-laboratuvar.html" data-tr="Kalite &amp; Laboratuvar" data-en="Quality &amp; Lab">Kalite &amp; Laboratuvar</a></li>
+          <li><a href="surdurulebilirlik.html" data-tr="Sürdürülebilirlik" data-en="Sustainability">Sürdürülebilirlik</a></li>
+          <li><a href="hakkimizda-iletisim.html" data-tr="Hakkımızda &amp; İletişim" data-en="About &amp; Contact">Hakkımızda &amp; İletişim</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-tr="Ürünler &amp; Belgeler" data-en="Products &amp; Docs">Ürünler &amp; Belgeler</h3>
+        <ul>
+          <li><a href="urunler.html#urun-honey">rGPPS Honey</a></li>
+          <li><a href="urunler.html#urun-crystal">rGPPS Crystal</a></li>
+          <li><a href="urunler.html#urun-black">rGPPS Black</a></li>
+          <li><a href="hakkimizda-iletisim.html#numune-talep" data-tr="Numune &amp; Teklif Talebi" data-en="Sample &amp; Quote Request">Numune &amp; Teklif Talebi</a></li>
+          <li><a href="docs/REPROVON-rGPPS-TDS.pdf" target="_blank" rel="noopener" data-tr="TDS İndir (PDF)" data-en="Download TDS (PDF)">TDS İndir (PDF)</a></li>
+          <li><a href="uygulamalar.html#sss" data-tr="Teknik SSS" data-en="Technical FAQ">Teknik SSS</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-tr="Politikalar &amp; Erişim" data-en="Policies &amp; Access">Politikalar &amp; Erişim</h3>
+        <ul>
+          <li><a href="kalite-laboratuvar.html#kalite-politikasi" data-tr="Kalite Politikası" data-en="Quality Policy">Kalite Politikası</a></li>
+          <li><a href="surdurulebilirlik.html#cevre-politikasi" data-tr="Çevre Politikası" data-en="Environmental Policy">Çevre Politikası</a></li>
+          <li><a href="surdurulebilirlik.html#atik-yonetimi" data-tr="Atık Yönetimi" data-en="Waste Management">Atık Yönetimi</a></li>
+          <li><a href="surdurulebilirlik.html#isg-politikasi" data-tr="İSG Politikası" data-en="OHS Policy">İSG Politikası</a></li>
+          <li><a href="https://portal.reprovon.com" target="_blank" rel="noopener" data-tr="Müşteri Portalı ↗" data-en="Client Portal ↗">Müşteri Portalı ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 REPROVON · Ovaakça Santral Mh., Osmangazi / Bursa, Türkiye</span>
+      <span data-tr="EN 15343 · ISO 9001 · REACH / SVHC · Her sevkiyatta CoA &amp; TDS" data-en="EN 15343 · ISO 9001 · REACH / SVHC · CoA &amp; TDS with every shipment">EN 15343 · ISO 9001 · REACH / SVHC · Her sevkiyatta CoA &amp; TDS</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
