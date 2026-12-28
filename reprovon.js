@@ -499,7 +499,16 @@
 
       tabs.forEach((tab, idx) => {
         tab.addEventListener('mouseenter', () => activate(idx, false));
-        tab.addEventListener('click', () => activate(idx, false));
+        tab.addEventListener('click', () => {
+          activate(idx, false);
+          const targetId = tab.dataset.sectorTarget;
+          const target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+          if (!document.querySelector('.spa-view') && history && history.replaceState) {
+            history.replaceState(null, '', '#' + targetId);
+          }
+        });
         tab.addEventListener('focus', () => activate(idx, false));
         tab.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowRight') {

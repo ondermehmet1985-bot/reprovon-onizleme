@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-28T09:30:14Z",
+  "generated_at": "2026-12-28T09:40:42Z",
   "checks": {
     "passed": true,
     "page_count": 7,
@@ -56,7 +56,7 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 53194,
+      "bytes": 53371,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -133,7 +133,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 208730,
+      "bytes": 208907,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -370,8 +370,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 31936,
-      "sha256": "b3de7673302b530b74b6ac9929500f666a28000f5309b5c215d2bbccec097f35",
+      "bytes": 32384,
+      "sha256": "836bb75a410eea866e36bb0647f24a7e900bb6ea5d7a49fe1b7796b07926a138",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
