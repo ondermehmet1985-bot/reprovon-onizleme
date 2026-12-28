@@ -1555,12 +1555,12 @@ html[data-theme="dark"] .hero__video {
   border-bottom: 1px solid var(--line-hairline);
 }
 
-/* Studio cutout granules keep pure white backdrop in both modes */
+/* Transparent studio cutouts float directly on Light and Dark canvas */
 .product-photo {
-  border: 1px solid var(--line-control);
+  border: 0;
   border-radius: 0;
-  background: var(--surface-product);
-  padding: 24px;
+  background: transparent;
+  padding: 0;
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
@@ -1623,16 +1623,17 @@ html[data-theme="dark"] .hero__video {
   background-color: var(--table-hover);
 }
 
-/* Interactive Product Trio Stage (Crystal / Black / Honey stream selector) */
+/* Interactive Product Trio Stage (full-bleed edge-to-edge, dot-only hover hotspots) */
 .section--trio {
-  padding: 40px 0 48px;
+  padding: 0;
+  border-bottom: 1px solid var(--line-hairline);
 }
 
 .product-trio {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--line-control);
+  border: 0;
   border-radius: 0;
   background: var(--surface-product);
   overflow: hidden;
@@ -1647,75 +1648,65 @@ html[data-theme="dark"] .hero__video {
   display: block;
 }
 
-.product-trio__zones {
+.product-trio__hotspots {
   position: absolute;
   inset: 0;
   z-index: 2;
+  pointer-events: none;
 }
 
-.product-trio__zone {
+.product-trio__hotspot {
   position: absolute;
-  top: 0;
-  height: 73%;
-  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #151716;
   text-decoration: none;
   cursor: pointer;
+  pointer-events: auto;
 }
 
-.product-trio__zone--crystal {
-  left: 8%;
-  width: 36%;
+/* Exact measured stream centers on 16:9 trio studio frame */
+.product-trio__hotspot--crystal {
+  left: 30.5%;
+  top: 24.8%;
 }
 
-.product-trio__zone--black {
-  left: 44%;
-  width: 12%;
-  min-width: 52px;
+.product-trio__hotspot--black {
+  left: 50%;
+  top: 51.8%;
 }
 
-.product-trio__zone--honey {
-  left: 56%;
-  width: 36%;
+.product-trio__hotspot--honey {
+  left: 67.5%;
+  top: 24.8%;
 }
 
-.product-trio__zone:focus-visible {
+.product-trio__hotspot:focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: -3px;
+  outline-offset: 4px;
 }
 
 .product-trio__pin,
 .product-trio__bubble {
   position: absolute;
+  left: 50%;
+  top: 50%;
   pointer-events: none;
 }
 
-/* Stream sweet-spots matched to measured pellet centers (above logo at 73.9%) */
-.product-trio__zone--crystal .product-trio__pin,
-.product-trio__zone--crystal .product-trio__bubble {
-  left: 62.5%;
-  top: 34%;
-}
-
-.product-trio__zone--black .product-trio__pin,
-.product-trio__zone--black .product-trio__bubble {
-  left: 50%;
-  top: 71%;
-}
-
-.product-trio__zone--honey .product-trio__pin,
-.product-trio__zone--honey .product-trio__bubble {
-  left: 31.9%;
-  top: 34%;
-}
-
 .product-trio__pin {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: #141615;
   border: 2px solid #FFFFFF;
+  outline: 1px solid rgba(20, 22, 21, 0.3);
   transition: opacity 160ms ease, transform 180ms ease;
 }
 
@@ -1731,23 +1722,23 @@ html[data-theme="dark"] .hero__video {
   background: #FFFFFF;
 }
 
-.product-trio__zone--crystal .product-trio__pin::after {
+.product-trio__hotspot--crystal .product-trio__pin::after {
   background: var(--swatch-crystal);
 }
 
-.product-trio__zone--black .product-trio__pin::after {
+.product-trio__hotspot--black .product-trio__pin::after {
   background: #FFFFFF;
 }
 
-.product-trio__zone--honey .product-trio__pin::after {
+.product-trio__hotspot--honey .product-trio__pin::after {
   background: var(--swatch-honey);
 }
 
 .product-trio__bubble {
-  width: 82px;
-  height: 82px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0.84);
+  transform: translate(-50%, -50%) scale(0.55);
   opacity: 0;
   visibility: hidden;
   display: flex;
@@ -1787,16 +1778,17 @@ html[data-theme="dark"] .hero__video {
   color: #FFFFFF;
 }
 
-.product-trio__zone:hover .product-trio__bubble,
-.product-trio__zone:focus-visible .product-trio__bubble {
+.product-trio__hotspot:hover .product-trio__bubble,
+.product-trio__hotspot:focus-visible .product-trio__bubble {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
   transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0ms;
 }
 
-.product-trio__zone:hover .product-trio__pin,
-.product-trio__zone:focus-visible .product-trio__pin {
+.product-trio__hotspot:hover .product-trio__pin,
+.product-trio__hotspot:focus-visible .product-trio__pin {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.6);
 }
@@ -1807,8 +1799,8 @@ html[data-theme="dark"] .hero__video {
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line-hairline);
+  padding: 14px 0;
+  border-top: 1px solid var(--line-hairline);
   font-size: 13.5px;
   color: var(--ink-muted);
 }
@@ -2227,7 +2219,7 @@ html[data-theme="dark"] .hero__video {
   height: auto;
 }
 
-/* Corporate Policies Tab Directory (PL-EYS-02 – PL-EYS-06) */
+/* Corporate Policies Tab Directory */
 .policy-tabs__nav {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2809,29 +2801,9 @@ html[data-theme="dark"] .site-footer {
 }
 
 @media (hover: none), (max-width: 767px) {
-  .product-trio__zone--crystal {
-    left: 0;
-    width: 38%;
-  }
-  .product-trio__zone--black {
-    left: 38%;
-    width: 24%;
-  }
-  .product-trio__zone--honey {
-    left: 62%;
-    width: 38%;
-  }
-  .product-trio__zone--crystal .product-trio__bubble {
-    left: 80.3%;
-    top: 33%;
-  }
-  .product-trio__zone--black .product-trio__bubble {
-    left: 50%;
-    top: 71%;
-  }
-  .product-trio__zone--honey .product-trio__bubble {
-    left: 14.5%;
-    top: 33%;
+  .product-trio__hotspot {
+    width: 58px;
+    height: 58px;
   }
   .product-trio__pin {
     opacity: 0;
@@ -2840,8 +2812,9 @@ html[data-theme="dark"] .site-footer {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, -50%) scale(1);
-    width: 64px;
-    height: 64px;
+    pointer-events: auto;
+    width: 58px;
+    height: 58px;
   }
   .product-trio__bubble-name {
     font-size: 12px;
@@ -2945,9 +2918,10 @@ html[data-theme="dark"] .site-footer {
   .sector-mobile-card {
     grid-template-columns: minmax(0, 1fr) 98px;
   }
+  .product-trio__hotspot,
   .product-trio__bubble {
-    width: 58px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
   }
 }
 

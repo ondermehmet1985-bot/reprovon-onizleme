@@ -574,7 +574,7 @@
   }
 
   function initProductTrio() {
-    document.querySelectorAll('.product-trio__zone[href^="#"]').forEach((zone) => {
+    document.querySelectorAll('.product-trio__hotspot[href^="#"]').forEach((zone) => {
       zone.addEventListener('click', () => {
         const targetId = (zone.getAttribute('href') || '').slice(1);
         if (!targetId) return;
