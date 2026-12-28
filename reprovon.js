@@ -479,6 +479,7 @@
   let scrollRefreshFn = () => {};
   let homeKineticLangFn = () => {};
   let homeKineticScrollFn = () => {};
+  let processTimelineScrollFn = () => {};
 
   function initSectorShowcase() {
     document.querySelectorAll('.sector-showcase').forEach((root) => {
@@ -600,6 +601,152 @@
     });
   }
 
+  function initProcessTimeline() {
+    const wrap = document.getElementById('processTlWrap');
+    if (!wrap) return;
+
+    const spineFill = document.getElementById('processSpineFill');
+    const runner = document.getElementById('processRunner');
+    const steps = Array.from(wrap.querySelectorAll('.process-step'));
+    const jumpNav = document.getElementById('processJump');
+    const jumpBtns = jumpNav ? Array.from(jumpNav.querySelectorAll('[data-proc-jump]')) : [];
+    const stage07 = document.getElementById('stage07');
+    const forkSvg = document.getElementById('processForkSvg');
+    const routeBtns = Array.from(document.querySelectorAll('[data-route-btn]'));
+    const branchCustomer = document.getElementById('branchCustomer');
+    const branchStock = document.getElementById('branchStock');
+    const subSpineCustomer = document.getElementById('subSpineCustomer');
+    const subSpineStock = document.getElementById('subSpineStock');
+    const customerSubs = Array.from(document.querySelectorAll('#subListCustomer .dispatch-sub'));
+    const stockSubs = Array.from(document.querySelectorAll('#subListStock .dispatch-sub'));
+    const uretimRoot = document.getElementById('uretim');
+    const procSvgs = uretimRoot ? Array.from(uretimRoot.querySelectorAll('svg')) : [];
+
+    let lastActiveJumpId = '';
+
+    const setRoute = (route) => {
+      routeBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-route-btn') === route;
+        btn.classList.toggle('is-on', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (branchCustomer) branchCustomer.classList.toggle('is-dimmed', route === 'stock');
+      if (branchStock) branchStock.classList.toggle('is-dimmed', route === 'customer');
+      if (forkSvg) {
+        forkSvg.classList.toggle('is-focus-customer', route === 'customer');
+        forkSvg.classList.toggle('is-focus-stock', route === 'stock');
+      }
+    };
+
+    routeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setRoute(btn.getAttribute('data-route-btn') || 'all');
+      });
+    });
+
+    jumpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-proc-jump');
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+
+    const syncSvgMotion = (rm) => {
+      procSvgs.forEach((svg) => {
+        if (rm) {
+          if (typeof svg.pauseAnimations === 'function') svg.pauseAnimations();
+        } else {
+          if (typeof svg.unpauseAnimations === 'function') svg.unpauseAnimations();
+        }
+      });
+    };
+
+    const centerJumpBtn = (id) => {
+      if (!jumpNav || !id || id === lastActiveJumpId) return;
+      lastActiveJumpId = id;
+      const activeBtn = jumpBtns.find((b) => b.getAttribute('data-proc-jump') === id);
+      if (!activeBtn) return;
+      if (jumpNav.scrollWidth <= jumpNav.clientWidth + 2) return;
+      const btnLeft = activeBtn.offsetLeft;
+      const targetLeft = btnLeft - (jumpNav.clientWidth - activeBtn.offsetWidth) / 2;
+      jumpNav.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: isReducedMotion() ? 'auto' : 'smooth',
+      });
+    };
+
+    const updateSubBranch = (branchEl, spineEl, subs, vh, rm) => {
+      if (!branchEl) return;
+      if (rm) {
+        if (spineEl) spineEl.style.transform = 'scaleY(1)';
+        subs.forEach((s) => s.classList.add('is-active'));
+        return;
+      }
+      const br = branchEl.getBoundingClientRect();
+      const prog = Math.max(0, Math.min(1, (vh * 0.80 - br.top) / Math.max(1, br.height * 0.72)));
+      if (spineEl) spineEl.style.transform = `scaleY(${prog.toFixed(4)})`;
+      subs.forEach((s, idx) => {
+        const threshold = idx / Math.max(1, subs.length);
+        s.classList.toggle('is-active', prog >= Math.max(0.08, threshold * 0.9));
+      });
+    };
+
+    const updateProcessScroll = () => {
+      if (wrap.closest('[hidden]')) return;
+      const rm = isReducedMotion();
+      syncSvgMotion(rm);
+
+      const vh = window.innerHeight || 900;
+      const wr = wrap.getBoundingClientRect();
+      const progress = rm
+        ? 1
+        : Math.max(0, Math.min(1, (vh * 0.66 - wr.top) / Math.max(1, wr.height)));
+
+      if (spineFill) spineFill.style.transform = `scaleY(${progress.toFixed(4)})`;
+      if (runner) runner.style.top = `${(progress * 100).toFixed(2)}%`;
+
+      let currentId = steps[0] ? steps[0].id : '';
+      let currentIdx = 0;
+
+      if (rm) {
+        steps.forEach((st) => {
+          st.classList.add('is-active');
+          st.classList.remove('is-current');
+        });
+      } else {
+        const triggerY = vh * 0.66;
+        steps.forEach((st, i) => {
+          const sr = st.getBoundingClientRect();
+          const active = sr.top <= triggerY || i === 0;
+          st.classList.toggle('is-active', active);
+          if (sr.top <= triggerY) currentIdx = i;
+        });
+        steps.forEach((st, i) => {
+          st.classList.toggle('is-current', i === currentIdx);
+        });
+        currentId = steps[currentIdx] ? steps[currentIdx].id : '';
+      }
+
+      if (stage07 && !rm && stage07.getBoundingClientRect().top <= vh * 0.66) {
+        currentId = 'stage07';
+      }
+
+      jumpBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-proc-jump') === currentId);
+      });
+      centerJumpBtn(currentId);
+
+      updateSubBranch(branchCustomer, subSpineCustomer, customerSubs, vh, rm);
+      updateSubBranch(branchStock, subSpineStock, stockSubs, vh, rm);
+    };
+
+    processTimelineScrollFn = updateProcessScroll;
+    setRoute('all');
+    updateProcessScroll();
+  }
+
   function initHomeKineticStage() {
     const quoteEl = document.getElementById('loQuote');
     if (!quoteEl) return;
@@ -709,7 +856,7 @@
   }
 
   function initScrollReveal() {
-    const sel = '.sector-showcase, .product-trio, .kpi-item, .editorial-block, .product-row, .lab-row, .process-step, .benefit-item, .lo-answer-quote';
+    const sel = '.sector-showcase, .product-trio, .kpi-item, .editorial-block, .product-row, .lab-row, .benefit-item, .lo-answer-quote';
     const items = Array.from(document.querySelectorAll(sel));
     if (!items.length || !('IntersectionObserver' in window) || isReducedMotion()) {
       items.forEach((el) => el.classList.add('is-revealed'));
@@ -1012,6 +1159,7 @@
       lastScrollY = sy;
       revealRefreshFn();
       homeKineticScrollFn();
+      processTimelineScrollFn();
     };
 
     const schedule = () => {
@@ -1040,6 +1188,7 @@
     initSectorShowcase();
     initPolicyTabs();
     initProductTrio();
+    initProcessTimeline();
     initScrollReveal();
     initKpiCounters();
     initScrollProgressAndSpy();
@@ -1051,6 +1200,7 @@
           counterFinishAllFn();
         }
         homeKineticScrollFn();
+        processTimelineScrollFn();
         scrollRefreshFn();
       };
       if (motionMqlGlobal.addEventListener) motionMqlGlobal.addEventListener('change', onMotionChange);
@@ -1070,6 +1220,7 @@
       revealRefreshFn();
       counterRefreshFn();
       homeKineticScrollFn();
+      processTimelineScrollFn();
       scrollRefreshFn();
     },
   });
