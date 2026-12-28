@@ -170,6 +170,7 @@
     renderVideoUi();
     renderThemeUi();
     if (typeof counterResetLangFn === 'function') counterResetLangFn();
+    if (typeof homeKineticLangFn === 'function') homeKineticLangFn();
 
     if (persist) {
       try { localStorage.setItem(LANG_KEY, lang); } catch {}
@@ -476,6 +477,8 @@
   let counterResetLangFn = () => {};
   let counterFinishAllFn = () => {};
   let scrollRefreshFn = () => {};
+  let homeKineticLangFn = () => {};
+  let homeKineticScrollFn = () => {};
 
   function initSectorShowcase() {
     document.querySelectorAll('.sector-showcase').forEach((root) => {
@@ -597,8 +600,116 @@
     });
   }
 
+  function initHomeKineticStage() {
+    const quoteEl = document.getElementById('loQuote');
+    if (!quoteEl) return;
+
+    const manifestoEl = document.getElementById('manifestoTitle');
+    const stageEl = document.getElementById('manifesto-diyalog');
+    const cueBtn = document.getElementById('scrollCueBtn');
+
+    const HOME_QUOTE_LINES = {
+      tr: [
+        { text: '“Gezegenimizi kurtaracak', cls: 'lo-line--o1' },
+        { text: 'tek bir mucize yok;', cls: 'lo-line--o2 lo-line--bold' },
+        { text: 'sadece milyarlarca insanın', cls: 'lo-line--o3' },
+        { text: 'aldığı küçük, doğru', cls: 'lo-line--o4 lo-line--bold lo-line--accent' },
+        { text: 'kararlar var.”', cls: 'lo-line--o5' },
+      ],
+      en: [
+        { text: '“There is no single', cls: 'lo-line--o1' },
+        { text: 'miracle that will save', cls: 'lo-line--o2 lo-line--bold' },
+        { text: 'our planet; only the', cls: 'lo-line--o3' },
+        { text: 'small, right decisions', cls: 'lo-line--o4 lo-line--bold lo-line--accent' },
+        { text: 'made by billions.”', cls: 'lo-line--o5' },
+      ],
+    };
+
+    let charSpans = [];
+
+    const buildQuoteChars = (lang) => {
+      const lines = HOME_QUOTE_LINES[lang === 'en' ? 'en' : 'tr'];
+      quoteEl.innerHTML = '';
+      charSpans = [];
+      lines.forEach((lineObj) => {
+        const lineEl = document.createElement('span');
+        lineEl.className = 'lo-line ' + lineObj.cls;
+        const words = lineObj.text.split(' ');
+        words.forEach((word, wIdx) => {
+          const wordWrap = document.createElement('span');
+          wordWrap.className = 'lo-word';
+          for (const ch of Array.from(word)) {
+            const chSpan = document.createElement('span');
+            chSpan.className = 'lo-ch';
+            chSpan.textContent = ch;
+            wordWrap.appendChild(chSpan);
+            charSpans.push(chSpan);
+          }
+          lineEl.appendChild(wordWrap);
+          if (wIdx < words.length - 1) {
+            lineEl.appendChild(document.createTextNode(' '));
+          }
+        });
+        quoteEl.appendChild(lineEl);
+      });
+    };
+
+    const updateKineticScroll = () => {
+      if (quoteEl.closest('[hidden]')) return;
+      if (isReducedMotion()) {
+        for (let i = 0; i < charSpans.length; i++) {
+          charSpans[i].classList.add('is-on');
+        }
+        if (manifestoEl) {
+          manifestoEl.style.transform = '';
+          manifestoEl.style.letterSpacing = '';
+        }
+        return;
+      }
+
+      const vh = window.innerHeight || 900;
+      if (charSpans.length) {
+        const r = quoteEl.getBoundingClientRect();
+        const start = vh * 0.88;
+        const end = vh * 0.24;
+        const t = Math.max(0, Math.min(1, (start - r.top) / Math.max(1, (start - end) + r.height * 0.62)));
+        const litCount = Math.round(t * charSpans.length);
+        for (let i = 0; i < charSpans.length; i++) {
+          charSpans[i].classList.toggle('is-on', i < litCount);
+        }
+      }
+
+      if (manifestoEl) {
+        const mr = manifestoEl.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (vh * 0.95 - mr.top) / Math.max(1, vh * 0.65)));
+        const scale = 0.94 + p * 0.06;
+        const tracking = -0.006 - p * 0.030;
+        manifestoEl.style.transform = `scale(${scale.toFixed(4)})`;
+        manifestoEl.style.letterSpacing = `${tracking.toFixed(4)}em`;
+      }
+    };
+
+    if (cueBtn && stageEl) {
+      cueBtn.addEventListener('click', () => {
+        const headerEl = document.querySelector('.site-header');
+        const navH = headerEl ? headerEl.getBoundingClientRect().height : 76;
+        const y = stageEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - navH;
+        window.scrollTo({ top: Math.max(0, y), behavior: isReducedMotion() ? 'auto' : 'smooth' });
+      });
+    }
+
+    homeKineticLangFn = () => {
+      buildQuoteChars(currentLang);
+      updateKineticScroll();
+    };
+    homeKineticScrollFn = updateKineticScroll;
+
+    buildQuoteChars(currentLang);
+    updateKineticScroll();
+  }
+
   function initScrollReveal() {
-    const sel = '.sector-showcase, .product-trio, .kpi-item, .editorial-block, .product-row, .lab-row, .process-step, .benefit-item';
+    const sel = '.sector-showcase, .product-trio, .kpi-item, .editorial-block, .product-row, .lab-row, .process-step, .benefit-item, .lo-answer-quote';
     const items = Array.from(document.querySelectorAll(sel));
     if (!items.length || !('IntersectionObserver' in window) || isReducedMotion()) {
       items.forEach((el) => el.classList.add('is-revealed'));
@@ -900,6 +1011,7 @@
 
       lastScrollY = sy;
       revealRefreshFn();
+      homeKineticScrollFn();
     };
 
     const schedule = () => {
@@ -922,6 +1034,7 @@
     initTheme();
     initLang();
     initHeroVideo();
+    initHomeKineticStage();
     initMobileNav();
     initSampleForm();
     initSectorShowcase();
@@ -937,6 +1050,7 @@
           revealForceAllFn();
           counterFinishAllFn();
         }
+        homeKineticScrollFn();
         scrollRefreshFn();
       };
       if (motionMqlGlobal.addEventListener) motionMqlGlobal.addEventListener('change', onMotionChange);
@@ -955,6 +1069,7 @@
     onViewChange: () => {
       revealRefreshFn();
       counterRefreshFn();
+      homeKineticScrollFn();
       scrollRefreshFn();
     },
   });
