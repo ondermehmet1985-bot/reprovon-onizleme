@@ -586,6 +586,32 @@
     });
   }
 
+  function initOhsInfographic() {
+    document.querySelectorAll('[data-ohs-ruler]').forEach((root) => {
+      const buttons = Array.from(root.querySelectorAll('.ohs-ruler__pillar[data-ohs-target]'));
+      if (!buttons.length) return;
+      const section = root.closest('#isg-politikasi') || document;
+
+      const select = (targetId) => {
+        buttons.forEach((btn) => {
+          const active = btn.getAttribute('data-ohs-target') === targetId;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        section.querySelectorAll('.editorial-block[id^="isg-ilke-"]').forEach((card) => {
+          card.classList.toggle('is-ohs-focus', card.id === targetId);
+        });
+      };
+
+      buttons.forEach((btn) => {
+        const targetId = btn.getAttribute('data-ohs-target');
+        btn.addEventListener('click', () => select(targetId));
+        btn.addEventListener('mouseenter', () => select(targetId));
+        btn.addEventListener('focus', () => select(targetId));
+      });
+    });
+  }
+
   function initProductTrio() {
     document.querySelectorAll('.product-trio__hotspot[href^="#"]').forEach((zone) => {
       zone.addEventListener('click', () => {
@@ -1187,6 +1213,7 @@
     initSampleForm();
     initSectorShowcase();
     initPolicyTabs();
+    initOhsInfographic();
     initProductTrio();
     initProcessTimeline();
     initScrollReveal();

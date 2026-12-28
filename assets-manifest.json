@@ -1,10 +1,10 @@
 {
   "root": ".",
-  "generated_at": "2026-12-28T13:24:39Z",
+  "generated_at": "2026-12-28T14:21:37Z",
   "checks": {
     "passed": true,
     "page_count": 7,
-    "asset_count": 19,
+    "asset_count": 26,
     "nested_prefix_violations": 0,
     "missing_files": 0,
     "unreferenced_assets": 0,
@@ -79,11 +79,12 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 99100,
+      "bytes": 99577,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
+        "assets/client/policy-quality.webp",
         "docs/REPROVON-rGPPS-TDS.pdf",
         "hakkimizda-iletisim.html",
         "index.html",
@@ -97,11 +98,17 @@
     },
     {
       "file": "surdurulebilirlik.html",
-      "bytes": 71331,
+      "bytes": 78369,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
+        "assets/client/policy-energy.webp",
+        "assets/client/policy-environment.webp",
+        "assets/client/policy-ethics.webp",
+        "assets/client/policy-human-rights.webp",
+        "assets/client/policy-infosec.webp",
+        "assets/client/policy-supply-chain.webp",
         "docs/REPROVON-rGPPS-TDS.pdf",
         "hakkimizda-iletisim.html",
         "index.html",
@@ -133,7 +140,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 243570,
+      "bytes": 251085,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -146,6 +153,13 @@
         "assets/client/intro-poster.webp",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
+        "assets/client/policy-energy.webp",
+        "assets/client/policy-environment.webp",
+        "assets/client/policy-ethics.webp",
+        "assets/client/policy-human-rights.webp",
+        "assets/client/policy-infosec.webp",
+        "assets/client/policy-quality.webp",
+        "assets/client/policy-supply-chain.webp",
         "assets/client/products-trio.webp",
         "assets/client/rgpps-black.webp",
         "assets/client/rgpps-crystal.webp",
@@ -298,6 +312,76 @@
       ]
     },
     {
+      "path": "assets/client/policy-energy.webp",
+      "mime": "image/webp",
+      "bytes": 84174,
+      "sha256": "2843a9ad4459cfe2ae2160963aec1205b53f26f74e431999cbf81d29ddadc27e",
+      "referenced_by": [
+        "spa.html",
+        "surdurulebilirlik.html"
+      ]
+    },
+    {
+      "path": "assets/client/policy-environment.webp",
+      "mime": "image/webp",
+      "bytes": 120128,
+      "sha256": "6e86451afaf62a15d3f75eecf03e033339205dfa8686cc9d4d74f45846531fe2",
+      "referenced_by": [
+        "spa.html",
+        "surdurulebilirlik.html"
+      ]
+    },
+    {
+      "path": "assets/client/policy-ethics.webp",
+      "mime": "image/webp",
+      "bytes": 36936,
+      "sha256": "8f334cf007423db98ebfb1eb64e562f64ff88dd666d38a33d533e0c17275d5bb",
+      "referenced_by": [
+        "spa.html",
+        "surdurulebilirlik.html"
+      ]
+    },
+    {
+      "path": "assets/client/policy-human-rights.webp",
+      "mime": "image/webp",
+      "bytes": 56704,
+      "sha256": "e6832f60d03f9008dda94237939d1f26147e4d17fdb080c2a5d007cfecd42530",
+      "referenced_by": [
+        "spa.html",
+        "surdurulebilirlik.html"
+      ]
+    },
+    {
+      "path": "assets/client/policy-infosec.webp",
+      "mime": "image/webp",
+      "bytes": 43752,
+      "sha256": "726f06206c5efb8564f607645a1bf0c21c9e1f4461fd90348ec5a9a7539067d5",
+      "referenced_by": [
+        "spa.html",
+        "surdurulebilirlik.html"
+      ]
+    },
+    {
+      "path": "assets/client/policy-quality.webp",
+      "mime": "image/webp",
+      "bytes": 52700,
+      "sha256": "891de45f39398037eba01d5762941a31c4e1fbad5f6499d4a3241a8117b5944f",
+      "referenced_by": [
+        "kalite-laboratuvar.html",
+        "spa.html"
+      ]
+    },
+    {
+      "path": "assets/client/policy-supply-chain.webp",
+      "mime": "image/webp",
+      "bytes": 135976,
+      "sha256": "81e04ba4cae5bcd14b78bb4e9e92ec9d2d6f62b393766ccc5909ff079108f0fc",
+      "referenced_by": [
+        "spa.html",
+        "surdurulebilirlik.html"
+      ]
+    },
+    {
       "path": "assets/client/products-trio.webp",
       "mime": "image/webp",
       "bytes": 121094,
@@ -355,8 +439,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 78909,
-      "sha256": "a2127571af759055a05e8c099fc71cbcf3be95f3e20cdc1873944158b8109c17",
+      "bytes": 83724,
+      "sha256": "90a2478a71ce5bb2bd4f1617695f2b26aec02d91154a8d8a764ef1d3234f1fe1",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
@@ -370,8 +454,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 42666,
-      "sha256": "4d54f8b9a43f42dfdce4825c93dc6db010470c510ef633fa07dba004b562752d",
+      "bytes": 43773,
+      "sha256": "0c230a4bc99b1a405871fe10e6ccd5a5ee76675edea43ee3bbd8b27bdf43e118",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
