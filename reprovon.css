@@ -47,6 +47,9 @@
   --scrim-s1: 36%;
   --scrim-s2: 52%;
   --scrim-s3: 70%;
+  --trio-fade-solid: rgba(255, 255, 255, 1);
+  --trio-fade-mid: rgba(255, 255, 255, 0.58);
+  --trio-fade-zero: rgba(255, 255, 255, 0);
 
   --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
   --f-heading: var(--font-sans);
@@ -93,6 +96,9 @@ html[data-theme="dark"] {
   --scrim-s1: 38%;
   --scrim-s2: 56%;
   --scrim-s3: 76%;
+  --trio-fade-solid: rgba(16, 17, 17, 1);
+  --trio-fade-mid: rgba(16, 17, 17, 0.58);
+  --trio-fade-zero: rgba(16, 17, 17, 0);
 }
 
 /* ---------------------------------------------------------------- Base reset */
@@ -229,8 +235,6 @@ button, input, select, textarea {
 
 .section--subtle {
   background: var(--bg-subtle);
-  border-top: 1px solid var(--line-hairline);
-  border-bottom: 1px solid var(--line-hairline);
 }
 
 .eyebrow {
@@ -818,7 +822,11 @@ html[data-theme="dark"] .hero__video {
 .page-opener {
   padding: 64px 0 56px;
   background: var(--bg-subtle);
-  border-bottom: 1px solid var(--line-hairline);
+}
+
+.page-opener--flow {
+  background: var(--bg-primary);
+  padding: 64px 0 32px;
 }
 
 .page-opener h1 {
@@ -1522,8 +1530,7 @@ html[data-theme="dark"] .hero__video {
   flex-wrap: wrap;
   gap: 8px 20px;
   margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-hairline);
+  padding-top: 0;
 }
 
 .meta-tag {
@@ -1540,10 +1547,14 @@ html[data-theme="dark"] .hero__video {
 }
 
 /* ---------------------------------------------------------------- Products page */
+#urun-listesi {
+  padding-top: 40px;
+}
+
 .product-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--line-hairline);
+  border-top: 0;
 }
 
 .product-row {
@@ -1553,6 +1564,10 @@ html[data-theme="dark"] .hero__video {
   align-items: center;
   padding: 56px 0;
   border-bottom: 1px solid var(--line-hairline);
+}
+
+.product-row:last-child {
+  border-bottom: 0;
 }
 
 /* Transparent studio cutouts float directly on Light and Dark canvas */
@@ -1623,10 +1638,12 @@ html[data-theme="dark"] .hero__video {
   background-color: var(--table-hover);
 }
 
-/* Interactive Product Trio Stage (full-bleed edge-to-edge, dot-only hover hotspots) */
+/* Interactive Product Trio Stage (full-bleed edge-to-edge, seamless vertical melt, dot-only hover hotspots) */
 .section--trio {
   padding: 0;
-  border-bottom: 1px solid var(--line-hairline);
+  border-top: 0;
+  border-bottom: 0;
+  background: var(--bg-primary);
 }
 
 .product-trio {
@@ -1637,6 +1654,28 @@ html[data-theme="dark"] .hero__video {
   border-radius: 0;
   background: var(--surface-product);
   overflow: hidden;
+}
+
+.product-trio::before,
+.product-trio::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.product-trio::before {
+  top: 0;
+  height: 15%;
+  background: linear-gradient(180deg, var(--trio-fade-solid) 0%, var(--trio-fade-mid) 36%, var(--trio-fade-zero) 100%);
+}
+
+.product-trio::after {
+  bottom: 0;
+  height: 8%;
+  background: linear-gradient(0deg, var(--trio-fade-solid) 0%, var(--trio-fade-mid) 34%, var(--trio-fade-zero) 100%);
 }
 
 .product-trio__img {
@@ -1791,34 +1830,6 @@ html[data-theme="dark"] .hero__video {
 .product-trio__hotspot:focus-visible .product-trio__pin {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.6);
-}
-
-.product-trio__caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line-hairline);
-  font-size: 13.5px;
-  color: var(--ink-muted);
-}
-
-.product-trio__legend {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.product-trio__legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--brand-forest);
 }
 
 /* ---------------------------------------------------------------- Applications & FAQ */

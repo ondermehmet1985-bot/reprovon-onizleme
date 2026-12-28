@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-28T09:02:00Z",
+  "generated_at": "2026-12-28T09:30:14Z",
   "checks": {
     "passed": true,
     "page_count": 7,
@@ -34,7 +34,7 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 28342,
+      "bytes": 27536,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -133,7 +133,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 209536,
+      "bytes": 208730,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -355,8 +355,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 60399,
-      "sha256": "f97f83808f34d06f50050a9469dcd510ed3b931add2c7cd8958653fd1d651710",
+      "bytes": 60633,
+      "sha256": "3a99ecaecc5e2593e08b3f640adfae328459aba6d9fd03d7d592326cecc4cfbb",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
