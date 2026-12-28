@@ -1,10 +1,10 @@
 {
   "root": ".",
-  "generated_at": "2026-12-26T09:50:34Z",
+  "generated_at": "2026-12-28T08:28:17Z",
   "checks": {
     "passed": true,
     "page_count": 7,
-    "asset_count": 18,
+    "asset_count": 19,
     "nested_prefix_violations": 0,
     "missing_files": 0,
     "unreferenced_assets": 0,
@@ -13,13 +13,8 @@
   "pages": [
     {
       "file": "index.html",
-      "bytes": 42834,
+      "bytes": 24751,
       "local_refs": [
-        "assets/client/app-decorative.webp",
-        "assets/client/app-injection.webp",
-        "assets/client/app-masterbatch.webp",
-        "assets/client/app-ps-sheet.webp",
-        "assets/client/app-xps.webp",
         "assets/client/favicon.svg",
         "assets/client/intro-loop.mp4",
         "assets/client/intro-loop.webm",
@@ -39,11 +34,12 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 25616,
+      "bytes": 28395,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
+        "assets/client/products-trio.webp",
         "assets/client/rgpps-black.webp",
         "assets/client/rgpps-crystal.webp",
         "assets/client/rgpps-honey.webp",
@@ -60,8 +56,13 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 37150,
+      "bytes": 53212,
       "local_refs": [
+        "assets/client/app-decorative.webp",
+        "assets/client/app-injection.webp",
+        "assets/client/app-masterbatch.webp",
+        "assets/client/app-ps-sheet.webp",
+        "assets/client/app-xps.webp",
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
@@ -78,7 +79,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 62280,
+      "bytes": 59780,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -96,7 +97,7 @@
     },
     {
       "file": "surdurulebilirlik.html",
-      "bytes": 42360,
+      "bytes": 71567,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -114,7 +115,7 @@
     },
     {
       "file": "hakkimizda-iletisim.html",
-      "bytes": 23990,
+      "bytes": 23920,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -132,7 +133,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 177791,
+      "bytes": 209825,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -145,6 +146,7 @@
         "assets/client/intro-poster.webp",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
+        "assets/client/products-trio.webp",
         "assets/client/rgpps-black.webp",
         "assets/client/rgpps-crystal.webp",
         "assets/client/rgpps-honey.webp",
@@ -167,8 +169,8 @@
       "bytes": 13746,
       "sha256": "b878d0499750ac77760437461825021fa97ba948e4cb4caa967b6314792572d9",
       "referenced_by": [
-        "index.html",
-        "spa.html"
+        "spa.html",
+        "uygulamalar.html"
       ]
     },
     {
@@ -177,8 +179,8 @@
       "bytes": 40424,
       "sha256": "405983f9485a5beb10aac4da9b7d2ed34fffe10d467a228bd5bd195bb2205763",
       "referenced_by": [
-        "index.html",
-        "spa.html"
+        "spa.html",
+        "uygulamalar.html"
       ]
     },
     {
@@ -187,8 +189,8 @@
       "bytes": 131820,
       "sha256": "c743fc739e8641742b514191799d556f75c86769c14baca75c31b914e07e1939",
       "referenced_by": [
-        "index.html",
-        "spa.html"
+        "spa.html",
+        "uygulamalar.html"
       ]
     },
     {
@@ -197,8 +199,8 @@
       "bytes": 11400,
       "sha256": "c06605a7e7274475137632e1ff410f8c840a4cd6c249ddaf9dbfdf7c6cc1d8ad",
       "referenced_by": [
-        "index.html",
-        "spa.html"
+        "spa.html",
+        "uygulamalar.html"
       ]
     },
     {
@@ -207,8 +209,8 @@
       "bytes": 41748,
       "sha256": "1b930946666bb65cb00859f49130a7b646b5caa1fe4bb4bee8925825bbfed77c",
       "referenced_by": [
-        "index.html",
-        "spa.html"
+        "spa.html",
+        "uygulamalar.html"
       ]
     },
     {
@@ -296,6 +298,16 @@
       ]
     },
     {
+      "path": "assets/client/products-trio.webp",
+      "mime": "image/webp",
+      "bytes": 121094,
+      "sha256": "15ba0085c7154a93408122c66095006d614e7b7d34cf73bca891dec82ab33708",
+      "referenced_by": [
+        "spa.html",
+        "urunler.html"
+      ]
+    },
+    {
       "path": "assets/client/rgpps-black.webp",
       "mime": "image/webp",
       "bytes": 28022,
@@ -343,8 +355,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 52234,
-      "sha256": "ea15eb80735e5572386d58daf1519487f946d7ed7b92ce48fc9176a05fff7c64",
+      "bytes": 60917,
+      "sha256": "67aeaf7e2712a13e614a7675d7cea08619f0fbf8c1e1584fe3ce98e55dafab57",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
@@ -358,8 +370,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 29234,
-      "sha256": "d06de7297b1110a21d14195abcc41e70b0d0ad238a7ee36c9176849d30398efe",
+      "bytes": 31933,
+      "sha256": "cb1f79cf900e3367dce51d0909b0aa8bebf48b981921600e8f6922b0bed27f4d",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",

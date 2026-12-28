@@ -53,6 +53,7 @@
 
     renderThemeUi = () => {
       const isEn = currentLang === 'en';
+      const effective = resolveTheme(currentThemeMode);
       if (btn) {
         btn.setAttribute('data-mode', currentThemeMode);
         const modeLabel = currentThemeMode === 'dark'
@@ -66,7 +67,7 @@
         );
       }
       options.forEach((opt) => {
-        opt.setAttribute('aria-checked', opt.getAttribute('data-theme-choice') === currentThemeMode ? 'true' : 'false');
+        opt.setAttribute('aria-checked', opt.getAttribute('data-theme-choice') === effective ? 'true' : 'false');
       });
     };
 
@@ -521,8 +522,74 @@
     });
   }
 
+  function initPolicyTabs() {
+    document.querySelectorAll('[data-policy-tabs]').forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll('.policy-tab[role="tab"]'));
+      const panels = Array.from(root.querySelectorAll('.policy-panel[role="tabpanel"]'));
+      if (!tabs.length || !panels.length) return;
+
+      const activate = (idx, moveFocus) => {
+        const clamped = ((idx % tabs.length) + tabs.length) % tabs.length;
+        tabs.forEach((tab, i) => {
+          const active = i === clamped;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          tab.classList.toggle('is-active', active);
+          if (active && moveFocus) tab.focus();
+        });
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== clamped;
+        });
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(idx, false));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activate(idx + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activate(idx - 1, true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(0, true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs.length - 1, true);
+          }
+        });
+      });
+
+      window.ReprovonSite = window.ReprovonSite || {};
+      window.ReprovonSite.openPolicyTab = (id) => {
+        const matchIdx = panels.findIndex((p) => p.id === id);
+        if (matchIdx >= 0) activate(matchIdx, false);
+      };
+
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      const initialIdx = hash ? panels.findIndex((p) => p.id === hash || hash.endsWith('--' + p.id)) : -1;
+      activate(initialIdx >= 0 ? initialIdx : 0, false);
+    });
+  }
+
+  function initProductTrio() {
+    document.querySelectorAll('.product-trio__zone[href^="#"]').forEach((zone) => {
+      zone.addEventListener('click', () => {
+        const targetId = (zone.getAttribute('href') || '').slice(1);
+        if (!targetId) return;
+        const target = document.getElementById(targetId);
+        if (!target || isReducedMotion()) return;
+        target.classList.remove('is-target-pulse');
+        void target.offsetWidth;
+        target.classList.add('is-target-pulse');
+        setTimeout(() => target.classList.remove('is-target-pulse'), 900);
+      });
+    });
+  }
+
   function initScrollReveal() {
-    const sel = '.sector-showcase, .kpi-item, .editorial-block, .product-row, .lab-row, .process-step';
+    const sel = '.sector-showcase, .product-trio, .kpi-item, .editorial-block, .product-row, .lab-row, .process-step, .benefit-item';
     const items = Array.from(document.querySelectorAll(sel));
     if (!items.length || !('IntersectionObserver' in window) || isReducedMotion()) {
       items.forEach((el) => el.classList.add('is-revealed'));
@@ -849,6 +916,8 @@
     initMobileNav();
     initSampleForm();
     initSectorShowcase();
+    initPolicyTabs();
+    initProductTrio();
     initScrollReveal();
     initKpiCounters();
     initScrollProgressAndSpy();
