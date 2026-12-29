@@ -65,6 +65,12 @@
   --hairline-lo: #BAC3BE;
   --hairline-stroke: 1.15;
 
+  --gm-bg: #FFFFFF;
+  --gm-tint: none;
+  --gm-ink: #151716;
+  --gm-accent: #1F6B43;
+  --gm-scrim: radial-gradient(ellipse 52% 38% at 50% 50%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.44) 55%, rgba(255, 255, 255, 0) 100%);
+
   --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
   --f-heading: var(--font-sans);
   --f-body: var(--font-sans);
@@ -129,6 +135,11 @@ html[data-theme="dark"] {
   --hairline-mid: #5F6A64;
   --hairline-lo: #313834;
   --hairline-stroke: 1.15;
+  --gm-bg: #0B0D0C;
+  --gm-tint: radial-gradient(circle at 24% 32%, rgba(31, 107, 67, 0.14) 0%, transparent 56%);
+  --gm-ink: #EEF4F0;
+  --gm-accent: #3CC982;
+  --gm-scrim: radial-gradient(ellipse 52% 38% at 50% 50%, rgba(11, 13, 12, 0.74) 0%, rgba(11, 13, 12, 0.36) 55%, rgba(11, 13, 12, 0) 100%);
   --h-light-weight: 350;
   --lead-light-weight: 380;
 }
@@ -140,7 +151,6 @@ html[data-theme="dark"] {
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background: var(--bg-primary);
 }
@@ -1182,6 +1192,73 @@ html[data-theme="dark"] .hero__video {
 .lo-manifesto-cta {
   margin-top: clamp(32px, 5vh, 52px);
   justify-content: center;
+}
+
+.granule-morph {
+  position: relative;
+  height: 480vh;
+  background: var(--gm-bg);
+  scroll-margin-top: var(--nav-h);
+}
+
+.granule-morph__stage {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100svh - var(--nav-h));
+  min-height: 520px;
+  overflow: hidden;
+  background-color: var(--gm-bg);
+  background-image: var(--gm-tint);
+  color: var(--gm-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.granule-morph__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.granule-morph__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--gm-scrim);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.granule-morph__copy {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 40px, 960px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.granule-morph__title {
+  margin: 0;
+  font-family: var(--f-heading);
+  font-size: clamp(2rem, 4.7vw, 4.05rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  color: var(--gm-ink);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center center;
+  will-change: opacity, transform;
+}
+
+.granule-morph__dot {
+  color: var(--gm-accent);
 }
 
 @media (min-width: 768px) {
@@ -4396,6 +4473,17 @@ html[data-theme="dark"] .site-footer {
   .lo-manifesto {
     font-size: clamp(2rem, 9.2vw, 3.1rem);
   }
+  .granule-morph {
+    height: 360vh;
+  }
+  .granule-morph__stage {
+    min-height: 480px;
+  }
+  .granule-morph__title {
+    font-size: clamp(1.75rem, 7.6vw, 2.55rem);
+    max-width: 15ch;
+    margin: 0 auto;
+  }
   #urun-listesi {
     padding-top: 14px;
   }
@@ -5343,6 +5431,27 @@ html.has-reveal .reveal-item.is-revealed {
   .lo-manifesto {
     transform: none !important;
     letter-spacing: -0.036em !important;
+  }
+  .granule-morph {
+    height: auto;
+    min-height: calc(100svh - var(--nav-h));
+  }
+  .granule-morph__stage {
+    position: relative;
+    top: auto;
+    height: calc(100svh - var(--nav-h));
+    min-height: 560px;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: clamp(56px, 10vh, 88px);
+  }
+  .granule-morph__scrim {
+    display: none;
+  }
+  .granule-morph__title {
+    opacity: 1 !important;
+    transform: none !important;
+    font-size: clamp(1.75rem, 3.6vw, 2.9rem);
   }
   html.has-reveal .reveal-item {
     opacity: 1;

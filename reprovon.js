@@ -11,6 +11,9 @@
   let currentThemeMode = 'auto';
   let renderVideoUi = () => {};
   let renderThemeUi = () => {};
+  let granuleMorphThemeFn = () => {};
+  let granuleMorphViewFn = () => {};
+  let granuleMorphMotionFn = () => {};
 
   function resolveTheme(mode) {
     if (mode === 'light' || mode === 'dark') return mode;
@@ -36,6 +39,7 @@
     }
 
     renderThemeUi();
+    granuleMorphThemeFn(effective);
 
     if (persist) {
       try { localStorage.setItem(THEME_KEY, mode); } catch {}
@@ -2731,7 +2735,6 @@ var HL = (() => {
     const quoteEl = document.getElementById('loQuote');
     if (!quoteEl) return;
 
-    const manifestoEl = document.getElementById('manifestoTitle');
     const stageEl = document.getElementById('manifesto-diyalog');
     const cueBtn = document.getElementById('scrollCueBtn');
 
@@ -2753,11 +2756,13 @@ var HL = (() => {
     };
 
     let charSpans = [];
+    let lastLitCount = -1;
 
     const buildQuoteChars = (lang) => {
       const lines = HOME_QUOTE_LINES[lang === 'en' ? 'en' : 'tr'];
       quoteEl.innerHTML = '';
       charSpans = [];
+      lastLitCount = -1;
       lines.forEach((lineObj) => {
         const lineEl = document.createElement('span');
         lineEl.className = 'lo-line ' + lineObj.cls;
@@ -2782,37 +2787,34 @@ var HL = (() => {
     };
 
     const updateKineticScroll = () => {
-      if (quoteEl.closest('[hidden]')) return;
+      if (quoteEl.closest('[hidden]') || !charSpans.length) return;
       if (isReducedMotion()) {
-        for (let i = 0; i < charSpans.length; i++) {
-          charSpans[i].classList.add('is-on');
-        }
-        if (manifestoEl) {
-          manifestoEl.style.transform = '';
-          manifestoEl.style.letterSpacing = '';
+        if (lastLitCount !== charSpans.length) {
+          for (let i = 0; i < charSpans.length; i++) {
+            charSpans[i].classList.add('is-on');
+          }
+          lastLitCount = charSpans.length;
         }
         return;
       }
 
       const vh = window.innerHeight || 900;
-      if (charSpans.length) {
-        const r = quoteEl.getBoundingClientRect();
+      const r = quoteEl.getBoundingClientRect();
+      let litCount;
+      if (r.bottom < -100) {
+        litCount = charSpans.length;
+      } else if (r.top > vh + 100) {
+        litCount = 0;
+      } else {
         const start = vh * 0.88;
         const end = vh * 0.24;
         const t = Math.max(0, Math.min(1, (start - r.top) / Math.max(1, (start - end) + r.height * 0.62)));
-        const litCount = Math.round(t * charSpans.length);
-        for (let i = 0; i < charSpans.length; i++) {
-          charSpans[i].classList.toggle('is-on', i < litCount);
-        }
+        litCount = Math.round(t * charSpans.length);
       }
-
-      if (manifestoEl) {
-        const mr = manifestoEl.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (vh * 0.95 - mr.top) / Math.max(1, vh * 0.65)));
-        const scale = 0.94 + p * 0.06;
-        const tracking = -0.006 - p * 0.030;
-        manifestoEl.style.transform = `scale(${scale.toFixed(4)})`;
-        manifestoEl.style.letterSpacing = `${tracking.toFixed(4)}em`;
+      if (litCount === lastLitCount) return;
+      lastLitCount = litCount;
+      for (let i = 0; i < charSpans.length; i++) {
+        charSpans[i].classList.toggle('is-on', i < litCount);
       }
     };
 
@@ -2833,6 +2835,1080 @@ var HL = (() => {
 
     buildQuoteChars(currentLang);
     updateKineticScroll();
+  }
+
+  function initGranuleMorph() {
+    const section = document.getElementById('gelecegin-kazanildigi-yer');
+    const stage = document.getElementById('granuleMorphStage');
+    const canvas = document.getElementById('granuleMorphCanvas');
+    const titleEl = document.getElementById('manifestoTitle');
+    const scrimEl = document.getElementById('granuleFlowScrim');
+    const headerEl = document.querySelector('.site-header');
+    if (!section || !stage || !canvas) return;
+
+    const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const mulberry32 = (seed) => {
+      let a = seed >>> 0;
+      return () => {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    };
+    const isHidden = () => Boolean(section.closest('[hidden]'));
+
+    // Exact circular emblem <path> geometry from logo-dark-bg.svg (lines 15-16)
+    const ARC_GREEN_D = 'M157.09,23.63c-.74-.45-1.49-.88-2.24-1.3l-34.63,34.63c4.94.92,9.47,2.65,13.57,5.19,6.44,4,11.51,9.51,15.19,16.54,3.68,7.03,5.52,15.14,5.52,24.35s-1.79,17.39-5.35,24.53c-3.57,7.15-8.63,12.72-15.19,16.72-4.32,2.63-9.07,4.38-14.24,5.28l-39.57,39.57c9.76,3.65,20.28,5.48,31.54,5.48,16.8,0,31.94-4.05,45.4-12.17,13.46-8.11,24.11-19.13,31.93-33.07,7.82-13.93,11.74-29.49,11.74-46.7s-3.92-32.64-11.74-46.33c-7.83-13.69-18.47-24.59-31.93-32.71Z';
+    const ARC_LIGHT_D = 'M89.25,144.28c-6.45-4-11.51-9.57-15.19-16.72-3.68-7.14-5.52-15.32-5.52-24.53s1.84-17.32,5.52-24.35c3.68-7.02,8.74-12.54,15.19-16.54,3.73-2.31,7.78-3.94,12.13-4.91l40.7-40.71c-9.5-3.38-19.75-5.08-30.74-5.08-16.57,0-31.65,4.06-45.23,12.17-13.58,8.12-24.29,19.02-32.11,32.71-7.83,13.69-11.74,29.13-11.74,46.33s3.97,32.77,11.91,46.7c7.94,13.93,18.64,24.96,32.11,33.07.42.25.84.49,1.26.73l33.95-33.95c-4.4-.97-8.49-2.6-12.25-4.94Z';
+
+    const TWO_PI = Math.PI * 2;
+    const forceGL = /[?&]renderer=webgl\b/.test(window.location.search);
+    const glOpts = {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      premultipliedAlpha: false,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: isReducedMotion() || forceGL,
+    };
+
+    let gl = null;
+    let ctx2d = null;
+    let useWebGL = false;
+    let glProgram = null;
+    let glUniforms = null;
+    let glAttribs = null;
+    let glBuffers = null;
+    let maxGlDpr = 2;
+    let slowGlFrames = 0;
+    let slowGlDtSum = 0;
+
+    function compileShader(g, type, src) {
+      const sh = g.createShader(type);
+      g.shaderSource(sh, src);
+      g.compileShader(sh);
+      if (!g.getShaderParameter(sh, g.COMPILE_STATUS)) {
+        g.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    function hasHardwareWebGL() {
+      if (forceGL) return true;
+      let probe = null;
+      let pg = null;
+      try {
+        probe = document.createElement('canvas');
+        probe.width = 1;
+        probe.height = 1;
+        pg = probe.getContext('webgl2', { powerPreference: 'high-performance' })
+          || probe.getContext('webgl', { powerPreference: 'high-performance' });
+        if (!pg) return false;
+        const ext = pg.getExtension('WEBGL_debug_renderer_info');
+        const ren = ext ? String(pg.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : '';
+        if (/swiftshader|llvmpipe|software|mesa offscreen|basic render|subzero/i.test(ren)) {
+          return false;
+        }
+        return true;
+      } catch (_) {
+        return false;
+      } finally {
+        try {
+          if (pg) pg.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch (_) {}
+      }
+    }
+
+    function setupWebGL() {
+      if (!hasHardwareWebGL()) return false;
+      let g = null;
+      try {
+        g = canvas.getContext('webgl2', glOpts) || canvas.getContext('webgl', glOpts);
+      } catch (_) {
+        g = null;
+      }
+      if (!g) return false;
+
+      const vsSrc = [
+        'precision highp float;',
+        'attribute vec4 aOpen;',
+        'attribute vec3 aSphere;',
+        'attribute vec2 aLogo;',
+        'attribute vec4 aMeta;',
+        'attribute vec3 aColorMeta;',
+        'uniform vec2 uRes;',
+        'uniform vec2 uCenter;',
+        'uniform float uDpr;',
+        'uniform float uEmblemSize;',
+        'uniform float uTLead;',
+        'uniform float uTMid;',
+        'uniform float uTTrail;',
+        'uniform float uFlowClock;',
+        'uniform float uThemeMix;',
+        'uniform float uReduced;',
+        'uniform vec2 uPtrNorm;',
+        'uniform vec2 uPtrPx;',
+        'uniform float uPtrActive;',
+        'varying vec4 vColor;',
+        'const float PI = 3.14159265359;',
+        'vec2 rot2(vec2 v, float a) {',
+        '  float c = cos(a);',
+        '  float s = sin(a);',
+        '  return vec2(v.x * c - v.y * s, v.x * s + v.y * c);',
+        '}',
+        'void main() {',
+        '  float p = aMeta.x < 0.5',
+        '    ? mix(uTLead, uTMid, aMeta.x * 2.0)',
+        '    : mix(uTMid, uTTrail, (aMeta.x - 0.5) * 2.0);',
+        '  if (uReduced > 0.5) p = 1.0;',
+        '',
+        '  float zNorm = fract(aOpen.z + uFlowClock * (0.048 + aOpen.w * 0.036));',
+        '  float zEdgeFade = smoothstep(0.0, 0.12, zNorm) * smoothstep(1.0, 0.86, zNorm);',
+        '  float zPos = (zNorm - 0.5) * 680.0;',
+        '  float xWrap = fract(aOpen.x + 0.5 + uFlowClock * (0.015 + aOpen.w * 0.012)) - 0.5;',
+        '  float yWave = aOpen.y + sin(uFlowClock * 0.6 + aMeta.w + zNorm * 3.1) * 0.03;',
+        '  vec3 pOpen = vec3(',
+        '    xWrap * uRes.x * 1.18 + uPtrNorm.x * zPos * 0.055,',
+        '    yWave * uRes.y * 1.12 + uPtrNorm.y * zPos * 0.055,',
+        '    zPos',
+        '  );',
+        '',
+        '  float u1 = uReduced > 0.5 ? 1.0 : smoothstep(0.24, 0.62, p);',
+        '  float u2 = uReduced > 0.5 ? 1.0 : smoothstep(0.58, 0.88, p);',
+        '',
+        '  float sphereR = uEmblemSize * 0.44;',
+        '  vec3 pVortex = aSphere * sphereR;',
+        '  vec2 vxz = rot2(vec2(pVortex.x, pVortex.z), uFlowClock * 0.48 + u1 * 1.65);',
+        '  pVortex.x = vxz.x;',
+        '  pVortex.z = vxz.y;',
+        '  vec2 vyz = rot2(vec2(pVortex.y, pVortex.z), 0.24 + sin(uFlowClock * 0.3) * 0.08);',
+        '  pVortex.y = vyz.x;',
+        '  pVortex.z = vyz.y;',
+        '',
+        '  vec3 p12 = mix(pOpen, pVortex, u1);',
+        '  float twist1 = sin(u1 * PI) * aMeta.y * 0.72 * (1.0 - uReduced);',
+        '  vec2 t1xy = rot2(p12.xy, twist1);',
+        '  p12.x = t1xy.x;',
+        '  p12.y = t1xy.y;',
+        '  vec2 t1xz = rot2(vec2(p12.x, p12.z), twist1 * 0.45);',
+        '  p12.x = t1xz.x;',
+        '  p12.z = t1xz.y;',
+        '',
+        '  float shim = (u2 > 0.82 && uReduced < 0.5) ? (u2 - 0.82) / 0.18 : 0.0;',
+        '  vec3 pLogo = vec3(',
+        '    aLogo.x * uEmblemSize + cos(aMeta.w + uFlowClock * 0.95) * 0.45 * shim,',
+        '    aLogo.y * uEmblemSize + sin(aMeta.w * 1.17 + uFlowClock * 1.05) * 0.45 * shim,',
+        '    sin(aMeta.w + uFlowClock * 0.65) * 3.0 * shim',
+        '  );',
+        '',
+        '  vec3 pos = mix(p12, pLogo, u2);',
+        '  float twist2 = sin(u2 * PI) * aMeta.y * 0.28 * (1.0 - uReduced);',
+        '  vec2 t2xy = rot2(pos.xy, twist2);',
+        '  pos.x = t2xy.x;',
+        '  pos.y = t2xy.y;',
+        '',
+        '  float fov = 900.0;',
+        '  float persp = fov / max(180.0, fov - pos.z);',
+        '  vec2 screenPx = uCenter + pos.xy * persp;',
+        '',
+        '  if (u2 > 0.72 && uPtrActive > 0.5 && uReduced < 0.5) {',
+        '    vec2 dp = screenPx - uPtrPx;',
+        '    float dist = length(dp);',
+        '    if (dist > 0.1 && dist < 88.0) {',
+        '      float f = 1.0 - dist / 88.0;',
+        '      float k = f * f * (u2 - 0.72) / 0.28;',
+        '      screenPx += (dp / dist) * (9.0 * k);',
+        '      pos.z += 24.0 * k;',
+        '    }',
+        '  }',
+        '',
+        '  float ptPersp = fov / max(180.0, fov - pos.z);',
+        '  vec2 ndc = vec2(',
+        '    (screenPx.x / uRes.x) * 2.0 - 1.0,',
+        '    1.0 - (screenPx.y / uRes.y) * 2.0',
+        '  );',
+        '  gl_Position = vec4(ndc, 0.0, 1.0);',
+        '  gl_PointSize = clamp(aMeta.z * ptPersp * mix(1.0, 1.06, u2) * uDpr, 1.5, 11.0);',
+        '',
+        '  float tone = aColorMeta.y;',
+        '  float isAccent = aColorMeta.z;',
+        '  float part = aColorMeta.x;',
+        '',
+        '  vec3 lightFlowNeutral = mix(vec3(0.082, 0.090, 0.086), vec3(0.560, 0.608, 0.584), tone);',
+        '  vec3 lightFlowAccent = mix(vec3(0.122, 0.420, 0.263), vec3(0.169, 0.518, 0.329), tone);',
+        '  vec3 lightFlow = mix(lightFlowNeutral, lightFlowAccent, isAccent);',
+        '  vec3 lightLogoLeft = mix(vec3(0.078, 0.090, 0.086), vec3(0.184, 0.212, 0.200), tone);',
+        '  vec3 lightLogoRight = mix(vec3(0.098, 0.353, 0.220), vec3(0.157, 0.522, 0.329), tone);',
+        '  vec3 lightLogo = mix(lightLogoLeft, lightLogoRight, part);',
+        '',
+        '  vec3 darkFlowNeutral = mix(vec3(0.933, 0.957, 0.941), vec3(0.435, 0.502, 0.467), tone);',
+        '  vec3 darkFlowAccent = mix(vec3(0.235, 0.788, 0.510), vec3(0.137, 0.420, 0.259), tone);',
+        '  vec3 darkFlow = mix(darkFlowNeutral, darkFlowAccent, isAccent);',
+        '  vec3 darkLogoLeft = mix(vec3(0.933, 0.957, 0.941), vec3(0.753, 0.808, 0.776), tone);',
+        '  vec3 darkLogoRight = mix(vec3(0.235, 0.788, 0.510), vec3(0.137, 0.588, 0.353), tone);',
+        '  vec3 darkLogo = mix(darkLogoLeft, darkLogoRight, part);',
+        '',
+        '  float colorMix = uReduced > 0.5 ? 1.0 : smoothstep(0.46, 0.82, p);',
+        '  vec3 rgb = mix(mix(lightFlow, lightLogo, colorMix), mix(darkFlow, darkLogo, colorMix), uThemeMix);',
+        '  float openAlpha = zEdgeFade * mix(0.30, 0.84, zNorm);',
+        '  float alpha = uReduced > 0.5 ? 0.94 : mix(openAlpha, 0.94, max(u1 * 0.72, u2));',
+        '  vColor = vec4(rgb, alpha);',
+        '}',
+      ].join('\n');
+
+      const fsSrc = [
+        'precision mediump float;',
+        'varying vec4 vColor;',
+        'void main() {',
+        '  float d = length(gl_PointCoord - 0.5);',
+        '  if (d > 0.5) discard;',
+        '  float edge = smoothstep(0.5, 0.24, d);',
+        '  gl_FragColor = vec4(vColor.rgb, vColor.a * edge);',
+        '}',
+      ].join('\n');
+
+      const vs = compileShader(g, g.VERTEX_SHADER, vsSrc);
+      const fs = compileShader(g, g.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return false;
+
+      const prog = g.createProgram();
+      g.attachShader(prog, vs);
+      g.attachShader(prog, fs);
+      g.linkProgram(prog);
+      g.deleteShader(vs);
+      g.deleteShader(fs);
+      if (!g.getProgramParameter(prog, g.LINK_STATUS)) {
+        g.deleteProgram(prog);
+        return false;
+      }
+
+      gl = g;
+      glProgram = prog;
+      gl.useProgram(glProgram);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+
+      glAttribs = {
+        aOpen: gl.getAttribLocation(prog, 'aOpen'),
+        aSphere: gl.getAttribLocation(prog, 'aSphere'),
+        aLogo: gl.getAttribLocation(prog, 'aLogo'),
+        aMeta: gl.getAttribLocation(prog, 'aMeta'),
+        aColorMeta: gl.getAttribLocation(prog, 'aColorMeta'),
+      };
+      glUniforms = {
+        uRes: gl.getUniformLocation(prog, 'uRes'),
+        uCenter: gl.getUniformLocation(prog, 'uCenter'),
+        uDpr: gl.getUniformLocation(prog, 'uDpr'),
+        uEmblemSize: gl.getUniformLocation(prog, 'uEmblemSize'),
+        uTLead: gl.getUniformLocation(prog, 'uTLead'),
+        uTMid: gl.getUniformLocation(prog, 'uTMid'),
+        uTTrail: gl.getUniformLocation(prog, 'uTTrail'),
+        uFlowClock: gl.getUniformLocation(prog, 'uFlowClock'),
+        uThemeMix: gl.getUniformLocation(prog, 'uThemeMix'),
+        uReduced: gl.getUniformLocation(prog, 'uReduced'),
+        uPtrNorm: gl.getUniformLocation(prog, 'uPtrNorm'),
+        uPtrPx: gl.getUniformLocation(prog, 'uPtrPx'),
+        uPtrActive: gl.getUniformLocation(prog, 'uPtrActive'),
+      };
+      glBuffers = {
+        open: gl.createBuffer(),
+        sphere: gl.createBuffer(),
+        logo: gl.createBuffer(),
+        meta: gl.createBuffer(),
+        colorMeta: gl.createBuffer(),
+      };
+      return true;
+    }
+
+    useWebGL = setupWebGL();
+    if (!useWebGL) {
+      ctx2d = canvas.getContext('2d', { alpha: false });
+      if (!ctx2d) return;
+    }
+    stage.dataset.renderer = useWebGL ? 'webgl' : '2d';
+
+    const BUCKET_COUNT = 16;
+    const PAL_LIGHT_RGB = [
+      [21, 23, 22, 0.80], [44, 52, 48, 0.68], [72, 82, 77, 0.56], [104, 115, 110, 0.46], [138, 150, 144, 0.36], [170, 180, 175, 0.26],
+      [31, 107, 67, 0.72], [43, 132, 84, 0.52],
+      [20, 23, 22, 0.96], [30, 35, 32, 0.93], [40, 47, 44, 0.90], [47, 54, 51, 0.88],
+      [25, 90, 56, 0.96], [31, 107, 67, 0.93], [36, 121, 76, 0.90], [40, 133, 84, 0.88],
+    ];
+    const PAL_DARK_RGB = [
+      [238, 244, 240, 0.82], [204, 216, 209, 0.68], [168, 184, 175, 0.54], [134, 152, 142, 0.42], [108, 125, 116, 0.32], [86, 102, 94, 0.24],
+      [60, 201, 130, 0.72], [35, 107, 66, 0.60],
+      [238, 244, 240, 0.96], [224, 233, 227, 0.93], [208, 220, 212, 0.90], [192, 206, 198, 0.88],
+      [60, 201, 130, 0.96], [51, 182, 115, 0.93], [42, 165, 102, 0.90], [35, 150, 90, 0.88],
+    ];
+    const activePalette2d = new Array(BUCKET_COUNT);
+    let lastPalMix = -1;
+    let darkGrad2d = null;
+    const bucketX = Array.from({ length: BUCKET_COUNT }, () => []);
+    const bucketY = Array.from({ length: BUCKET_COUNT }, () => []);
+    const bucketR = Array.from({ length: BUCKET_COUNT }, () => []);
+
+    function syncPalette2d(mix) {
+      if (Math.abs(mix - lastPalMix) < 0.008) return;
+      lastPalMix = mix;
+      for (let b = 0; b < BUCKET_COUNT; b++) {
+        const l = PAL_LIGHT_RGB[b];
+        const d = PAL_DARK_RGB[b];
+        const r = Math.round(l[0] + (d[0] - l[0]) * mix);
+        const g = Math.round(l[1] + (d[1] - l[1]) * mix);
+        const bl = Math.round(l[2] + (d[2] - l[2]) * mix);
+        const a = (l[3] + (d[3] - l[3]) * mix).toFixed(3);
+        activePalette2d[b] = `rgba(${r},${g},${bl},${a})`;
+      }
+    }
+
+    // Origin-clean 320x320 Path2D sampler (zero <img>, zero tainted canvas in file:// or standalone)
+    function sampleEmblemTargets(targetCount) {
+      const SIZE = 320;
+      const off = document.createElement('canvas');
+      off.width = SIZE;
+      off.height = SIZE;
+      const octx = off.getContext('2d');
+      octx.clearRect(0, 0, SIZE, SIZE);
+      octx.save();
+      octx.translate(22, 24);
+      octx.scale(1.24, 1.24);
+      octx.fillStyle = '#00FF00';
+      octx.fill(new Path2D(ARC_GREEN_D));
+      octx.fillStyle = '#FF0000';
+      octx.fill(new Path2D(ARC_LIGHT_D));
+      octx.restore();
+
+      const img = octx.getImageData(0, 0, SIZE, SIZE).data;
+      const isFilled = (x, y) => {
+        if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return 0;
+        const i = (y * SIZE + x) * 4;
+        if (img[i + 3] < 128) return 0;
+        return img[i + 1] > img[i] ? 2 : 1;
+      };
+
+      let minX = SIZE, maxX = 0, minY = SIZE, maxY = 0;
+      const edgePts = [];
+      const fillPts = [];
+
+      for (let y = 0; y < SIZE; y++) {
+        for (let x = 0; x < SIZE; x++) {
+          const kind = isFilled(x, y);
+          if (!kind) continue;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          const isEdge = (
+            isFilled(x - 1, y) !== kind ||
+            isFilled(x + 1, y) !== kind ||
+            isFilled(x, y - 1) !== kind ||
+            isFilled(x, y + 1) !== kind
+          );
+          if (isEdge) edgePts.push([x, y, kind === 2 ? 1 : 0]);
+          else fillPts.push([x, y, kind === 2 ? 1 : 0]);
+        }
+      }
+
+      const cx = (minX + maxX) * 0.5;
+      const cy = (minY + maxY) * 0.5;
+      const span = Math.max(maxX - minX, maxY - minY, 1);
+
+      const rng = mulberry32(20261229);
+      const targets = [];
+      const edgeCount = Math.min(Math.floor(targetCount * 0.14), edgePts.length);
+      const fillCount = targetCount - edgeCount;
+
+      function pickMany(pool, k, jitter) {
+        const idx = new Int32Array(pool.length);
+        for (let i = 0; i < pool.length; i++) idx[i] = i;
+        const take = Math.min(k, pool.length);
+        for (let i = 0; i < take; i++) {
+          const j = i + Math.floor(rng() * (pool.length - i));
+          const tmp = idx[i];
+          idx[i] = idx[j];
+          idx[j] = tmp;
+          const pt = pool[idx[i]];
+          targets.push({
+            tx: (pt[0] + (rng() - 0.5) * jitter - cx) / span,
+            ty: (pt[1] + (rng() - 0.5) * jitter - cy) / span,
+            part: pt[2],
+          });
+        }
+      }
+
+      pickMany(edgePts, edgeCount, 0.28);
+      pickMany(fillPts, fillCount, 0.85);
+      while (targets.length < targetCount && fillPts.length > 0) {
+        const pt = fillPts[Math.floor(rng() * fillPts.length)];
+        targets.push({
+          tx: (pt[0] + (rng() - 0.5) * 0.85 - cx) / span,
+          ty: (pt[1] + (rng() - 0.5) * 0.85 - cy) / span,
+          part: pt[2],
+        });
+      }
+      return targets;
+    }
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isMobile = false;
+    let count = 0;
+    let active = false;
+    let intersecting = false;
+    let rafId = 0;
+    let lastTs = 0;
+    let flowClock = 0;
+
+    let targetTimeline = 0;
+    let tLead = 0;
+    let tMid = 0;
+    let tTrail = 0;
+    let entryOpTarget = 0;
+    let entryOpSmooth = 0;
+    let themeTarget = html.dataset.theme === 'dark' ? 1 : 0;
+    let themeMix = themeTarget;
+
+    let ptrX = -9999;
+    let ptrY = -9999;
+    let ptrSmoothX = -9999;
+    let ptrSmoothY = -9999;
+    let ptrActive = 0;
+
+    let cachedNavH = 76;
+    let cachedSectionTop = 0;
+    let cachedStageH = 824;
+    let cachedScrollable = 1;
+    let cachedVh = 900;
+    let lastDocScrollHeight = 0;
+
+    let lastRenderMs = 0;
+    let avgRenderMs = 0;
+    let renderSamples = 0;
+
+    let arrOpen, arrSphere, arrLogo, arrMeta, arrColorMeta;
+
+    function bindAttrib(loc, buf, size) {
+      if (loc < 0) return;
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    }
+
+    function buildParticles(n) {
+      const targets = sampleEmblemTargets(n);
+      const rng = mulberry32(448811);
+      count = targets.length;
+
+      arrOpen = new Float32Array(count * 4);
+      arrSphere = new Float32Array(count * 3);
+      arrLogo = new Float32Array(count * 2);
+      arrMeta = new Float32Array(count * 4);
+      arrColorMeta = new Float32Array(count * 3);
+
+      for (let i = 0; i < count; i++) {
+        const tgt = targets[i];
+        const o4 = i * 4;
+        const o3 = i * 3;
+        const o2 = i * 2;
+
+        arrOpen[o4] = (rng() - 0.5) * 1.24;
+        arrOpen[o4 + 1] = (rng() - 0.5) * 1.24;
+        arrOpen[o4 + 2] = rng();
+        arrOpen[o4 + 3] = rng();
+
+        const u = rng();
+        const cosPhi = 2 * rng() - 1;
+        const sinPhi = Math.sqrt(Math.max(0, 1 - cosPhi * cosPhi));
+        const theta = rng() * TWO_PI;
+        const rad = Math.pow(u, 0.56);
+        arrSphere[o3] = rad * sinPhi * Math.cos(theta);
+        arrSphere[o3 + 1] = rad * sinPhi * Math.sin(theta);
+        arrSphere[o3 + 2] = rad * cosPhi;
+
+        arrLogo[o2] = tgt.tx;
+        arrLogo[o2 + 1] = tgt.ty;
+
+        const distNorm = clamp(Math.hypot(tgt.tx, tgt.ty) * 1.85, 0, 1);
+        const lag = clamp(distNorm * 0.62 + rng() * 0.38, 0, 1);
+        const swirl = (rng() < 0.5 ? -1 : 1) * (0.28 + rng() * 0.87);
+        const baseSize = isMobile ? (1.35 + rng() * 1.35) : (1.40 + rng() * 1.70);
+        const phase = rng() * TWO_PI;
+        arrMeta[o4] = lag;
+        arrMeta[o4 + 1] = swirl;
+        arrMeta[o4 + 2] = baseSize;
+        arrMeta[o4 + 3] = phase;
+
+        arrColorMeta[o3] = tgt.part;
+        arrColorMeta[o3 + 1] = rng();
+        arrColorMeta[o3 + 2] = rng() < 0.14 ? 1.0 : 0.0;
+      }
+
+      if (useWebGL && gl) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.open);
+        gl.bufferData(gl.ARRAY_BUFFER, arrOpen, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.sphere);
+        gl.bufferData(gl.ARRAY_BUFFER, arrSphere, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.logo);
+        gl.bufferData(gl.ARRAY_BUFFER, arrLogo, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.meta);
+        gl.bufferData(gl.ARRAY_BUFFER, arrMeta, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, glBuffers.colorMeta);
+        gl.bufferData(gl.ARRAY_BUFFER, arrColorMeta, gl.STATIC_DRAW);
+
+        bindAttrib(glAttribs.aOpen, glBuffers.open, 4);
+        bindAttrib(glAttribs.aSphere, glBuffers.sphere, 3);
+        bindAttrib(glAttribs.aLogo, glBuffers.logo, 2);
+        bindAttrib(glAttribs.aMeta, glBuffers.meta, 4);
+        bindAttrib(glAttribs.aColorMeta, glBuffers.colorMeta, 3);
+      }
+    }
+
+    function measureScrollBounds() {
+      if (isHidden()) return;
+      const sy = window.scrollY || window.pageYOffset || 0;
+      cachedVh = window.innerHeight || 900;
+      cachedNavH = (headerEl && headerEl.getBoundingClientRect().height) || 76;
+      const rect = section.getBoundingClientRect();
+      cachedSectionTop = rect.top + sy;
+      cachedStageH = stage.getBoundingClientRect().height || (cachedVh - cachedNavH);
+      cachedScrollable = Math.max(1, rect.height - cachedStageH);
+      lastDocScrollHeight = document.documentElement.scrollHeight;
+    }
+
+    function readScrollState() {
+      if (isHidden()) return targetTimeline;
+      const curDocH = document.documentElement.scrollHeight;
+      if (curDocH !== lastDocScrollHeight) {
+        measureScrollBounds();
+      }
+      if (isReducedMotion()) {
+        entryOpTarget = 1;
+        return 1;
+      }
+      const sy = window.scrollY || window.pageYOffset || 0;
+      const rectTop = cachedSectionTop - sy;
+      entryOpTarget = clamp((cachedVh * 0.72 - rectTop) / Math.max(1, cachedVh * 0.50), 0, 1);
+      return clamp((cachedNavH - rectTop) / cachedScrollable, 0, 1);
+    }
+
+    function resize() {
+      if (isHidden()) return;
+      const rect = stage.getBoundingClientRect();
+      const w = Math.max(240, Math.round(rect.width));
+      const h = Math.max(360, Math.round(rect.height));
+      const nextMobile = window.innerWidth < 768;
+      const nextDpr = useWebGL
+        ? Math.min(window.devicePixelRatio || 1, maxGlDpr)
+        : (nextMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : 1);
+
+      if (w === width && h === height && nextDpr === dpr && count > 0) {
+        measureScrollBounds();
+        return;
+      }
+
+      width = w;
+      height = h;
+      dpr = nextDpr;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      if (useWebGL && gl) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      } else if (ctx2d) {
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        darkGrad2d = ctx2d.createRadialGradient(
+          width * 0.24, height * 0.32, 0,
+          width * 0.24, height * 0.32, Math.max(width, height) * 0.56
+        );
+        darkGrad2d.addColorStop(0, 'rgba(31, 107, 67, 0.14)');
+        darkGrad2d.addColorStop(1, 'rgba(11, 13, 12, 0)');
+      }
+
+      if (count === 0 || nextMobile !== isMobile) {
+        isMobile = nextMobile;
+        const n = useWebGL ? (isMobile ? 2000 : 4500) : (isMobile ? 1200 : 2800);
+        buildParticles(n);
+      }
+
+      measureScrollBounds();
+      targetTimeline = readScrollState();
+      if (isReducedMotion()) {
+        tLead = tMid = tTrail = 1;
+        entryOpSmooth = entryOpTarget = 1;
+      }
+      render();
+    }
+
+    function render2DFallback(reduced, emblemSize, cx, cy) {
+      const t0 = performance.now();
+
+      if (themeMix <= 0.001) {
+        ctx2d.fillStyle = '#FFFFFF';
+        ctx2d.fillRect(0, 0, width, height);
+      } else if (themeMix >= 0.999) {
+        ctx2d.fillStyle = '#0B0D0C';
+        ctx2d.fillRect(0, 0, width, height);
+        if (darkGrad2d) {
+          ctx2d.fillStyle = darkGrad2d;
+          ctx2d.fillRect(0, 0, width, height);
+        }
+      } else {
+        const bgR = Math.round(255 + (11 - 255) * themeMix);
+        const bgG = Math.round(255 + (13 - 255) * themeMix);
+        const bgB = Math.round(255 + (12 - 255) * themeMix);
+        ctx2d.fillStyle = `rgb(${bgR},${bgG},${bgB})`;
+        ctx2d.fillRect(0, 0, width, height);
+        if (darkGrad2d) {
+          ctx2d.save();
+          ctx2d.globalAlpha = themeMix;
+          ctx2d.fillStyle = darkGrad2d;
+          ctx2d.fillRect(0, 0, width, height);
+          ctx2d.restore();
+        }
+      }
+
+      syncPalette2d(themeMix);
+      for (let b = 0; b < BUCKET_COUNT; b++) {
+        bucketX[b].length = 0;
+        bucketY[b].length = 0;
+        bucketR[b].length = 0;
+      }
+
+      const fov = 900;
+      const sphereR = emblemSize * 0.44;
+      const angX = 0.24 + Math.sin(flowClock * 0.3) * 0.08;
+      const cosX = Math.cos(angX), sinX = Math.sin(angX);
+      const baseAngY = flowClock * 0.48;
+      const pNormX = ptrActive > 0.01 ? clamp((ptrSmoothX / Math.max(1, width)) * 2 - 1, -1, 1) : 0;
+      const pNormY = ptrActive > 0.01 ? clamp((ptrSmoothY / Math.max(1, height)) * 2 - 1, -1, 1) : 0;
+      const doPtr = !reduced && !isMobile && ptrActive > 0.01;
+      const flowW = width * 1.18;
+      const flowH = height * 1.12;
+      const redMul = reduced ? 0 : 1;
+
+      for (let i = 0; i < count; i++) {
+        const o4 = i * 4;
+        const o3 = i * 3;
+        const o2 = i * 2;
+        const lag = arrMeta[o4];
+        const swirl = arrMeta[o4 + 1];
+        const size = arrMeta[o4 + 2];
+        const phase = arrMeta[o4 + 3];
+
+        const p = reduced
+          ? 1
+          : (lag < 0.5 ? (tLead + (tMid - tLead) * lag * 2) : (tMid + (tTrail - tMid) * (lag - 0.5) * 2));
+
+        const u1 = reduced ? 1 : smoothstep(0.24, 0.62, p);
+        const u2 = reduced ? 1 : smoothstep(0.58, 0.88, p);
+
+        const zNorm = (((arrOpen[o4 + 2] + flowClock * (0.048 + arrOpen[o4 + 3] * 0.036)) % 1) + 1) % 1;
+        const zEdge = smoothstep(0, 0.12, zNorm) * smoothstep(1, 0.86, zNorm);
+        if (!reduced && u1 < 0.01 && zEdge < 0.05) continue;
+
+        let x, y, z;
+        if (reduced) {
+          x = arrLogo[o2] * emblemSize;
+          y = arrLogo[o2 + 1] * emblemSize;
+          z = 0;
+        } else {
+          const zPos = (zNorm - 0.5) * 680;
+          const xWrap = ((((arrOpen[o4] + 0.5 + flowClock * (0.015 + arrOpen[o4 + 3] * 0.012)) % 1) + 1) % 1) - 0.5;
+          const yWave = arrOpen[o4 + 1] + Math.sin(flowClock * 0.6 + phase + zNorm * 3.1) * 0.03;
+          const px0 = xWrap * flowW + pNormX * zPos * 0.055;
+          const py0 = yWave * flowH + pNormY * zPos * 0.055;
+
+          const ay = baseAngY + u1 * 1.65;
+          const cosY = Math.cos(ay), sinY = Math.sin(ay);
+          const spx = arrSphere[o3] * sphereR;
+          const spy = arrSphere[o3 + 1] * sphereR;
+          const spz = arrSphere[o3 + 2] * sphereR;
+          const vx = spx * cosY - spz * sinY;
+          const vz1 = spx * sinY + spz * cosY;
+          const vy = spy * cosX - vz1 * sinX;
+          const vz = spy * sinX + vz1 * cosX;
+
+          let p12x = px0 + (vx - px0) * u1;
+          let p12y = py0 + (vy - py0) * u1;
+          let p12z = zPos + (vz - zPos) * u1;
+
+          if (u1 > 0 && u1 < 1) {
+            const tw1 = Math.sin(u1 * Math.PI) * swirl * 0.72 * redMul;
+            const c1 = Math.cos(tw1), s1 = Math.sin(tw1);
+            const t1x = p12x * c1 - p12y * s1;
+            p12y = p12x * s1 + p12y * c1;
+            p12x = t1x;
+            const tw1z = tw1 * 0.45;
+            const c1z = Math.cos(tw1z), s1z = Math.sin(tw1z);
+            const t1xz = p12x * c1z - p12z * s1z;
+            p12z = p12x * s1z + p12z * c1z;
+            p12x = t1xz;
+          }
+
+          const shim = u2 > 0.82 ? (u2 - 0.82) / 0.18 : 0;
+          const lx = arrLogo[o2] * emblemSize + (shim ? Math.cos(phase + flowClock * 0.95) * 0.45 * shim : 0);
+          const ly = arrLogo[o2 + 1] * emblemSize + (shim ? Math.sin(phase * 1.17 + flowClock * 1.05) * 0.45 * shim : 0);
+          const lz = shim ? Math.sin(phase + flowClock * 0.65) * 3.0 * shim : 0;
+
+          x = p12x + (lx - p12x) * u2;
+          y = p12y + (ly - p12y) * u2;
+          z = p12z + (lz - p12z) * u2;
+
+          if (u2 > 0 && u2 < 1) {
+            const tw2 = Math.sin(u2 * Math.PI) * swirl * 0.28 * redMul;
+            const c2 = Math.cos(tw2), s2 = Math.sin(tw2);
+            const t2x = x * c2 - y * s2;
+            y = x * s2 + y * c2;
+            x = t2x;
+          }
+        }
+
+        const persp = fov / Math.max(180, fov - z);
+        let scrX = cx + x * persp;
+        let scrY = cy + y * persp;
+        let zLift = z;
+
+        if (doPtr && u2 > 0.72) {
+          const dxp = scrX - ptrSmoothX;
+          const dyp = scrY - ptrSmoothY;
+          const distSq = dxp * dxp + dyp * dyp;
+          if (distSq > 0.01 && distSq < 7744) {
+            const dist = Math.sqrt(distSq);
+            const f = 1 - dist / 88;
+            const k = f * f * ((u2 - 0.72) / 0.28) * ptrActive;
+            scrX += (dxp / dist) * (9.0 * k);
+            scrY += (dyp / dist) * (9.0 * k);
+            zLift += 24.0 * k;
+          }
+        }
+
+        const ptPersp = fov / Math.max(180, fov - zLift);
+        const pr = clamp(size * ptPersp * (1 + u2 * 0.06) * 0.46, 0.65, 2.9);
+
+        const part = arrColorMeta[o3];
+        const tone = arrColorMeta[o3 + 1];
+        const isAcc = arrColorMeta[o3 + 2] > 0.5;
+        const colMix = reduced ? 1 : smoothstep(0.46, 0.82, p);
+
+        let bucket;
+        if (colMix >= tone) {
+          bucket = part < 0.5
+            ? (8 + Math.min(3, Math.floor(tone * 4)))
+            : (12 + Math.min(3, Math.floor(tone * 4)));
+        } else if (isAcc) {
+          bucket = tone < 0.5 ? 6 : 7;
+        } else {
+          const visDepth = u1 > 0.01 ? (zNorm * (1 - u1) + 0.8 * u1) : (zNorm * zEdge);
+          bucket = Math.min(5, Math.max(0, Math.floor((1 - visDepth) * 6)));
+        }
+
+        bucketX[bucket].push(scrX);
+        bucketY[bucket].push(scrY);
+        bucketR[bucket].push(pr);
+      }
+
+      for (let b = 0; b < BUCKET_COUNT; b++) {
+        const xs = bucketX[b];
+        const len = xs.length;
+        if (len === 0) continue;
+        const ys = bucketY[b];
+        const rs = bucketR[b];
+        ctx2d.fillStyle = activePalette2d[b];
+        ctx2d.beginPath();
+        for (let j = 0; j < len; j++) {
+          const px = xs[j];
+          const py = ys[j];
+          const pr = rs[j];
+          ctx2d.moveTo(px + pr, py);
+          ctx2d.arc(px, py, pr, 0, TWO_PI);
+        }
+        ctx2d.fill();
+      }
+
+      lastRenderMs = performance.now() - t0;
+      renderSamples++;
+      avgRenderMs += (lastRenderMs - avgRenderMs) / Math.min(renderSamples, 30);
+    }
+
+    function render() {
+      if (isHidden() || width <= 0 || height <= 0) return;
+      const reduced = isReducedMotion();
+
+      let titleAlpha = 1;
+      let titleScale = 1;
+      let titleY = 0;
+      if (!reduced) {
+        const out = clamp((tMid - 0.24) / (0.36 - 0.24), 0, 1);
+        const oe = easeInOutCubic(out);
+        titleAlpha = entryOpSmooth * (1 - oe);
+        titleScale = 1 - oe * 0.035;
+        titleY = -oe * 10;
+      }
+      if (titleEl) {
+        titleEl.style.opacity = titleAlpha.toFixed(4);
+        titleEl.style.transform = `translate3d(0, ${titleY.toFixed(2)}px, 0) scale(${titleScale.toFixed(4)})`;
+      }
+      if (scrimEl) {
+        scrimEl.style.opacity = reduced ? '0' : titleAlpha.toFixed(4);
+      }
+
+      const emblemSize = reduced
+        ? (isMobile
+          ? Math.min(width * 0.62, height * 0.38, 220)
+          : Math.min(width * 0.34, height * 0.48, 340))
+        : (isMobile
+          ? Math.min(width * 0.76, height * 0.52, 290)
+          : Math.min(width * 0.42, height * 0.62, 430));
+      const cx = width * 0.5;
+      const cy = reduced
+        ? (isMobile ? height * 0.34 : height * 0.38)
+        : (height * 0.5);
+
+      if (!useWebGL || !gl) {
+        render2DFallback(reduced, emblemSize, cx, cy);
+        return;
+      }
+
+      const t0 = performance.now();
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(glProgram);
+      gl.uniform2f(glUniforms.uRes, width, height);
+      gl.uniform2f(glUniforms.uCenter, cx, cy);
+      gl.uniform1f(glUniforms.uDpr, dpr);
+      gl.uniform1f(glUniforms.uEmblemSize, emblemSize);
+      gl.uniform1f(glUniforms.uTLead, reduced ? 1.0 : tLead);
+      gl.uniform1f(glUniforms.uTMid, reduced ? 1.0 : tMid);
+      gl.uniform1f(glUniforms.uTTrail, reduced ? 1.0 : tTrail);
+      gl.uniform1f(glUniforms.uFlowClock, reduced ? 0.0 : flowClock);
+      gl.uniform1f(glUniforms.uThemeMix, themeMix);
+      gl.uniform1f(glUniforms.uReduced, reduced ? 1.0 : 0.0);
+
+      const pNormX = ptrActive > 0.01 ? clamp((ptrSmoothX / Math.max(1, width)) * 2 - 1, -1, 1) : 0;
+      const pNormY = ptrActive > 0.01 ? clamp((ptrSmoothY / Math.max(1, height)) * 2 - 1, -1, 1) : 0;
+      gl.uniform2f(glUniforms.uPtrNorm, pNormX, pNormY);
+      gl.uniform2f(glUniforms.uPtrPx, ptrSmoothX, ptrSmoothY);
+      gl.uniform1f(glUniforms.uPtrActive, (!reduced && !isMobile) ? ptrActive : 0.0);
+
+      gl.drawArrays(gl.POINTS, 0, count);
+
+      lastRenderMs = performance.now() - t0;
+      renderSamples++;
+      avgRenderMs += (lastRenderMs - avgRenderMs) / Math.min(renderSamples, 30);
+    }
+
+    function tick(ts) {
+      if (!active || isHidden()) {
+        active = false;
+        rafId = 0;
+        return;
+      }
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+
+      targetTimeline = readScrollState();
+      if (isReducedMotion()) {
+        tLead = tMid = tTrail = 1;
+        entryOpSmooth = 1;
+        themeMix = themeTarget;
+        render();
+        rafId = 0;
+        return;
+      }
+
+      if (useWebGL && dpr > 1) {
+        slowGlDtSum += dt;
+        slowGlFrames++;
+        if (slowGlFrames >= 12) {
+          const meanDt = slowGlDtSum / slowGlFrames;
+          slowGlFrames = 0;
+          slowGlDtSum = 0;
+          if (meanDt > 0.034) {
+            maxGlDpr = 1;
+            resize();
+          }
+        }
+      }
+
+      tLead += (targetTimeline - tLead) * (1 - Math.exp(-9.5 * dt));
+      tMid += (targetTimeline - tMid) * (1 - Math.exp(-5.8 * dt));
+      tTrail += (targetTimeline - tTrail) * (1 - Math.exp(-3.8 * dt));
+      entryOpSmooth += (entryOpTarget - entryOpSmooth) * (1 - Math.exp(-8.0 * dt));
+      themeMix += (themeTarget - themeMix) * (1 - Math.exp(-10.0 * dt));
+
+      if (Math.abs(targetTimeline - tLead) < 0.0002) tLead = targetTimeline;
+      if (Math.abs(targetTimeline - tMid) < 0.0002) tMid = targetTimeline;
+      if (Math.abs(targetTimeline - tTrail) < 0.0002) tTrail = targetTimeline;
+      if (Math.abs(entryOpTarget - entryOpSmooth) < 0.0005) entryOpSmooth = entryOpTarget;
+      if (Math.abs(themeTarget - themeMix) < 0.001) themeMix = themeTarget;
+
+      const scrollVel = targetTimeline - tMid;
+      flowClock += dt * (1.0 + Math.min(3.5, Math.abs(scrollVel) * 14.0));
+
+      if (ptrX > -1000) {
+        if (ptrSmoothX < -1000) {
+          ptrSmoothX = ptrX;
+          ptrSmoothY = ptrY;
+        } else {
+          const pk = 1 - Math.exp(-10.0 * dt);
+          ptrSmoothX += (ptrX - ptrSmoothX) * pk;
+          ptrSmoothY += (ptrY - ptrSmoothY) * pk;
+        }
+        ptrActive += (1 - ptrActive) * (1 - Math.exp(-10.0 * dt));
+      } else {
+        ptrActive += (0 - ptrActive) * (1 - Math.exp(-8.0 * dt));
+        if (ptrActive < 0.005) ptrActive = 0;
+      }
+
+      render();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (active || isHidden()) return;
+      active = true;
+      lastTs = 0;
+      if (isReducedMotion()) {
+        tLead = tMid = tTrail = 1;
+        entryOpSmooth = 1;
+        themeMix = themeTarget;
+        render();
+        return;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function stopLoop() {
+      active = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        intersecting = Boolean(entries[0] && entries[0].isIntersecting);
+        if (intersecting && !isHidden()) startLoop();
+        else stopLoop();
+      }, { rootMargin: '220px 0px 220px 0px' });
+      io.observe(section);
+    } else {
+      intersecting = true;
+      startLoop();
+    }
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => measureScrollBounds());
+      ro.observe(document.body);
+      ro.observe(section);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (isHidden()) return;
+      targetTimeline = readScrollState();
+      if (!active && !isReducedMotion()) {
+        tLead = tMid = tTrail = targetTimeline;
+        entryOpSmooth = entryOpTarget;
+        render();
+      } else if (isReducedMotion()) {
+        render();
+      }
+    }, { passive: true });
+
+    window.addEventListener('load', () => {
+      measureScrollBounds();
+      targetTimeline = readScrollState();
+      if (isReducedMotion()) tLead = tMid = tTrail = 1;
+      render();
+    }, { once: true });
+
+    window.addEventListener('resize', resize, { passive: true });
+
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      ptrX = e.clientX - r.left;
+      ptrY = e.clientY - r.top;
+    }, { passive: true });
+
+    stage.addEventListener('pointerleave', () => {
+      ptrX = -9999;
+      ptrY = -9999;
+    }, { passive: true });
+
+    granuleMorphThemeFn = (eff) => {
+      themeTarget = eff === 'dark' ? 1 : 0;
+      if (!active || isReducedMotion()) {
+        themeMix = themeTarget;
+        render();
+      }
+    };
+
+    granuleMorphMotionFn = () => {
+      if (isHidden()) return;
+      if (isReducedMotion()) {
+        stopLoop();
+        tLead = tMid = tTrail = targetTimeline = 1;
+        entryOpTarget = entryOpSmooth = 1;
+        themeMix = themeTarget;
+        render();
+      } else {
+        measureScrollBounds();
+        targetTimeline = readScrollState();
+        tLead = tMid = tTrail = targetTimeline;
+        entryOpSmooth = entryOpTarget;
+        if (intersecting) startLoop();
+        else render();
+      }
+    };
+
+    granuleMorphViewFn = () => {
+      if (isHidden()) {
+        stopLoop();
+        return;
+      }
+      resize();
+      measureScrollBounds();
+      targetTimeline = readScrollState();
+      tLead = tMid = tTrail = isReducedMotion() ? 1 : targetTimeline;
+      entryOpSmooth = isReducedMotion() ? 1 : entryOpTarget;
+      themeMix = html.dataset.theme === 'dark' ? 1 : 0;
+      themeTarget = themeMix;
+      render();
+      if (intersecting && !isReducedMotion()) startLoop();
+    };
+
+    Object.defineProperty(window, '__gmDebug', {
+      configurable: true,
+      get() {
+        return {
+          renderer: useWebGL ? 'webgl' : '2d',
+          count,
+          targetTimeline: +targetTimeline.toFixed(4),
+          tLead: +tLead.toFixed(4),
+          tMid: +tMid.toFixed(4),
+          tTrail: +tTrail.toFixed(4),
+          avgRenderMs: +avgRenderMs.toFixed(3),
+          lastRenderMs: +lastRenderMs.toFixed(3),
+        };
+      },
+    });
+
+    resize();
+    targetTimeline = readScrollState();
+    tLead = tMid = tTrail = isReducedMotion() ? 1 : targetTimeline;
+    entryOpSmooth = isReducedMotion() ? 1 : entryOpTarget;
+    themeMix = themeTarget;
+    render();
   }
 
   function initScrollReveal() {
@@ -3116,9 +4192,11 @@ var HL = (() => {
       if (rail) {
         const isHome = activePage === 'index';
         const showRail = isHome && window.innerWidth >= 1200;
-        if (footer && showRail) {
-          const fTop = footer.getBoundingClientRect().top;
-          rail.classList.toggle('is-hidden-footer', fTop < vh - 40);
+        if (showRail) {
+          const gmEl = scope.querySelector('#gelecegin-kazanildigi-yer') || document.getElementById('gelecegin-kazanildigi-yer');
+          const hideForGm = Boolean(gmEl && gmEl.getBoundingClientRect().top < vh * 0.45);
+          const hideForFooter = Boolean(footer && footer.getBoundingClientRect().top < vh - 40);
+          rail.classList.toggle('is-hidden-footer', hideForGm || hideForFooter);
         }
         const tracks = Array.from(rail.querySelectorAll('[data-granule-track]'));
         if (!showRail || isReducedMotion()) {
@@ -3163,6 +4241,7 @@ var HL = (() => {
     initLang();
     initHeroVideo();
     initHomeKineticStage();
+    initGranuleMorph();
     initMobileNav();
     initSampleForm();
     initSectorShowcase();
@@ -3183,6 +4262,7 @@ var HL = (() => {
           counterFinishAllFn();
         }
         homeKineticScrollFn();
+        granuleMorphMotionFn();
         processTimelineScrollFn();
         scrollRefreshFn();
       };
@@ -3203,6 +4283,7 @@ var HL = (() => {
       revealRefreshFn();
       counterRefreshFn();
       homeKineticScrollFn();
+      granuleMorphViewFn();
       processTimelineScrollFn();
       hairlineProcessViewFn();
       scrollRefreshFn();
