@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-29T06:35:15Z",
+  "generated_at": "2026-12-29T10:37:15Z",
   "checks": {
     "passed": true,
     "page_count": 7,
@@ -79,7 +79,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 99577,
+      "bytes": 56874,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -140,7 +140,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 252059,
+      "bytes": 209359,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -439,8 +439,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 89106,
-      "sha256": "d487402d6d2f97bbc7e47d56f2b34aa537d7e2aa04568516234ec52dfb45fa55",
+      "bytes": 105200,
+      "sha256": "4222cb2f415910c2cb0c3ef0e3b3e9fc84d5fa164324d3199f1c933d5e261aec",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
@@ -454,8 +454,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 43809,
-      "sha256": "6cee3ce79003585ecce20363e1800d4eb5c959357f438d572224a5399c870b49",
+      "bytes": 125120,
+      "sha256": "34ff1db9f51e26e5ca195652eb3584cc4c1d643faff5282e2a5105320b084333",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
