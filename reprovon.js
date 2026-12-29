@@ -1467,12 +1467,6 @@ var HL = (() => {
         tr: 'Toz, cold press takoz ve hot melt takoz gibi farklı malzemelerin hedef ürün özelliklerine uygun şekilde bir araya getirilmesi; kompozisyon yönetimi ve müşteri ihtiyaçlarına uygun ürün geliştirme yaklaşımı.',
         en: 'Bringing together distinct feedstock forms—powder, cold-press blocks, and hot-melt blocks—to meet target product properties through tailored composition management.',
       },
-      blends: {
-        tr: ['Toz', 'Cold Press Takoz', 'Hot Melt Takoz'],
-        en: ['Powder', 'Cold Press Block', 'Hot Melt Block'],
-        outTr: 'Tek Harman',
-        outEn: 'Unified Blend',
-      },
     },
     {
       n: '04',
@@ -1584,63 +1578,6 @@ var HL = (() => {
           });
         });
       }
-
-      const groupsEl = $('hlPhaseGroups');
-      if (groupsEl) {
-        groupsEl.innerHTML = PHASES.map((ph, pIdx) => {
-          const pSteps = STEPS.map((s, idx) => ({ s, idx })).filter((x) => x.s.phase === ph.id);
-          const colsCls = pSteps.length === 1 ? 'hl-phase-cards--1' : pSteps.length === 2 ? 'hl-phase-cards--2' : '';
-          const cardsHtml = pSteps.map(({ s, idx }, localI) => {
-            const isLastInPhase = localI === pSteps.length - 1;
-            const badgeHtml = s.badge ? `<span class="hl-step-card__badge">${s.badge[l]}</span>` : '';
-            const blendHtml = s.blends
-              ? `<div class="hl-blend-inputs">
-                   ${s.blends[l].map((lbl) => `<span class="hl-blend-pill">${lbl}</span>`).join('<span class="hl-blend-sep">+</span>')}
-                   <span class="hl-blend-sep">→</span>
-                   <span class="hl-blend-pill hl-blend-pill--out">${l === 'tr' ? s.blends.outTr : s.blends.outEn}</span>
-                 </div>`
-              : '';
-            const arrowHtml = !isLastInPhase ? '<span class="hl-card-arrow" aria-hidden="true">→</span>' : '';
-            return `
-              <div class="hl-step-card-wrap">
-                <button type="button" class="hl-step-card ${s.key ? 'is-highlight' : ''} ${idx === activeIdx ? 'is-active' : ''}" data-hl-step="${idx}">
-                  <span class="hl-step-card__top">
-                    <span class="hl-step-card__num">${s.n}</span>
-                    ${badgeHtml}
-                  </span>
-                  <strong class="hl-step-card__title">${s.title[l]}</strong>
-                  <span class="hl-step-card__desc">${s.desc[l]}</span>
-                  ${blendHtml}
-                </button>
-                ${arrowHtml}
-              </div>`;
-          }).join('');
-          const connector = pIdx < PHASES.length - 1
-            ? '<div class="hl-phase-connector" aria-hidden="true"><span class="hl-phase-connector__line"></span><span>↓</span><span class="hl-phase-connector__line"></span></div>'
-            : '';
-          return `
-            <div class="hl-phase-group ${ph.highlight ? 'hl-phase-group--highlight' : ''}">
-              <div class="hl-phase-group__head">
-                <div class="hl-phase-group__title-row">
-                  <span class="hl-phase-group__tag">${ph.code[l]}</span>
-                  <h4 class="hl-phase-group__title">${ph.title[l]}</h4>
-                </div>
-                <span class="hl-phase-group__note">${ph.note[l]}</span>
-              </div>
-              <div class="hl-phase-cards ${colsCls}">${cardsHtml}</div>
-            </div>${connector}`;
-        }).join('');
-
-        groupsEl.querySelectorAll('[data-hl-step]').forEach((btn) => {
-          const idx = Number(btn.getAttribute('data-hl-step'));
-          btn.addEventListener('click', () => {
-            selectStation(idx, true);
-            const target = $('hlSpotlight') || stage;
-            target.scrollIntoView({ behavior: HL.reducedMotion() ? 'auto' : 'smooth', block: 'center' });
-          });
-          btn.addEventListener('mouseenter', () => selectStation(idx, false));
-        });
-      }
     }
 
     function updateSpotlight() {
@@ -1674,9 +1611,6 @@ var HL = (() => {
 
       document.querySelectorAll('[data-hl-phase]').forEach((btn) => {
         btn.classList.toggle('is-active', btn.getAttribute('data-hl-phase') === s.phase);
-      });
-      document.querySelectorAll('[data-hl-step]').forEach((btn) => {
-        btn.classList.toggle('is-active', Number(btn.getAttribute('data-hl-step')) === activeIdx);
       });
       document.querySelectorAll('[data-pin-idx]').forEach((btn) => {
         btn.classList.toggle('is-active', Number(btn.getAttribute('data-pin-idx')) === activeIdx);
@@ -2902,7 +2836,7 @@ var HL = (() => {
   }
 
   function initScrollReveal() {
-    const sel = '.sector-showcase, .product-trio, .kpi-item, .editorial-block, .product-row, .lab-row, .benefit-item, .lo-answer-quote';
+    const sel = '.sector-showcase, .product-trio, .kpi-item, .editorial-block, .product-row, .lab-row, .benefit-item';
     const items = Array.from(document.querySelectorAll(sel));
     if (!items.length || !('IntersectionObserver' in window) || isReducedMotion()) {
       items.forEach((el) => el.classList.add('is-revealed'));

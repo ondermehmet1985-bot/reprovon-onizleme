@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-29T12:55:53Z",
+  "generated_at": "2026-12-29T13:57:04Z",
   "checks": {
     "passed": true,
     "page_count": 7,
@@ -13,7 +13,7 @@
   "pages": [
     {
       "file": "index.html",
-      "bytes": 20058,
+      "bytes": 17774,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/intro-loop.mp4",
@@ -34,7 +34,7 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 28630,
+      "bytes": 28600,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -56,7 +56,7 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 53857,
+      "bytes": 53830,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -79,7 +79,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 56598,
+      "bytes": 55283,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -98,7 +98,7 @@
     },
     {
       "file": "surdurulebilirlik.html",
-      "bytes": 77234,
+      "bytes": 77039,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -122,7 +122,7 @@
     },
     {
       "file": "hakkimizda-iletisim.html",
-      "bytes": 23647,
+      "bytes": 25953,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -140,7 +140,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 208323,
+      "bytes": 206928,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -439,8 +439,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 110089,
-      "sha256": "c0fafb30a9b90cc574b7d72b69fcf9a78a331a963a8533cd393d6e4521972c98",
+      "bytes": 105118,
+      "sha256": "b9a8eeee24b81239332f991b5a0645272a359791af35ddc53d7c9fd70017ad9d",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
@@ -454,8 +454,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 126752,
-      "sha256": "6f5f8cb70bb3b0064bbf63fffa1e1065b397394547540daefc672f5c2a11df74",
+      "bytes": 123195,
+      "sha256": "6dce7f0069ba25937a742921f5e106ecc27f2002c6dd1f47cae30d9e8c1fec7b",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
