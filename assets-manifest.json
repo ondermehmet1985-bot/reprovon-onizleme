@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-29T18:37:29Z",
+  "generated_at": "2026-12-29T19:31:58Z",
   "checks": {
     "passed": true,
     "page_count": 7,
@@ -13,7 +13,7 @@
   "pages": [
     {
       "file": "index.html",
-      "bytes": 16017,
+      "bytes": 14923,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/intro-loop.mp4",
@@ -140,7 +140,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 205171,
+      "bytes": 204077,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -439,8 +439,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 107621,
-      "sha256": "b24e15d2d7ef35d446b84145782ca027b490f7f8d16d1f32a28840f22683e9bb",
+      "bytes": 107951,
+      "sha256": "a0dda4e5e12e5d749d535d196f7284108ae84103a819b589d7a5ad970a964e95",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
@@ -454,8 +454,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 163210,
-      "sha256": "5d20643bb78de61ad70343fea97755335282929d77d64aa491377fed7f1f7c23",
+      "bytes": 163538,
+      "sha256": "939b7235ca682fcc17c146c94af77f9b4ab6ec0bdf00669e170d88e69e739cc9",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",

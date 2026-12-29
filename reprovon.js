@@ -2841,6 +2841,8 @@ var HL = (() => {
     const section = document.getElementById('gelecegin-kazanildigi-yer');
     const stage = document.getElementById('granuleMorphStage');
     const canvas = document.getElementById('granuleMorphCanvas');
+    const field = document.getElementById('homeGranuleField') || section;
+    const backdrop = document.getElementById('granuleMorphBackdrop') || stage;
     const titleEl = document.getElementById('manifestoTitle');
     const scrimEl = document.getElementById('granuleFlowScrim');
     const headerEl = document.querySelector('.site-header');
@@ -3042,15 +3044,15 @@ var HL = (() => {
         '  float isAccent = aColorMeta.z;',
         '  float part = aColorMeta.x;',
         '',
-        '  vec3 lightFlowNeutral = mix(vec3(0.082, 0.090, 0.086), vec3(0.560, 0.608, 0.584), tone);',
-        '  vec3 lightFlowAccent = mix(vec3(0.122, 0.420, 0.263), vec3(0.169, 0.518, 0.329), tone);',
+        '  vec3 lightFlowNeutral = mix(vec3(0.071, 0.235, 0.165), vec3(0.596, 0.769, 0.675), tone);',
+        '  vec3 lightFlowAccent = mix(vec3(0.141, 0.494, 0.310), vec3(0.204, 0.643, 0.416), tone);',
         '  vec3 lightFlow = mix(lightFlowNeutral, lightFlowAccent, isAccent);',
-        '  vec3 lightLogoLeft = mix(vec3(0.078, 0.090, 0.086), vec3(0.184, 0.212, 0.200), tone);',
-        '  vec3 lightLogoRight = mix(vec3(0.098, 0.353, 0.220), vec3(0.157, 0.522, 0.329), tone);',
+        '  vec3 lightLogoLeft = mix(vec3(0.055, 0.192, 0.133), vec3(0.110, 0.322, 0.227), tone);',
+        '  vec3 lightLogoRight = mix(vec3(0.125, 0.424, 0.271), vec3(0.212, 0.620, 0.408), tone);',
         '  vec3 lightLogo = mix(lightLogoLeft, lightLogoRight, part);',
         '',
-        '  vec3 darkFlowNeutral = mix(vec3(0.933, 0.957, 0.941), vec3(0.435, 0.502, 0.467), tone);',
-        '  vec3 darkFlowAccent = mix(vec3(0.235, 0.788, 0.510), vec3(0.137, 0.420, 0.259), tone);',
+        '  vec3 darkFlowNeutral = mix(vec3(0.933, 0.957, 0.941), vec3(0.396, 0.518, 0.455), tone);',
+        '  vec3 darkFlowAccent = mix(vec3(0.235, 0.788, 0.510), vec3(0.141, 0.494, 0.310), tone);',
         '  vec3 darkFlow = mix(darkFlowNeutral, darkFlowAccent, isAccent);',
         '  vec3 darkLogoLeft = mix(vec3(0.933, 0.957, 0.941), vec3(0.753, 0.808, 0.776), tone);',
         '  vec3 darkLogoRight = mix(vec3(0.235, 0.788, 0.510), vec3(0.137, 0.588, 0.353), tone);',
@@ -3138,14 +3140,14 @@ var HL = (() => {
 
     const BUCKET_COUNT = 16;
     const PAL_LIGHT_RGB = [
-      [21, 23, 22, 0.80], [44, 52, 48, 0.68], [72, 82, 77, 0.56], [104, 115, 110, 0.46], [138, 150, 144, 0.36], [170, 180, 175, 0.26],
-      [31, 107, 67, 0.72], [43, 132, 84, 0.52],
-      [20, 23, 22, 0.96], [30, 35, 32, 0.93], [40, 47, 44, 0.90], [47, 54, 51, 0.88],
-      [25, 90, 56, 0.96], [31, 107, 67, 0.93], [36, 121, 76, 0.90], [40, 133, 84, 0.88],
+      [18, 60, 42, 0.80], [25, 84, 56, 0.68], [32, 108, 69, 0.56], [50, 133, 90, 0.46], [95, 163, 128, 0.36], [152, 196, 172, 0.26],
+      [36, 126, 79, 0.78], [52, 164, 106, 0.58],
+      [14, 49, 34, 0.96], [18, 60, 42, 0.93], [23, 71, 50, 0.90], [28, 82, 58, 0.88],
+      [32, 108, 69, 0.96], [38, 124, 80, 0.93], [45, 140, 91, 0.90], [54, 158, 104, 0.88],
     ];
     const PAL_DARK_RGB = [
-      [238, 244, 240, 0.82], [204, 216, 209, 0.68], [168, 184, 175, 0.54], [134, 152, 142, 0.42], [108, 125, 116, 0.32], [86, 102, 94, 0.24],
-      [60, 201, 130, 0.72], [35, 107, 66, 0.60],
+      [238, 244, 240, 0.82], [198, 214, 205, 0.68], [160, 182, 170, 0.54], [126, 150, 138, 0.42], [104, 130, 117, 0.32], [86, 110, 98, 0.24],
+      [60, 201, 130, 0.74], [36, 126, 79, 0.60],
       [238, 244, 240, 0.96], [224, 233, 227, 0.93], [208, 220, 212, 0.90], [192, 206, 198, 0.88],
       [60, 201, 130, 0.96], [51, 182, 115, 0.93], [42, 165, 102, 0.90], [35, 150, 90, 0.88],
     ];
@@ -3350,7 +3352,7 @@ var HL = (() => {
 
         arrColorMeta[o3] = tgt.part;
         arrColorMeta[o3 + 1] = rng();
-        arrColorMeta[o3 + 2] = rng() < 0.14 ? 1.0 : 0.0;
+        arrColorMeta[o3 + 2] = rng() < 0.30 ? 1.0 : 0.0;
       }
 
       if (useWebGL && gl) {
@@ -3403,9 +3405,9 @@ var HL = (() => {
 
     function resize() {
       if (isHidden()) return;
-      const rect = stage.getBoundingClientRect();
+      const rect = backdrop.getBoundingClientRect();
       const w = Math.max(240, Math.round(rect.width));
-      const h = Math.max(360, Math.round(rect.height));
+      const h = Math.max(280, Math.round(rect.height));
       const nextMobile = window.innerWidth < 768;
       const nextDpr = useWebGL
         ? Math.min(window.devicePixelRatio || 1, maxGlDpr)
@@ -3429,8 +3431,8 @@ var HL = (() => {
           width * 0.24, height * 0.32, 0,
           width * 0.24, height * 0.32, Math.max(width, height) * 0.56
         );
-        darkGrad2d.addColorStop(0, 'rgba(31, 107, 67, 0.14)');
-        darkGrad2d.addColorStop(1, 'rgba(11, 13, 12, 0)');
+        darkGrad2d.addColorStop(0, 'rgba(31, 107, 67, 0.12)');
+        darkGrad2d.addColorStop(1, 'rgba(16, 17, 17, 0)');
       }
 
       if (count === 0 || nextMobile !== isMobile) {
@@ -3455,16 +3457,16 @@ var HL = (() => {
         ctx2d.fillStyle = '#FFFFFF';
         ctx2d.fillRect(0, 0, width, height);
       } else if (themeMix >= 0.999) {
-        ctx2d.fillStyle = '#0B0D0C';
+        ctx2d.fillStyle = '#101111';
         ctx2d.fillRect(0, 0, width, height);
         if (darkGrad2d) {
           ctx2d.fillStyle = darkGrad2d;
           ctx2d.fillRect(0, 0, width, height);
         }
       } else {
-        const bgR = Math.round(255 + (11 - 255) * themeMix);
-        const bgG = Math.round(255 + (13 - 255) * themeMix);
-        const bgB = Math.round(255 + (12 - 255) * themeMix);
+        const bgR = Math.round(255 + (16 - 255) * themeMix);
+        const bgG = Math.round(255 + (17 - 255) * themeMix);
+        const bgB = Math.round(255 + (17 - 255) * themeMix);
         ctx2d.fillStyle = `rgb(${bgR},${bgG},${bgB})`;
         ctx2d.fillRect(0, 0, width, height);
         if (darkGrad2d) {
@@ -3801,7 +3803,7 @@ var HL = (() => {
         if (intersecting && !isHidden()) startLoop();
         else stopLoop();
       }, { rootMargin: '220px 0px 220px 0px' });
-      io.observe(section);
+      io.observe(field);
     } else {
       intersecting = true;
       startLoop();
@@ -3810,6 +3812,7 @@ var HL = (() => {
     if ('ResizeObserver' in window) {
       const ro = new ResizeObserver(() => measureScrollBounds());
       ro.observe(document.body);
+      ro.observe(field);
       ro.observe(section);
     }
 
@@ -3834,13 +3837,20 @@ var HL = (() => {
 
     window.addEventListener('resize', resize, { passive: true });
 
-    stage.addEventListener('pointermove', (e) => {
-      const r = stage.getBoundingClientRect();
-      ptrX = e.clientX - r.left;
-      ptrY = e.clientY - r.top;
+    field.addEventListener('pointermove', (e) => {
+      const r = backdrop.getBoundingClientRect();
+      const px = e.clientX - r.left;
+      const py = e.clientY - r.top;
+      if (py < 0 || py > height) {
+        ptrX = -9999;
+        ptrY = -9999;
+        return;
+      }
+      ptrX = px;
+      ptrY = py;
     }, { passive: true });
 
-    stage.addEventListener('pointerleave', () => {
+    field.addEventListener('pointerleave', () => {
       ptrX = -9999;
       ptrY = -9999;
     }, { passive: true });

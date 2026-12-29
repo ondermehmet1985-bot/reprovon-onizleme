@@ -70,6 +70,7 @@
   --gm-ink: #151716;
   --gm-accent: #1F6B43;
   --gm-scrim: radial-gradient(ellipse 52% 38% at 50% 50%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.44) 55%, rgba(255, 255, 255, 0) 100%);
+  --gm-quote-scrim: radial-gradient(ellipse 76% 68% at 50% 50%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.18) 58%, rgba(255, 255, 255, 0) 100%);
 
   --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
   --f-heading: var(--font-sans);
@@ -135,11 +136,12 @@ html[data-theme="dark"] {
   --hairline-mid: #5F6A64;
   --hairline-lo: #313834;
   --hairline-stroke: 1.15;
-  --gm-bg: #0B0D0C;
-  --gm-tint: radial-gradient(circle at 24% 32%, rgba(31, 107, 67, 0.14) 0%, transparent 56%);
+  --gm-bg: #101111;
+  --gm-tint: radial-gradient(circle at 24% 32%, rgba(31, 107, 67, 0.12) 0%, transparent 56%);
   --gm-ink: #EEF4F0;
   --gm-accent: #3CC982;
-  --gm-scrim: radial-gradient(ellipse 52% 38% at 50% 50%, rgba(11, 13, 12, 0.74) 0%, rgba(11, 13, 12, 0.36) 55%, rgba(11, 13, 12, 0) 100%);
+  --gm-scrim: radial-gradient(ellipse 52% 38% at 50% 50%, rgba(16, 17, 17, 0.74) 0%, rgba(16, 17, 17, 0.36) 55%, rgba(16, 17, 17, 0) 100%);
+  --gm-quote-scrim: radial-gradient(ellipse 76% 68% at 50% 50%, rgba(16, 17, 17, 0.48) 0%, rgba(16, 17, 17, 0.18) 58%, rgba(16, 17, 17, 0) 100%);
   --h-light-weight: 350;
   --lead-light-weight: 380;
 }
@@ -972,57 +974,53 @@ html[data-theme="dark"] .hero__video {
   50% { transform: translateY(3px); }
 }
 
-.home-stage {
+.home-granule-field {
   position: relative;
-  background: var(--bg-primary);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  background-color: var(--gm-bg);
+  background-image: var(--gm-tint);
+}
+
+.granule-morph__backdrop {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  position: sticky;
+  top: var(--nav-h);
+  align-self: start;
+  height: calc(100svh - var(--nav-h));
+  min-height: 300px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.home-stage {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  background: transparent;
   color: var(--brand-forest);
   overflow: hidden;
   padding: clamp(88px, 13vh, 160px) 0 clamp(48px, 7vh, 88px);
   scroll-margin-top: var(--nav-h);
 }
 
-.home-stage__wrap {
-  position: relative;
-  z-index: 2;
-}
-
-.lo-grid-overlay {
+.home-stage::before {
+  content: "";
   position: absolute;
   inset: 0;
+  background: var(--gm-quote-scrim);
   pointer-events: none;
   z-index: 1;
 }
 
-.lo-hairline-v {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--stage-line);
+.home-stage__wrap {
+  position: relative;
+  z-index: 2;
 }
-
-.lo-hairline-v--l { left: 7%; }
-.lo-hairline-v--c { left: 50%; }
-.lo-hairline-v--r { right: 7%; }
-
-.lo-cross {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  transform: translate(-50%, -50%);
-  color: var(--stage-cross);
-  font-size: 13px;
-  line-height: 13px;
-  text-align: center;
-  font-weight: 300;
-  user-select: none;
-}
-
-.lo-cross--1 { left: 7%; top: 22%; }
-.lo-cross--2 { left: 50%; top: 12%; }
-.lo-cross--3 { left: 93%; top: 34%; }
-.lo-cross--4 { left: 7%; top: 64%; }
-.lo-cross--5 { left: 93%; top: 64%; }
 
 .lo-quote {
   margin: 0;
@@ -1195,9 +1193,12 @@ html[data-theme="dark"] .hero__video {
 }
 
 .granule-morph {
+  grid-column: 1;
+  grid-row: 2;
   position: relative;
+  z-index: 2;
   height: 480vh;
-  background: var(--gm-bg);
+  background: transparent;
   scroll-margin-top: var(--nav-h);
 }
 
@@ -1205,10 +1206,9 @@ html[data-theme="dark"] .hero__video {
   position: sticky;
   top: var(--nav-h);
   height: calc(100svh - var(--nav-h));
-  min-height: 520px;
+  min-height: 300px;
   overflow: hidden;
-  background-color: var(--gm-bg);
-  background-image: var(--gm-tint);
+  background: transparent;
   color: var(--gm-ink);
   display: flex;
   align-items: center;
@@ -1295,13 +1295,6 @@ html[data-theme="dark"] .hero__video {
     min-height: 540px;
     max-height: 860px;
     display: block;
-  }
-}
-
-@media (max-width: 767px) {
-  .lo-hairline-v--c,
-  .lo-cross--2 {
-    display: none;
   }
 }
 
@@ -4477,7 +4470,7 @@ html[data-theme="dark"] .site-footer {
     height: 360vh;
   }
   .granule-morph__stage {
-    min-height: 480px;
+    min-height: 300px;
   }
   .granule-morph__title {
     font-size: clamp(1.75rem, 7.6vw, 2.55rem);
@@ -5431,6 +5424,17 @@ html.has-reveal .reveal-item.is-revealed {
   .lo-manifesto {
     transform: none !important;
     letter-spacing: -0.036em !important;
+  }
+  .granule-morph__backdrop {
+    grid-row: 2;
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    height: 100%;
+    min-height: 560px;
+  }
+  .home-stage::before {
+    display: none;
   }
   .granule-morph {
     height: auto;
