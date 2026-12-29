@@ -1229,6 +1229,14 @@ html[data-theme="dark"] .hero__video {
   padding: 84px 0 40px;
 }
 
+.page-opener--tight-bottom {
+  padding-bottom: 36px;
+}
+
+.section--tight-top {
+  padding-top: 0;
+}
+
 .page-opener h1 {
   font-size: clamp(2.25rem, 4.7vw, 4.25rem);
   font-weight: 700;
@@ -4119,6 +4127,12 @@ html[data-theme="dark"] .site-footer {
   }
   .page-opener--flow {
     padding: 36px 0 22px;
+  }
+  .page-opener--tight-bottom {
+    padding-bottom: 20px;
+  }
+  .section--tight-top {
+    padding-top: 0;
   }
   .page-opener h1 {
     font-size: clamp(1.88rem, 7.2vw, 2.35rem);
