@@ -506,7 +506,7 @@ button, input, select, textarea {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   min-width: 0;
 }
 
@@ -917,6 +917,9 @@ html[data-theme="dark"] .hero__video {
 /* ---------------------------------------------------------------- Faz 3 Video-Only Hero & Kinetic Stage */
 .hero--video-only {
   --hero-media-pos: center center;
+  position: relative;
+  z-index: 4;
+  isolation: isolate;
   padding: 0;
   border-bottom: 0;
   background: var(--bg-primary);
@@ -976,6 +979,8 @@ html[data-theme="dark"] .hero__video {
 
 .home-granule-field {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
@@ -3251,6 +3256,206 @@ html[data-theme="dark"] .hero__video {
   font-variant-numeric: tabular-nums;
 }
 
+.lab-figure--hairline {
+  padding: 0;
+  border: 1px solid var(--line-hairline);
+  border-radius: 0;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.hl-lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line-hairline);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.hl-lab-code {
+  color: var(--ink-accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hl-lab-read {
+  color: var(--ink-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  transition: color 180ms ease;
+}
+
+.hl-lab-read.is-active {
+  color: var(--ink-accent);
+}
+
+.hl-lab-stage {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  background: var(--bg-primary);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hl-lab-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hl-lab-stage > svg .st-hl {
+  stroke: var(--hairline-hi);
+  stroke-width: 1.45;
+}
+
+.hl-lab-stage > svg .st-detail {
+  fill: none;
+  stroke: var(--hairline-mid);
+}
+
+.hl-lab-stage > svg .st-detail.st-hl {
+  stroke: var(--hairline-hi);
+  stroke-width: 1.3;
+}
+
+.hl-lab-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-hairline);
+  border-top: 1px solid var(--line-hairline);
+}
+
+.hl-lab-part {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-primary);
+  color: var(--ink-body);
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.hl-lab-part:hover,
+.hl-lab-part:focus-visible,
+.hl-lab-part.is-active {
+  background: var(--bg-subtle);
+  color: var(--ink-accent);
+}
+
+.hl-lab-part.is-active {
+  font-weight: 600;
+}
+
+.hl-lab-foot {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line-hairline);
+  background: var(--bg-subtle);
+  color: var(--brand-forest);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- News & Contact Portal */
+.news-upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.news-track {
+  border: 1px solid var(--line-hairline);
+  border-radius: 0;
+  background: var(--bg-primary);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-track__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.news-track__num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-track__status {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.news-track h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--brand-forest);
+}
+
+.news-track p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.portal-band {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.portal-band .portal-note {
+  margin-top: 0;
+}
+
+.portal-list {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .news-upcoming-grid,
+  .portal-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
 /* ---------------------------------------------------------------- Sustainability / Carbon / Waste */
 .carbon-split {
   display: grid;
@@ -3973,7 +4178,7 @@ html[data-theme="dark"] .site-footer {
     padding-inline: 32px;
   }
   .desktop-nav {
-    gap: 16px;
+    gap: 14px;
   }
   .nav-link {
     font-size: 13.5px;
@@ -3981,6 +4186,9 @@ html[data-theme="dark"] .site-footer {
 }
 
 @media (max-width: 1023px) {
+  .hl-lab-part {
+    min-height: 44px;
+  }
   .desktop-nav,
   .header-actions .lang-toggle,
   .header-actions .header-cta {
@@ -5376,6 +5584,8 @@ html.has-reveal .reveal-item.is-revealed {
   .dispatch-sub__node,
   .dispatch-sub__body,
   .dispatch-sub__svg,
+  .hl-lab-part,
+  .hl-lab-read,
   .granule-rail,
   .footer-col a {
     transition: none;

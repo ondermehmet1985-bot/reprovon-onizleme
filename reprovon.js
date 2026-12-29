@@ -176,6 +176,7 @@
     if (typeof counterResetLangFn === 'function') counterResetLangFn();
     if (typeof homeKineticLangFn === 'function') homeKineticLangFn();
     if (typeof hairlineProcessLangFn === 'function') hairlineProcessLangFn();
+    if (typeof hairlineLabLangFn === 'function') hairlineLabLangFn();
 
     if (persist) {
       try { localStorage.setItem(LANG_KEY, lang); } catch {}
@@ -487,6 +488,8 @@
   let processTimelineScrollFn = () => {};
   let hairlineProcessLangFn = () => {};
   let hairlineProcessViewFn = () => {};
+  let hairlineLabLangFn = () => {};
+  let hairlineLabViewFn = () => {};
 
   function initSectorShowcase() {
     document.querySelectorAll('.sector-showcase').forEach((root) => {
@@ -682,7 +685,10 @@
 
   function initHairlineProcess() {
     const stage = document.getElementById('hairlineStage');
-    if (!stage) return;
+    const labMfiStage = document.getElementById('hlLabMfi');
+    const labNemStage = document.getElementById('hlLabNem');
+    const labKulStage = document.getElementById('hlLabKul');
+    if (!stage && !labMfiStage && !labNemStage && !labKulStage) return;
 
     /* hairline kernel sha256:346b48bdef2cdfafd5343eba01494255cf75f9c078e6fcd1aafc62bab62980a1 */
 /*
@@ -2536,53 +2542,493 @@ var HL = (() => {
   }
 
 
-    const origBuild = buildScene;
-    const svg = mk('svg', { viewBox: '0 0 960 440', 'aria-hidden': 'true' }, stage);
-    origBuild(stage, svg);
+    if (stage) {
+      const origBuild = buildScene;
+      const svg = mk('svg', { viewBox: '0 0 960 440', 'aria-hidden': 'true' }, stage);
+      origBuild(stage, svg);
 
-    // Expose loop wake hook cleanly via HL.register peer board
-    const wakePeer = HL.register(stage, () => false);
-    wakeLoopFn = () => wakePeer.wake();
+      // Expose loop wake hook cleanly via HL.register peer board
+      const wakePeer = HL.register(stage, () => false);
+      wakeLoopFn = () => wakePeer.wake();
 
-    const syncLang = () => {
-      const l = currentLang;
+      const syncLang = () => {
+        const l = currentLang;
+        const tourBtn = $('hlTourBtn');
+        if (tourBtn) {
+          tourBtn.textContent = tourActive
+            ? (l === 'en' ? 'Stop Tour' : 'Durdur')
+            : (l === 'en' ? 'Auto Tour' : 'Turu İzle');
+        }
+        document.querySelectorAll('#hlStagePins [data-pin-idx]').forEach((btn) => {
+          const i = Number(btn.getAttribute('data-pin-idx'));
+          const st = STEPS[i];
+          if (!st) return;
+          const lbl = btn.querySelector('.hl-stage-pin__lbl');
+          if (lbl) lbl.textContent = st.short[l];
+          btn.title = st.title[l];
+        });
+        renderHtmlPanels();
+        updateSpotlight();
+      };
+
+      hairlineProcessLangFn = syncLang;
+      hairlineProcessViewFn = () => {
+        if (stage.closest('[hidden]')) {
+          if (tourActive) setTour(false);
+        } else {
+          wakeLoopFn();
+          onActiveChange(activeIdx);
+        }
+      };
+
       const tourBtn = $('hlTourBtn');
-      if (tourBtn) {
-        tourBtn.textContent = tourActive
-          ? (l === 'en' ? 'Stop Tour' : 'Durdur')
-          : (l === 'en' ? 'Auto Tour' : 'Turu İzle');
-      }
-      document.querySelectorAll('#hlStagePins [data-pin-idx]').forEach((btn) => {
-        const i = Number(btn.getAttribute('data-pin-idx'));
-        const st = STEPS[i];
-        if (!st) return;
-        const lbl = btn.querySelector('.hl-stage-pin__lbl');
-        if (lbl) lbl.textContent = st.short[l];
-        btn.title = st.title[l];
-      });
+      if (tourBtn) tourBtn.addEventListener('click', () => setTour(!tourActive));
+      const prevBtn = $('hlPrevBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => selectStation(activeIdx - 1, true));
+      const nextBtn = $('hlNextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', () => selectStation(activeIdx + 1, true));
+
       renderHtmlPanels();
       updateSpotlight();
-    };
+    }
 
-    hairlineProcessLangFn = syncLang;
-    hairlineProcessViewFn = () => {
-      if (stage.closest('[hidden]')) {
-        if (tourActive) setTour(false);
-      } else {
-        wakeLoopFn();
-        onActiveChange(activeIdx);
+    // ---- Animated Hairline Isometric Lab Instruments (MFI, Nem, Kül) ----
+    const labInstances = [];
+    const shiftRing = (ring, ox, oy) => ring.map((q) => ({ u: q.u + ox, v: q.v + oy, nu: q.nu, nv: q.nv }));
+    const labTapered = (parent, P, front, foot, top, inner, z0, z1) => {
+      const s = HL.solid(parent);
+      const sil = HL.poly(HL.hull(HL.ringAt(P, foot, z0).concat(HL.ringAt(P, top, z1))));
+      const crease = inner ? HL.open(HL.ringAt(P, HL.run(inner, front), z1)) : '';
+      HL.put(s, { sil, crease });
+      return s;
+    };
+    const labPrism = (parent, P, front, ring, inner, z0, z1) => {
+      const s = HL.solid(parent);
+      HL.put(s, HL.prism(P, front, ring, inner, z0, z1));
+      return s;
+    };
+    const wavePath = (P, x, y, z0, z1, amp, ph, steps = 10) => {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        pts.push(P(x + Math.sin(t * Math.PI * 2.2 - ph) * amp, y, z0 + (z1 - z0) * t));
       }
+      return HL.open(pts);
+    };
+    const coilPath = (P, x0, x1, y, z0, z1, teeth) => {
+      const pts = [];
+      for (let i = 0; i <= teeth; i++) {
+        const t = i / teeth;
+        pts.push(P(i % 2 === 0 ? x0 : x1, y, z0 + (z1 - z0) * t));
+      }
+      return HL.open(pts);
     };
 
-    const tourBtn = $('hlTourBtn');
-    if (tourBtn) tourBtn.addEventListener('click', () => setTour(!tourActive));
-    const prevBtn = $('hlPrevBtn');
-    if (prevBtn) prevBtn.addEventListener('click', () => selectStation(activeIdx - 1, true));
-    const nextBtn = $('hlNextBtn');
-    if (nextBtn) nextBtn.addEventListener('click', () => selectStation(activeIdx + 1, true));
+    const mountLabInstrument = (key, stageEl, spec) => {
+      if (!stageEl) return;
+      HL.inject(document);
+      const partsHost = document.querySelector(`[data-hl-lab-parts="${key}"]`);
+      const readEl = document.querySelector(`[data-hl-lab-read="${key}"]`);
+      const partBtns = partsHost ? Array.from(partsHost.querySelectorAll('[data-lab-part]')) : [];
+      const defaultRead = {
+        tr: readEl ? (readEl.getAttribute('data-tr') || readEl.textContent) : '',
+        en: readEl ? (readEl.getAttribute('data-en') || readEl.textContent) : '',
+      };
 
-    renderHtmlPanels();
-    updateSpotlight();
+      const svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stageEl);
+      const api = spec.build(svg);
+      let activePart = -1;
+      let pinnedPart = -1;
+      let phase = 0;
+
+      const syncRead = () => {
+        if (!readEl) return;
+        const lang = currentLang === 'en' ? 'en' : 'tr';
+        if (activePart >= 0 && partBtns[activePart]) {
+          readEl.textContent = partBtns[activePart].getAttribute('data-' + lang) || partBtns[activePart].textContent;
+          readEl.classList.add('is-active');
+        } else {
+          readEl.innerHTML = defaultRead[lang];
+          readEl.classList.remove('is-active');
+        }
+      };
+
+      const paintPart = (idx) => {
+        activePart = idx;
+        partBtns.forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === idx);
+          btn.setAttribute('aria-pressed', i === pinnedPart ? 'true' : 'false');
+        });
+        api.setActive(idx);
+        syncRead();
+      };
+
+      const loop = HL.register(stageEl, (dt) => {
+        const red = HL.reducedMotion();
+        if (!red) phase += dt;
+        const springMoving = api.step(red ? 0.35 : phase, dt, red, activePart);
+        return !red || springMoving;
+      });
+
+      const selectPart = (idx) => {
+        if (idx === activePart) {
+          partBtns.forEach((btn, i) => btn.setAttribute('aria-pressed', i === pinnedPart ? 'true' : 'false'));
+          return;
+        }
+        paintPart(idx);
+        loop.wake();
+      };
+
+      partBtns.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => {
+          pinnedPart = (pinnedPart === i ? -1 : i);
+          selectPart(pinnedPart);
+        });
+        btn.addEventListener('mouseenter', () => selectPart(i));
+        btn.addEventListener('focus', () => selectPart(i));
+        btn.addEventListener('blur', () => selectPart(pinnedPart));
+      });
+      if (partsHost) {
+        partsHost.addEventListener('mouseleave', () => selectPart(pinnedPart));
+      }
+
+      HL.pointer(stageEl, {
+        move(pt) {
+          let best = -1, bestD = 72;
+          api.centers.forEach(([cx, cy], i) => {
+            const d = Math.hypot(pt[0] - cx, pt[1] - cy);
+            if (d < bestD) { bestD = d; best = i; }
+          });
+          selectPart(best >= 0 ? best : pinnedPart);
+        },
+        down(pt) {
+          let best = -1, bestD = 80;
+          api.centers.forEach(([cx, cy], i) => {
+            const d = Math.hypot(pt[0] - cx, pt[1] - cy);
+            if (d < bestD) { bestD = d; best = i; }
+          });
+          pinnedPart = best >= 0 ? (pinnedPart === best ? -1 : best) : -1;
+          selectPart(pinnedPart);
+        },
+        leave() {
+          selectPart(pinnedPart);
+        },
+      });
+
+      paintPart(-1);
+      labInstances.push({ stageEl, syncRead, wake: () => loop.wake() });
+    };
+
+    const toggleGroupHi = (grp, on) => {
+      if (!grp) return;
+      grp.querySelectorAll('path.sil').forEach((p) => p.classList.toggle('hi', on));
+      grp.querySelectorAll('.st-detail').forEach((p) => p.classList.toggle('st-hl', on));
+    };
+
+    // 1. MFI Tester (Melt Flow Index)
+    mountLabInstrument('mfi', labMfiStage, {
+      build(svg) {
+        const C = HL.Cam(45, 0.5, 1.92);
+        HL.fit(C, [[-34, -32, 0], [34, 32, 0], [0, 0, 108]], 200, 168);
+        const P = HL.proj(C), front = HL.facing(C);
+        const zPx = C.S * Math.sqrt(1 - C.k * C.k);
+        const root = HL.mk('g', {}, svg);
+
+        // Base plinth & rear frame column
+        const [baseO, baseI] = HL.rings(-29, -26, 29, 26, 6, 1.8);
+        labPrism(root, P, front, baseO, baseI, 0, 10);
+        const [colO, colI] = HL.rings(-23, -23, -9, -9, 3, 1.0);
+        labPrism(root, P, front, colO, colI, 10, 84);
+        const [armO, armI] = HL.rings(-23, -21, 14, 14, 3.2, 1.0);
+        labPrism(root, P, front, armO, armI, 75, 83);
+
+        // Collection saucer under calibrated die
+        const bx = 6, by = 6;
+        labPrism(root, P, front, shiftRing(HL.circ(13, 36), bx, by), shiftRing(HL.circ(10.6, 36), bx, by), 10, 13.5);
+
+        // Part 3: Calibrated die + extruded melt strand & bead
+        const gDie = HL.mk('g', { 'data-lab-part-group': '3' }, root);
+        const gStrand = HL.mk('g', { 'data-lab-layer': 'mfi-strand' }, gDie);
+        const strandPath = HL.mk('path', { class: 'nf st-detail', 'data-lab-strand': '1' }, gStrand);
+        const beadDot = HL.flatDot(gStrand, C, 2.2, 'dot m');
+        HL.place(beadDot, P(bx, by, 14.0));
+        labPrism(gDie, P, front, shiftRing(HL.circ(7.2, 32), bx, by), shiftRing(HL.circ(5.0, 32), bx, by), 24, 34);
+        const dieTipDot = HL.flatDot(gDie, C, 1.35, 'dot');
+        HL.place(dieTipDot, P(bx, by, 24.4));
+
+        // Part 1: 200°C heated cylindrical barrel
+        const gBarrel = HL.mk('g', { 'data-lab-part-group': '1' }, root);
+        const barrelRing = shiftRing(HL.circ(18, 44), bx, by);
+        const barrelInner = shiftRing(HL.circ(15.2, 44), bx, by);
+        labPrism(gBarrel, P, front, barrelRing, barrelInner, 34, 72);
+        [44, 53, 62].forEach((hz) => {
+          HL.mk('path', { d: HL.open(HL.ringAt(P, HL.run(shiftRing(HL.circ(18.1, 44), bx, by), front), hz)), class: 'nf lo' }, gBarrel);
+        });
+        labPrism(gBarrel, P, front, shiftRing(HL.circ(13.2, 36), bx, by), shiftRing(HL.circ(10.8, 36), bx, by), 72, 76);
+
+        // Part 2: Melt chamber front window + rising thermal dots
+        const gChamber = HL.mk('g', { 'data-lab-part-group': '2' }, root);
+        const winPts = [];
+        for (let k = 0; k <= 10; k++) {
+          const a = HL.rad(22 + 46 * k / 10);
+          winPts.push(P(bx + Math.cos(a) * 18.2, by + Math.sin(a) * 18.2, 40));
+        }
+        for (let k = 10; k >= 0; k--) {
+          const a = HL.rad(22 + 46 * k / 10);
+          winPts.push(P(bx + Math.cos(a) * 18.2, by + Math.sin(a) * 18.2, 66));
+        }
+        HL.mk('path', { d: HL.poly(winPts), class: 'sil' }, gChamber);
+        const meltDots = [0, 1, 2].map((i) => {
+          const d = HL.flatDot(gChamber, C, 1.45, i === 1 ? 'dot' : 'dot m');
+          const a = HL.rad(35 + i * 10);
+          HL.place(d, P(bx + Math.cos(a) * 18.3, by + Math.sin(a) * 18.3, 47 + i * 6));
+          return { el: d, ang: a };
+        });
+
+        // Part 0: Animated 5 kg deadweight & piston shaft
+        const gLoad = HL.mk('g', { 'data-lab-layer': 'mfi-load', 'data-lab-part-group': '0' }, root);
+        labPrism(gLoad, P, front, shiftRing(HL.circ(4.4, 24), bx, by), shiftRing(HL.circ(3.0, 24), bx, by), 72, 92);
+        labPrism(gLoad, P, front, shiftRing(HL.circ(14.5, 40), bx, by), shiftRing(HL.circ(11.8, 40), bx, by), 86, 102);
+        labPrism(gLoad, P, front, shiftRing(HL.circ(4.2, 24), bx, by), shiftRing(HL.circ(2.6, 24), bx, by), 102, 106);
+
+        const groups = [gLoad, gBarrel, gChamber, gDie];
+        const centers = [P(bx, by, 94), P(bx - 12, by, 54), P(bx + 12, by + 12, 53), P(bx, by, 24)];
+        const loadLift = HL.spring(0, { k: 110, c: 19, m: 1 });
+        let lastLoadTf = '';
+
+        return {
+          centers,
+          setActive(idx) {
+            groups.forEach((g, i) => toggleGroupHi(g, i === idx));
+            loadLift.t = idx === 0 ? 4.5 : 0;
+          },
+          step(ph, dt, red, activeIdx) {
+            const moving = HL.stepS(loadLift, dt);
+            const cyc = red ? 0.42 : (ph * 0.22) % 1;
+            const press = cyc < 0.72 ? (cyc / 0.72) : Math.max(0, 1 - (cyc - 0.72) / 0.28);
+            const eased = press * press * (3 - 2 * press);
+            const dropZ = -10.5 * eased + loadLift.x;
+            const tf = `translate(0 ${(-dropZ * zPx).toFixed(2)})`;
+            if (tf !== lastLoadTf) {
+              lastLoadTf = tf;
+              gLoad.setAttribute('transform', tf);
+            }
+            const strandTipZ = 24.4 - 10.2 * eased;
+            strandPath.setAttribute('d', HL.seg(P(bx, by, 24.4), P(bx, by, Math.max(14.0, strandTipZ))));
+            const brx = (1.6 + 2.8 * eased) * C.S;
+            beadDot.setAttribute('rx', HL.r2(brx));
+            beadDot.setAttribute('ry', HL.r2(brx * C.k));
+            beadDot.setAttribute('class', activeIdx === 3 || eased > 0.5 ? 'dot' : 'dot m');
+            meltDots.forEach((md, i) => {
+              const pulse = red ? i === 1 : Math.floor(ph * 2.2) % 3 === i;
+              const zPos = 45 + ((i * 7 + (red ? 0 : ph * 4)) % 18);
+              HL.place(md.el, P(bx + Math.cos(md.ang) * 18.4, by + Math.sin(md.ang) * 18.4, zPos));
+              md.el.setAttribute('class', activeIdx === 2 || pulse ? 'dot' : 'dot m');
+            });
+            return moving;
+          },
+        };
+      },
+    });
+
+    // 2. Moisture Analyzer (Nem Ölçüm Cihazı)
+    mountLabInstrument('nem', labNemStage, {
+      build(svg) {
+        const C = HL.Cam(45, 0.5, 2.04);
+        HL.fit(C, [[-34, -32, 0], [34, 38, 0], [0, 0, 78]], 200, 174);
+        const P = HL.proj(C), front = HL.facing(C);
+        const zPx = C.S * Math.sqrt(1 - C.k * C.k);
+        const root = HL.mk('g', {}, svg);
+
+        // Part 3: Tapered precision scale chassis + angled front display
+        const gScale = HL.mk('g', { 'data-lab-part-group': '3' }, root);
+        const footS = HL.rrect(-30, -24, 30, 29, 7, 5);
+        const topS = HL.rrect(-27, -21, 27, 26, 6, 5);
+        const inS = HL.rrect(-25, -19, 25, 24, 5, 5);
+        labTapered(gScale, P, front, footS, topS, inS, 0, 18);
+        const cFoot = HL.rrect(-24, 24, 24, 36, 4, 4);
+        const cTop = HL.rrect(-23, 22, 23, 31, 3.5, 4);
+        labTapered(gScale, P, front, cFoot, cTop, null, 2, 13);
+        // Display screen + 3 tactile dots
+        const scrPts = [P(-18, 28, 12.6), P(4, 28, 12.6), P(4, 33, 7.6), P(-18, 33, 7.6)];
+        HL.mk('path', { d: HL.poly(scrPts), class: 'sil' }, gScale);
+        [10, 15, 20].forEach((dx, i) => {
+          const kd = HL.flatDot(gScale, C, 1.15, i === 0 ? 'dot' : 'dot m');
+          HL.place(kd, P(dx, 30.2, 9.8));
+        });
+
+        // Rear hinge mast
+        const [mastO, mastI] = HL.rings(-13, -27, 13, -15, 3.5, 1.0);
+        labPrism(root, P, front, mastO, mastI, 16, 50);
+
+        // Part 1: Weighing stem + circular sample pan + 7 rGPPS granules
+        const gPan = HL.mk('g', { 'data-lab-part-group': '1' }, root);
+        labPrism(gPan, P, front, shiftRing(HL.circ(5.2, 24), 0, 2), shiftRing(HL.circ(3.6, 24), 0, 2), 18, 27);
+        labPrism(gPan, P, front, shiftRing(HL.circ(19.5, 44), 0, 2), shiftRing(HL.circ(17.2, 44), 0, 2), 27, 31.2);
+        const pellets = [[-7, -2], [0, -5], [8, -1], [-5, 5], [2, 3], [9, 6], [-1, 10]].map(([px, py], i) => {
+          const pd = HL.flatDot(gPan, C, 1.65, i % 2 === 0 ? 'dot' : 'dot m');
+          HL.place(pd, P(px, py + 2, 31.6));
+          return pd;
+        });
+
+        // Part 2: Animated rising vapor waves & moisture droplets
+        const gVapor = HL.mk('g', { 'data-lab-layer': 'nem-vapor', 'data-lab-part-group': '2' }, root);
+        const vaporPaths = [-8, 0, 8].map(() => HL.mk('path', { class: 'nf st-detail' }, gVapor));
+        const vaporDots = [-5, 3, 11].map(() => HL.flatDot(gVapor, C, 1.05, 'dot m'));
+
+        // Part 0: Hinged domed halogen heating hood
+        const gHood = HL.mk('g', { 'data-lab-layer': 'nem-hood', 'data-lab-part-group': '0' }, root);
+        const hFoot = shiftRing(HL.rrect(-23, -21, 23, 21, 9, 5), 0, 2);
+        const hTop = shiftRing(HL.rrect(-18, -16, 18, 16, 7, 5), 0, 2);
+        const hIn = shiftRing(HL.rrect(-16, -14, 16, 14, 6, 5), 0, 2);
+        labTapered(gHood, P, front, hFoot, hTop, hIn, 49, 64);
+        const [hdlO, hdlI] = HL.rings(-8, -1, 8, 5, 1.6, 0.7);
+        labPrism(gHood, P, front, hdlO, hdlI, 64, 67);
+        HL.mk('path', { d: HL.open(HL.ringAt(P, HL.run(shiftRing(HL.circ(15, 36), 0, 2), front), 49.4)), class: 'nf st-detail' }, gHood);
+
+        const groups = [gHood, gPan, gVapor, gScale];
+        const centers = [P(0, 2, 58), P(0, 2, 30), P(0, 2, 43), P(0, 20, 12)];
+        const hoodLift = HL.spring(0, { k: 100, c: 18, m: 1 });
+        let lastHoodTf = '';
+
+        return {
+          centers,
+          setActive(idx) {
+            groups.forEach((g, i) => toggleGroupHi(g, i === idx));
+            hoodLift.t = (idx === 1 || idx === 2) ? 10.5 : (idx === 0 ? 3.5 : 0);
+          },
+          step(ph, dt, red, activeIdx) {
+            const moving = HL.stepS(hoodLift, dt);
+            const breath = red ? 2.5 : (3.0 + 3.0 * Math.sin(ph * 1.45));
+            const dz = breath + hoodLift.x;
+            const tf = `translate(0 ${(-dz * zPx).toFixed(2)})`;
+            if (tf !== lastHoodTf) {
+              lastHoodTf = tf;
+              gHood.setAttribute('transform', tf);
+            }
+            const panBob = red ? 0 : Math.sin(ph * 2.1) * 0.45;
+            gPan.setAttribute('transform', `translate(0 ${(-panBob * zPx).toFixed(2)})`);
+            vaporPaths.forEach((vp, i) => {
+              const vx = (i - 1) * 8;
+              vp.setAttribute('d', wavePath(P, vx, 2, 33, 49 + dz * 0.45, 2.2, ph * 3.1 + i * 1.6, 10));
+            });
+            vaporDots.forEach((vd, i) => {
+              const prog = red ? (0.35 + i * 0.25) : ((ph * 0.48 + i * 0.33) % 1);
+              const vx = (i - 1) * 7 + Math.sin(prog * 6 + i) * 2.0;
+              HL.place(vd, P(vx, 4, 33 + prog * (19 + dz * 0.3)));
+              vd.setAttribute('class', activeIdx === 2 || prog > 0.4 ? 'dot' : 'dot m');
+            });
+            pellets.forEach((pd, i) => {
+              pd.setAttribute('class', activeIdx === 1 || i % 2 === 0 ? 'dot' : 'dot m');
+            });
+            return moving;
+          },
+        };
+      },
+    });
+
+    // 3. Ash Content Furnace (Kül Testi Fırını)
+    mountLabInstrument('kul', labKulStage, {
+      build(svg) {
+        const C = HL.Cam(45, 0.5, 1.98);
+        HL.fit(C, [[-34, -28, 0], [44, 34, 0], [0, 0, 96]], 200, 170);
+        const P = HL.proj(C), front = HL.facing(C);
+        const ux = C.S * Math.cos(C.az), uy = C.S * Math.sin(C.az);
+        const root = HL.mk('g', {}, svg);
+
+        // Part 3: Lower PID controller module
+        const gCtrl = HL.mk('g', { 'data-lab-part-group': '3' }, root);
+        const [bO, bI] = HL.rings(-28, -24, 28, 26, 5, 1.6);
+        labPrism(gCtrl, P, front, bO, bI, 0, 22);
+        const pidScr = [P(-20, 26.2, 6), P(4, 26.2, 6), P(4, 26.2, 16.5), P(-20, 26.2, 16.5)];
+        HL.mk('path', { d: HL.poly(pidScr), class: 'sil' }, gCtrl);
+        const d1 = HL.flatDot(gCtrl, C, 1.6, 'dot');
+        const d2 = HL.flatDot(gCtrl, C, 1.35, 'dot m');
+        HL.place(d1, P(12, 26.4, 13.5));
+        HL.place(d2, P(19, 26.4, 9.5));
+
+        // Part 0: Heavy insulated muffle furnace body + exhaust chimney
+        const gBody = HL.mk('g', { 'data-lab-part-group': '0' }, root);
+        const [fO, fI] = HL.rings(-26, -22, 26, 22, 5, 1.8);
+        labPrism(gBody, P, front, fO, fI, 22, 72);
+        labPrism(gBody, P, front, shiftRing(HL.circ(7.2, 32), 0, -6), shiftRing(HL.circ(5.0, 32), 0, -6), 72, 86);
+
+        // Part 2: Recessed firing chamber opening + side heating coils + chimney wisps
+        const gChamber = HL.mk('g', { 'data-lab-part-group': '2' }, root);
+        const cavOuter = [P(-18, 22.2, 30), P(18, 22.2, 30), P(18, 22.2, 64), P(-18, 22.2, 64)];
+        HL.mk('path', { d: HL.poly(cavOuter), class: 'sil' }, gChamber);
+        const hearth = [P(-17.5, 22.3, 30.5), P(17.5, 22.3, 30.5), P(17.5, 22.3, 34), P(-17.5, 22.3, 34)];
+        HL.mk('path', { d: HL.poly(hearth), class: 'lo' }, gChamber);
+        const coilL = HL.mk('path', { d: coilPath(P, -16, -12, 22.5, 36, 61, 8), class: 'nf st-detail' }, gChamber);
+        const coilR = HL.mk('path', { d: coilPath(P, 12, 16, 22.5, 36, 61, 8), class: 'nf st-detail' }, gChamber);
+        const heatPaths = [-5, 0, 5].map(() => HL.mk('path', { 'data-lab-layer': 'kul-heat', class: 'nf st-detail' }, gChamber));
+        const exhaustPaths = [-2.5, 2.5].map(() => HL.mk('path', { class: 'nf lo' }, gChamber));
+
+        // Part 1: Tapered porcelain crucible seated on ceramic hearth
+        const gCrucible = HL.mk('g', { 'data-lab-part-group': '1' }, root);
+        const cFoot = shiftRing(HL.circ(7.2, 32), 0, 17);
+        const cTop = shiftRing(HL.circ(10.8, 36), 0, 17);
+        const cIn = shiftRing(HL.circ(8.6, 36), 0, 17);
+        labTapered(gCrucible, P, front, cFoot, cTop, cIn, 34, 49);
+        const ashDot = HL.flatDot(gCrucible, C, 2.0, 'dot m');
+        HL.place(ashDot, P(0, 17, 49.2));
+
+        // Sliding insulated inspection door on front rail (+x isometric shift)
+        const gDoor = HL.mk('g', { 'data-lab-layer': 'kul-door' }, root);
+        const [dO, dI] = HL.rings(-18.5, 26.8, 18.5, 31.4, 2.2, 1.0);
+        labPrism(gDoor, P, front, dO, dI, 29, 65);
+        HL.mk('path', { d: HL.seg(P(-13, 32.0, 39), P(-13, 32.0, 55)), class: 'nf st-detail' }, gDoor);
+
+        const groups = [gBody, gCrucible, gChamber, gCtrl];
+        const centers = [P(-16, -6, 62), P(0, 17, 42), P(0, 22, 56), P(0, 26, 12)];
+        const doorSlide = HL.spring(22, { k: 96, c: 19, m: 1 });
+        let lastDoorTf = '';
+
+        return {
+          centers,
+          setActive(idx) {
+            groups.forEach((g, i) => toggleGroupHi(g, i === idx));
+            doorSlide.t = (idx === 1 || idx === 2) ? 35 : (idx === 0 ? 15 : 22);
+          },
+          step(ph, dt, red, activeIdx) {
+            const moving = HL.stepS(doorSlide, dt);
+            const osc = red ? 0 : Math.sin(ph * 1.15) * 3.5;
+            const slideU = doorSlide.x + osc;
+            const tf = `translate(${(slideU * ux).toFixed(2)} ${(slideU * uy).toFixed(2)})`;
+            if (tf !== lastDoorTf) {
+              lastDoorTf = tf;
+              gDoor.setAttribute('transform', tf);
+            }
+            heatPaths.forEach((hp, i) => {
+              const hx = (i - 1) * 5;
+              hp.setAttribute('d', wavePath(P, hx, 20.5, 50, 62.5, 1.6, ph * 3.4 + i * 1.8, 8));
+            });
+            exhaustPaths.forEach((ep, i) => {
+              const ex = (i === 0 ? -2.5 : 2.5);
+              ep.setAttribute('d', wavePath(P, ex, -6, 87, 97, 1.8, ph * 2.4 + i * 2.1, 8));
+            });
+            coilL.setAttribute('class', activeIdx === 2 || (!red && Math.sin(ph * 3) > 0) ? 'nf st-detail st-hl' : 'nf st-detail');
+            coilR.setAttribute('class', activeIdx === 2 || (!red && Math.sin(ph * 3 + 1.2) > 0) ? 'nf st-detail st-hl' : 'nf st-detail');
+            d1.setAttribute('class', activeIdx === 3 || (!red && Math.sin(ph * 2.8) > 0.2) ? 'dot' : 'dot m');
+            ashDot.setAttribute('class', activeIdx === 1 ? 'dot' : 'dot m');
+            return moving;
+          },
+        };
+      },
+    });
+
+    hairlineLabLangFn = () => {
+      labInstances.forEach((inst) => inst.syncRead());
+    };
+    hairlineLabViewFn = () => {
+      labInstances.forEach((inst) => {
+        if (!inst.stageEl.closest('[hidden]')) {
+          inst.syncRead();
+          inst.wake();
+        }
+      });
+    };
   }
 
   function initProcessTimeline() {
@@ -4296,6 +4742,7 @@ var HL = (() => {
       granuleMorphViewFn();
       processTimelineScrollFn();
       hairlineProcessViewFn();
+      hairlineLabViewFn();
       scrollRefreshFn();
     },
   });
