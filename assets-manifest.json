@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-28T14:21:37Z",
+  "generated_at": "2026-12-29T06:35:15Z",
   "checks": {
     "passed": true,
     "page_count": 7,
@@ -34,7 +34,7 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 27536,
+      "bytes": 28510,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -140,7 +140,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 251085,
+      "bytes": 252059,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -439,8 +439,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 83724,
-      "sha256": "90a2478a71ce5bb2bd4f1617695f2b26aec02d91154a8d8a764ef1d3234f1fe1",
+      "bytes": 89106,
+      "sha256": "d487402d6d2f97bbc7e47d56f2b34aa537d7e2aa04568516234ec52dfb45fa55",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
@@ -454,8 +454,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 43773,
-      "sha256": "0c230a4bc99b1a405871fe10e6ccd5a5ee76675edea43ee3bbd8b27bdf43e118",
+      "bytes": 43809,
+      "sha256": "6cee3ce79003585ecce20363e1800d4eb5c959357f438d572224a5399c870b49",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
