@@ -1471,7 +1471,6 @@ var HL = (() => {
       key: true,
       u: 0, v: 0, baseLift: 1.5,
       short: { tr: 'Harmanlama', en: 'Blending' },
-      badge: { tr: 'Öne Çıkan Kabiliyet', en: 'Core Capability' },
       title: { tr: 'Ürün Harmanlama', en: 'Product Blending' },
       desc: {
         tr: 'Toz, cold press takoz ve hot melt takoz gibi farklı malzemelerin hedef ürün özelliklerine uygun şekilde bir araya getirilmesi; kompozisyon yönetimi ve müşteri ihtiyaçlarına uygun ürün geliştirme yaklaşımı.',

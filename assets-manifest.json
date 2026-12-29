@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-29T20:59:13Z",
+  "generated_at": "2026-12-29T21:20:13Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -82,7 +82,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 43624,
+      "bytes": 43609,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -165,7 +165,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 198730,
+      "bytes": 198715,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -485,8 +485,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 184793,
-      "sha256": "76d3b09c3b153148a19e22d539b98ce18e397bea991db8bd2a06ada487718408",
+      "bytes": 184723,
+      "sha256": "f3bbd242725e334172c8f22918e0a9f7b8d22a2911456958e17b5bc17aabf571",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
