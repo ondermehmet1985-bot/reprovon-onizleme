@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-29T10:37:15Z",
+  "generated_at": "2026-12-29T11:55:50Z",
   "checks": {
     "passed": true,
     "page_count": 7,
@@ -34,7 +34,7 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 28510,
+      "bytes": 28630,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -56,7 +56,7 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 53371,
+      "bytes": 52798,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -79,7 +79,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 56874,
+      "bytes": 56598,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -98,7 +98,7 @@
     },
     {
       "file": "surdurulebilirlik.html",
-      "bytes": 78369,
+      "bytes": 77234,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -122,7 +122,7 @@
     },
     {
       "file": "hakkimizda-iletisim.html",
-      "bytes": 23878,
+      "bytes": 23647,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -140,7 +140,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 209359,
+      "bytes": 207264,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -439,8 +439,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 105200,
-      "sha256": "4222cb2f415910c2cb0c3ef0e3b3e9fc84d5fa164324d3199f1c933d5e261aec",
+      "bytes": 108140,
+      "sha256": "851cd570284d71559ba00998532a1aaa180a3bb42a7b4a2a92b40319c0cc053b",
       "referenced_by": [
         "hakkimizda-iletisim.html",
         "index.html",
