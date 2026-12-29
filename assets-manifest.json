@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-29T20:34:12Z",
+  "generated_at": "2026-12-29T20:59:13Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -146,7 +146,7 @@
     },
     {
       "file": "iletisim.html",
-      "bytes": 20656,
+      "bytes": 20420,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -165,7 +165,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 198966,
+      "bytes": 198730,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
