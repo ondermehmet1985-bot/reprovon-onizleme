@@ -589,6 +589,51 @@
     });
   }
 
+  function initFaqAccordion() {
+    document.querySelectorAll('[data-faq-accordion]').forEach((root) => {
+      const triggers = Array.from(root.querySelectorAll('.faq-trigger'));
+      if (!triggers.length) return;
+
+      const setOpen = (btn, open) => {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        const item = btn.closest('.faq-item');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (panel) panel.hidden = !open;
+        if (item) item.classList.toggle('is-open', open);
+      };
+
+      triggers.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          const opening = !isOpen;
+          if (opening) {
+            triggers.forEach((other) => {
+              if (other !== btn) setOpen(other, false);
+            });
+          }
+          setOpen(btn, opening);
+        });
+
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            triggers[(idx + 1) % triggers.length].focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            triggers[(idx - 1 + triggers.length) % triggers.length].focus();
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            triggers[0].focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            triggers[triggers.length - 1].focus();
+          }
+        });
+      });
+    });
+  }
+
   function initOhsInfographic() {
     document.querySelectorAll('[data-ohs-ruler]').forEach((root) => {
       const buttons = Array.from(root.querySelectorAll('.ohs-ruler__pillar[data-ohs-target]'));
@@ -3188,6 +3233,7 @@ var HL = (() => {
     initSampleForm();
     initSectorShowcase();
     initPolicyTabs();
+    initFaqAccordion();
     initOhsInfographic();
     initProductTrio();
     initHairlineProcess();
