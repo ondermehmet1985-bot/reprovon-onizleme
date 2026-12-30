@@ -3620,7 +3620,7 @@ var HL = (() => {
     }
 
     // Origin-clean 320x320 Path2D sampler (zero <img>, zero tainted canvas in file:// or standalone)
-    function sampleEmblemTargets(targetCount) {
+    function sampleEmblemTargets(targetCount, baseCount) {
       const SIZE = 320;
       const off = document.createElement('canvas');
       off.width = SIZE;
@@ -3673,7 +3673,8 @@ var HL = (() => {
 
       const rng = mulberry32(20261229);
       const targets = [];
-      const edgeCount = Math.min(Math.floor(targetCount * 0.14), edgePts.length);
+      // Extend only the interior sample so all original seeded targets stay in place.
+      const edgeCount = Math.min(Math.floor(baseCount * 0.14), edgePts.length);
       const fillCount = targetCount - edgeCount;
 
       function pickMany(pool, k, jitter) {
@@ -3711,6 +3712,7 @@ var HL = (() => {
     let height = 0;
     let dpr = 1;
     let isMobile = false;
+    let flowCount = 0;
     let count = 0;
     let active = false;
     let intersecting = false;
@@ -3754,7 +3756,8 @@ var HL = (() => {
     }
 
     function buildParticles(n) {
-      const targets = sampleEmblemTargets(n);
+      flowCount = n;
+      const targets = sampleEmblemTargets(n + Math.round(n * 0.30), n);
       const rng = mulberry32(448811);
       count = targets.length;
 
@@ -3897,7 +3900,7 @@ var HL = (() => {
       render();
     }
 
-    function render2DFallback(reduced, emblemSize, cx, cy) {
+    function render2DFallback(reduced, emblemSize, cx, cy, visibleCount) {
       const t0 = performance.now();
 
       if (themeMix <= 0.001) {
@@ -3944,7 +3947,7 @@ var HL = (() => {
       const flowH = height * 1.12;
       const redMul = reduced ? 0 : 1;
 
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < visibleCount; i++) {
         const o4 = i * 4;
         const o3 = i * 3;
         const o2 = i * 2;
@@ -4122,8 +4125,11 @@ var HL = (() => {
         ? (isMobile ? height * 0.34 : height * 0.38)
         : (height * 0.5);
 
+      // Match the sphere-to-logo transition in both directions, leaving the flow untouched.
+      const logoProgress = reduced ? 1 : smoothstep(0.58, 0.88, tMid);
+      const visibleCount = flowCount + Math.round((count - flowCount) * logoProgress);
       if (!useWebGL || !gl) {
-        render2DFallback(reduced, emblemSize, cx, cy);
+        render2DFallback(reduced, emblemSize, cx, cy, visibleCount);
         return;
       }
 
@@ -4147,7 +4153,7 @@ var HL = (() => {
       gl.uniform2f(glUniforms.uPtrPx, ptrSmoothX, ptrSmoothY);
       gl.uniform1f(glUniforms.uPtrActive, (!reduced && !isMobile) ? ptrActive : 0.0);
 
-      gl.drawArrays(gl.POINTS, 0, count);
+      gl.drawArrays(gl.POINTS, 0, visibleCount);
 
       lastRenderMs = performance.now() - t0;
       renderSamples++;
