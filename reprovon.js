@@ -3739,6 +3739,9 @@ var HL = (() => {
     let cachedSectionTop = 0;
     let cachedStageH = 824;
     let cachedScrollable = 1;
+    let scrollTrim = 0;
+    const titleEnd = 0.36;
+    const logoEnd = 0.88;
     let cachedVh = 900;
     let lastDocScrollHeight = 0;
 
@@ -3834,6 +3837,7 @@ var HL = (() => {
       cachedSectionTop = rect.top + sy;
       cachedStageH = stage.getBoundingClientRect().height || (cachedVh - cachedNavH);
       cachedScrollable = Math.max(1, rect.height - cachedStageH);
+      scrollTrim = parseFloat(getComputedStyle(section).getPropertyValue('--gm-trim')) || 0;
       lastDocScrollHeight = document.documentElement.scrollHeight;
     }
 
@@ -3850,7 +3854,10 @@ var HL = (() => {
       const sy = window.scrollY || window.pageYOffset || 0;
       const rectTop = cachedSectionTop - sy;
       entryOpTarget = clamp((cachedVh * 0.72 - rectTop) / Math.max(1, cachedVh * 0.50), 0, 1);
-      return clamp((cachedNavH - rectTop) / cachedScrollable, 0, 1);
+      // Keep the original distances for the title and the finished emblem.
+      const distance = clamp((cachedNavH - rectTop) / cachedScrollable, 0, 1) * (1 - scrollTrim);
+      const transition = clamp((distance - titleEnd) / (logoEnd - titleEnd - scrollTrim), 0, 1);
+      return distance + scrollTrim * transition;
     }
 
     function resize() {
@@ -3961,7 +3968,7 @@ var HL = (() => {
           : (lag < 0.5 ? (tLead + (tMid - tLead) * lag * 2) : (tMid + (tTrail - tMid) * (lag - 0.5) * 2));
 
         const u1 = reduced ? 1 : smoothstep(0.24, 0.62, p);
-        const u2 = reduced ? 1 : smoothstep(0.58, 0.88, p);
+        const u2 = reduced ? 1 : smoothstep(0.58, logoEnd, p);
 
         const zNorm = (((arrOpen[o4 + 2] + flowClock * (0.048 + arrOpen[o4 + 3] * 0.036)) % 1) + 1) % 1;
         const zEdge = smoothstep(0, 0.12, zNorm) * smoothstep(1, 0.86, zNorm);
@@ -4099,7 +4106,7 @@ var HL = (() => {
       let titleScale = 1;
       let titleY = 0;
       if (!reduced) {
-        const out = clamp((tMid - 0.24) / (0.36 - 0.24), 0, 1);
+        const out = clamp((tMid - 0.24) / (titleEnd - 0.24), 0, 1);
         const oe = easeInOutCubic(out);
         titleAlpha = entryOpSmooth * (1 - oe);
         titleScale = 1 - oe * 0.035;
@@ -4126,7 +4133,7 @@ var HL = (() => {
         : (height * 0.5);
 
       // Match the sphere-to-logo transition in both directions, leaving the flow untouched.
-      const logoProgress = reduced ? 1 : smoothstep(0.58, 0.88, tMid);
+      const logoProgress = reduced ? 1 : smoothstep(0.58, logoEnd, tMid);
       const visibleCount = flowCount + Math.round((count - flowCount) * logoProgress);
       if (!useWebGL || !gl) {
         render2DFallback(reduced, emblemSize, cx, cy, visibleCount);

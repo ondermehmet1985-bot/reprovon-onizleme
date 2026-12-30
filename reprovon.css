@@ -1202,19 +1202,29 @@ html[data-theme="dark"] .hero__video {
 }
 
 .granule-morph {
+  --gm-height: 480vh;
   grid-column: 1;
   grid-row: 2;
   position: relative;
   z-index: 2;
-  height: 480vh;
+  height: var(--gm-height);
   background: transparent;
   scroll-margin-top: var(--nav-h);
+}
+
+@supports (height: 100svh) {
+  .granule-morph {
+    /* Shorten only the title-to-emblem transition by 35% of its 52% span. */
+    --gm-trim: 0.182;
+    --gm-stage-h: max(300px, 100svh - var(--nav-h));
+    height: calc(var(--gm-height) - (var(--gm-height) - var(--gm-stage-h)) * var(--gm-trim));
+  }
 }
 
 .granule-morph__stage {
   position: sticky;
   top: var(--nav-h);
-  height: calc(100svh - var(--nav-h));
+  height: var(--gm-stage-h, calc(100vh - var(--nav-h)));
   min-height: 300px;
   overflow: hidden;
   background: transparent;
@@ -4863,7 +4873,7 @@ html[data-theme="dark"] .site-footer {
     font-size: clamp(2rem, 9.2vw, 3.1rem);
   }
   .granule-morph {
-    height: 360vh;
+    --gm-height: 360vh;
   }
   .granule-morph__stage {
     min-height: 300px;

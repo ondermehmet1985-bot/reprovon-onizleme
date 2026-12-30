@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-30T13:16:32Z",
+  "generated_at": "2026-12-30T13:40:55Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -469,8 +469,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 116087,
-      "sha256": "efdd4b6b7dc1e596f9a98fd9c599f6226c84a6a04307e8b4e1e54f833451c71d",
+      "bytes": 116445,
+      "sha256": "c8b47a5195cb015fcc676bbf708a0b5f865581cd5c8cb498c9bde2cd3aa1281a",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
@@ -485,8 +485,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 191648,
-      "sha256": "fe19b5ec403d3ab6dd73a4ed879049e4807d5bd2f14b80dee54e3bb1ca7274bc",
+      "bytes": 192079,
+      "sha256": "7e254c232a594238d98d24c189f495eaa43f55690aeaa3c8579ab477ab58d706",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
