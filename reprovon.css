@@ -82,6 +82,8 @@
   --container: 1240px;
   --nav-h: 76px;
   --section-pad: 96px;
+  --sdg-muted: #EAECEB;
+  --sdg-muted-ink: #4B524F;
 }
 
 html[data-theme="dark"] {
@@ -144,6 +146,8 @@ html[data-theme="dark"] {
   --gm-quote-scrim: radial-gradient(ellipse 76% 68% at 50% 50%, rgba(16, 17, 17, 0.48) 0%, rgba(16, 17, 17, 0.18) 58%, rgba(16, 17, 17, 0) 100%);
   --h-light-weight: 350;
   --lead-light-weight: 380;
+  --sdg-muted: #1E2220;
+  --sdg-muted-ink: #A7B0AC;
 }
 
 /* ---------------------------------------------------------------- Base reset */
@@ -3456,6 +3460,190 @@ html[data-theme="dark"] .hero__video {
   }
 }
 
+/* ---------------------------------------------------------------- Sustainability Wheel (#surdurulebilirlik-carki) */
+.sdg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.sdg-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sdg-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sdg-chip {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-control);
+  border-radius: 0;
+  background: var(--bg-primary);
+  color: var(--ink-body);
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.sdg-chip:hover {
+  border-color: var(--ink-accent);
+}
+
+.sdg-chip[aria-pressed="true"] {
+  background: var(--table-hover);
+  border-color: var(--ink-accent);
+  color: var(--brand-forest);
+  font-weight: 600;
+}
+
+.sdg-chip__num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  color: #0b1410;
+}
+
+[data-sdg="3"] .sdg-chip__num, [data-sdg-badge="3"] { background: #4C9F38; color: #0b1410; }
+[data-sdg="5"] .sdg-chip__num, [data-sdg-badge="5"] { background: #FF3A21; color: #0b1410; }
+[data-sdg="7"] .sdg-chip__num, [data-sdg-badge="7"] { background: #FCC30B; color: #0b1410; }
+[data-sdg="8"] .sdg-chip__num, [data-sdg-badge="8"] { background: #A21942; color: #ffffff; }
+[data-sdg="9"] .sdg-chip__num, [data-sdg-badge="9"] { background: #FD6925; color: #0b1410; }
+[data-sdg="11"] .sdg-chip__num, [data-sdg-badge="11"] { background: #FD9D24; color: #0b1410; }
+[data-sdg="12"] .sdg-chip__num, [data-sdg-badge="12"] { background: #BF8B2E; color: #0b1410; }
+[data-sdg="17"] .sdg-chip__num, [data-sdg-badge="17"] { background: #19486A; color: #ffffff; }
+
+.sdg-card {
+  padding: 28px 24px;
+  border: 1px solid var(--line-hairline);
+  border-top: 2px solid var(--brand-forest);
+  border-radius: 0;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 188px;
+}
+
+.sdg-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sdg-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sdg-card__pill {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sdg-card h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--brand-forest);
+}
+
+.sdg-card p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.sdg-wheel-col {
+  min-width: 0;
+}
+
+.sdg-wheel-frame {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--line-hairline);
+  border-radius: 0;
+  background: var(--bg-primary);
+  display: grid;
+  place-items: center;
+}
+
+.sdg-wheel-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.sdg-wedge--active {
+  cursor: pointer;
+  transform-box: view-box;
+  transform-origin: 270px 270px;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.sdg-wedge--active:hover {
+  transform: scale(1.025);
+}
+
+.sdg-wedge--active.is-selected {
+  transform: scale(1.045);
+}
+
+.sdg-wedge--active:not(.is-selected) .sdg-dot {
+  opacity: 0.35;
+}
+
+@media (max-width: 960px) {
+  .sdg-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  .sdg-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sdg-wheel-frame {
+    padding: 12px;
+  }
+}
+
 /* ---------------------------------------------------------------- Sustainability / Carbon / Waste */
 .carbon-split {
   display: grid;
@@ -5586,9 +5774,16 @@ html.has-reveal .reveal-item.is-revealed {
   .dispatch-sub__svg,
   .hl-lab-part,
   .hl-lab-read,
+  .sdg-wedge--active,
+  .sdg-chip,
   .granule-rail,
   .footer-col a {
     transition: none;
+  }
+  .sdg-wedge--active,
+  .sdg-wedge--active:hover,
+  .sdg-wedge--active.is-selected {
+    transform: none !important;
   }
   .hero__scroll-cue-arrow,
   .process-step.is-current .process-node::after,

@@ -177,6 +177,7 @@
     if (typeof homeKineticLangFn === 'function') homeKineticLangFn();
     if (typeof hairlineProcessLangFn === 'function') hairlineProcessLangFn();
     if (typeof hairlineLabLangFn === 'function') hairlineLabLangFn();
+    if (typeof sdgLangFn === 'function') sdgLangFn();
 
     if (persist) {
       try { localStorage.setItem(LANG_KEY, lang); } catch {}
@@ -490,6 +491,7 @@
   let hairlineProcessViewFn = () => {};
   let hairlineLabLangFn = () => {};
   let hairlineLabViewFn = () => {};
+  let sdgLangFn = () => {};
 
   function initSectorShowcase() {
     document.querySelectorAll('.sector-showcase').forEach((root) => {
@@ -4691,6 +4693,116 @@ var HL = (() => {
     update();
   }
 
+  function initSdgWheel() {
+    const svg = document.getElementById('sdgWheelSvg');
+    if (!svg) return;
+
+    const SDG_GOALS = {
+      3: {
+        trTitle: 'Sağlıklı ve Kaliteli Yaşam',
+        enTitle: 'Good Health and Well-Being',
+        trBody: 'EPS atıklarının kontrolsüz doğa birikimini önleyerek ve 4.500\u00a0m² kapalı üretim ve depolama standardımızla sağlıklı sanayi üretimine katkı sağlıyoruz.',
+        enBody: 'By keeping EPS waste out of open environments and operating within 4,500\u00a0m² of enclosed production and storage space, we support healthier industrial value chains.',
+        trFact: '10.000\u00a0m² tesis · 4.500\u00a0m² kapalı alan',
+        enFact: '10,000\u00a0m² site · 4,500\u00a0m² enclosed',
+      },
+      5: {
+        trTitle: 'Toplumsal Cinsiyet Eşitliği',
+        enTitle: 'Gender Equality',
+        trBody: 'Kurumsal iş gücü yapımızda ve sanayi iş birliklerimizde fırsat eşitliğini destekleyen şeffaf çalışma ilkelerini esas alıyoruz.',
+        enBody: 'We uphold equal opportunity and inclusive workforce practices across our manufacturing teams and industrial partnerships.',
+        trFact: "2017'den beri kurumsal istihdam",
+        enFact: 'Equal-opportunity workplace since 2017',
+      },
+      7: {
+        trTitle: 'Erişilebilir ve Temiz Enerji',
+        enTitle: 'Affordable and Clean Energy',
+        trBody: 'Gelişmiş geri dönüşüm hatlarımızda birim ürün başına enerji verimliliğini artırarak fosil kaynak bağımlılığını azaltmayı hedefliyoruz.',
+        enBody: 'Continuous efficiency improvements across our extrusion and compounding lines help cut fossil energy demand per ton of rGPPS produced.',
+        trFact: '28.750\u00a0L yakıt eşdeğeri tasarruf',
+        enFact: '28,750\u00a0L fuel-equivalent savings',
+      },
+      8: {
+        trTitle: 'İnsana Yakışır İş ve Ekonomik Büyüme',
+        enTitle: 'Decent Work and Economic Growth',
+        trBody: 'Yıllık 15.000\u00a0ton üretim kapasitemizle sanayiye rekabetçi hammadde avantajı ve sürdürülebilir nitelikli istihdam sunuyoruz.',
+        enBody: 'Our 15,000\u00a0ton annual capacity delivers competitive feedstock economics and skilled industrial jobs.',
+        trFact: '15.000\u00a0ton/yıl kapasite',
+        enFact: '15,000\u00a0tons/yr capacity',
+      },
+      9: {
+        trTitle: 'Sanayi, Yenilikçilik ve Altyapı',
+        enTitle: 'Industry, Innovation and Infrastructure',
+        trBody: 'Tesis içi kalite kontrol süreçleri ve 200°C / 5\u00a0kg MFI laboratuvar test altyapımızla sürekli Ar-Ge faaliyetlerini güçlendiriyoruz.',
+        enBody: 'In-house quality control processes and 200°C / 5\u00a0kg MFI laboratory testing anchor our ongoing process R&D.',
+        trFact: '200°C / 5\u00a0kg · MFI 10–25\u00a0g/10\u00a0min',
+        enFact: '200°C / 5\u00a0kg · MFI 10–25\u00a0g/10\u00a0min',
+      },
+      11: {
+        trTitle: 'Sürdürülebilir Şehirler ve Topluluklar',
+        enTitle: 'Sustainable Cities and Communities',
+        trBody: 'Yüksek hacimli EPS ambalaj atıklarını düzenli lojistikle sanayiye geri döndürerek şehirlerdeki katı atık yükünün azaltılmasına destek oluyoruz.',
+        enBody: 'Diverting bulky EPS packaging waste into structured industrial logistics reduces landfill pressure across urban communities.',
+        trFact: '35.000\u00a0m² orman karbon eşdeğeri',
+        enFact: '35,000\u00a0m² forest CO₂ equivalent',
+      },
+      12: {
+        trTitle: 'Sorumlu Üretim ve Tüketim',
+        enTitle: 'Responsible Consumption and Production',
+        trBody: 'Farklı formlardaki EPS atıklarını izlenebilir lot takibiyle rGPPS Honey, Crystal ve Black granüllere dönüştürerek döngüsel ekonomiyi doğrudan üretime entegre ediyoruz.',
+        enBody: 'By transforming diverse EPS feedstock forms into rGPPS Honey, Crystal, and Black granules with traceable lot tracking, we integrate circular manufacturing directly into production.',
+        trFact: '15.000\u00a0ton/yıl EPS → rGPPS',
+        enFact: '15,000\u00a0tons/yr EPS → rGPPS',
+      },
+      17: {
+        trTitle: 'Amaçlar için Ortaklıklar',
+        enTitle: 'Partnerships for the Goals',
+        trBody: 'EPS tedarikçileri, lojistik partnerleri ve sanayi üreticileriyle uzun soluklu döngüsel tedarik iş birlikleri kuruyoruz.',
+        enBody: 'We build long-term circular supply chains alongside EPS suppliers, logistics partners, and industrial manufacturers.',
+        trFact: '80.000\u00a0kg CO₂e yıllık tasarruf',
+        enFact: '80,000\u00a0kg CO₂e annual savings',
+      },
+    };
+
+    let activeGoalNum = 12;
+    const wedges = Array.from(svg.querySelectorAll('.sdg-wedge--active[data-sdg]'));
+    const chips = Array.from(document.querySelectorAll('.sdg-chip[data-sdg]'));
+    const hub = document.getElementById('sdgHubCode');
+    const badge = document.getElementById('sdgCardBadge');
+    const title = document.getElementById('sdgCardTitle');
+    const body = document.getElementById('sdgCardBody');
+    const fact = document.getElementById('sdgCardFact');
+
+    function selectSdgGoal(num) {
+      activeGoalNum = SDG_GOALS[num] ? num : 12;
+      const data = SDG_GOALS[activeGoalNum];
+      const lang = currentLang === 'en' ? 'en' : 'tr';
+
+      wedges.forEach((w) => w.classList.toggle('is-selected', Number(w.dataset.sdg) === activeGoalNum));
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.sdg) === activeGoalNum)));
+
+      const label = (lang === 'en' ? 'GOAL ' : 'AMAÇ ') + activeGoalNum;
+      if (hub) hub.textContent = label;
+      if (badge) {
+        badge.textContent = label;
+        badge.setAttribute('data-sdg-badge', String(activeGoalNum));
+      }
+      if (title) title.textContent = lang === 'en' ? data.enTitle : data.trTitle;
+      if (body) body.textContent = lang === 'en' ? data.enBody : data.trBody;
+      if (fact) fact.textContent = lang === 'en' ? data.enFact : data.trFact;
+    }
+
+    wedges.forEach((w) => {
+      w.addEventListener('click', () => selectSdgGoal(Number(w.dataset.sdg)));
+    });
+    chips.forEach((c) => {
+      c.addEventListener('click', () => selectSdgGoal(Number(c.dataset.sdg)));
+    });
+
+    sdgLangFn = () => selectSdgGoal(activeGoalNum);
+    selectSdgGoal(activeGoalNum);
+  }
+
   function init() {
     initTheme();
     initLang();
@@ -4699,10 +4811,12 @@ var HL = (() => {
     initGranuleMorph();
     initMobileNav();
     initSampleForm();
+
     initSectorShowcase();
     initPolicyTabs();
     initFaqAccordion();
     initOhsInfographic();
+    initSdgWheel();
     initProductTrio();
     initHairlineProcess();
     initProcessTimeline();
