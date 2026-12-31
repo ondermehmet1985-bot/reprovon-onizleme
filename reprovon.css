@@ -6139,7 +6139,11 @@ html.has-reveal .reveal-item.is-revealed {
   .pick-list a[aria-current]::after { content: '✓'; margin-left: auto; }
   .pick-list a[aria-current] svg { display: none; }
   .pick-list a:hover { background: var(--pick-bg); }
-  html.section-picking { overflow: hidden; }
+  html.section-picking { overflow: hidden; scrollbar-gutter: stable; }
+  /* Keep the final address clear of the 48px floating tap target. */
+  body:not([data-page="index"]) .footer-bottom {
+    padding-right: calc(48px + env(safe-area-inset-right, 0px));
+  }
   @media (max-width: 350px) {
     .section-trigger { padding-inline: 13px; gap: 6px; font-size: 13.5px; }
     .section-trigger .section-place { font-size: 12px; }

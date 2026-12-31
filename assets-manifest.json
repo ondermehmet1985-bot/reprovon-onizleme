@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T10:07:12Z",
+  "generated_at": "2026-12-31T10:11:12Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -469,8 +469,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 123972,
-      "sha256": "6b142ec98cf9b2b14b9de9c0e64675a7b3349c0e49fda1094dadf03b161728ff",
+      "bytes": 124186,
+      "sha256": "60b610a50905fdf96742d545444c6956804b4c9150664be9d2034fa41bb6b4d5",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
