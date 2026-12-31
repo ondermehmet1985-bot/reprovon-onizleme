@@ -21,8 +21,8 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="reprovon.css?v=0f6aefcc3231">
-<script defer src="reprovon.js?v=d6fbdd78e3ac"></script>
+<link rel="stylesheet" href="reprovon.css?v=0c55eb6cce37">
+<script defer src="reprovon.js?v=cb2551600d1d"></script>
 </head>
 <body data-page="index" data-title-tr="REPROVON · Endüstriyel GPPS Granül Üretimi" data-title-en="REPROVON · Industrial GPPS Granule Manufacturing">
 <a class="skip-link" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
@@ -1738,7 +1738,59 @@
         </div>
       </div>
 
-      <form class="sample-form" id="sampleForm" novalidate>
+      <div id="sampleForm" class="request-slot">
+<form id="mobileSample" class="rq-form" novalidate aria-label="Numune ve fiyat teklifi" data-aria-tr="Numune ve fiyat teklifi" data-aria-en="Sample and quote request">
+  <section class="first">
+    <div class="progress"><i></i><i></i><span data-tr="Adım 1 / 2" data-en="Step 1 / 2">Adım 1 / 2</span></div>
+    <h3 tabindex="-1"><span data-tr="Numune" data-en="Sample">Numune</span> <span class="accent" data-tr="ve teklif" data-en="and quote">ve teklif</span></h3>
+    <div role="group" aria-label="Talep türü" data-aria-tr="Talep türü" data-aria-en="Request type" class="intent">
+      <button type="button" data-kind="sample" aria-pressed="true"><span data-tr="Numune" data-en="Sample">Numune</span></button>
+<button type="button" data-kind="price" aria-pressed="false"><span data-tr="Fiyat teklifi" data-en="Quote">Fiyat teklifi</span></button>
+<button type="button" data-kind="both" aria-pressed="false"><span data-tr="İkisi de" data-en="Both">İkisi de</span></button>
+    </div>
+    <div class="choice photoGroup" role="group" aria-label="rGPPS ürünü" data-aria-tr="rGPPS ürünü" data-aria-en="rGPPS grade">
+      <span class="title" data-tr="Hangi rGPPS ürününü istiyorsunuz?" data-en="Which rGPPS grade do you need?">Hangi rGPPS ürününü istiyorsunuz?</span>
+      <div class="photos"><button type="button" class="tile" data-grade="Honey" aria-pressed="false" aria-describedby="rq-grade-error"><img src="assets/client/rgpps-honey.webp" width="800" height="540" loading="lazy" alt=""><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><span>Honey</span></button>
+<button type="button" class="tile" data-grade="Crystal" aria-pressed="false" aria-describedby="rq-grade-error"><img src="assets/client/rgpps-crystal.webp" width="800" height="540" loading="lazy" alt=""><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><span>Crystal</span></button>
+<button type="button" class="tile" data-grade="Black" aria-pressed="false" aria-describedby="rq-grade-error"><img src="assets/client/rgpps-black.webp" width="800" height="540" loading="lazy" alt=""><span class="check"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><span>Black</span></button></div>
+      <button type="button" class="unknown" data-grade="suggest" aria-pressed="false" aria-describedby="rq-grade-error"><span class="circle" aria-hidden="true"></span><span data-tr="Ürün önerisi istiyorum" data-en="Please recommend a grade">Ürün önerisi istiyorum</span></button>
+      <span class="error" id="rq-grade-error" role="alert" hidden data-tr="Bir ürün seçin veya ürün önerisi isteyin." data-en="Select a grade or ask for a recommendation.">Bir ürün seçin veya ürün önerisi isteyin.</span>
+    </div>
+    <div class="area">
+      <span class="title" data-tr="Granülü nerede kullanacaksınız?" data-en="What will you use the granules for?">Granülü nerede kullanacaksınız?</span>
+      <div class="uses" role="group" aria-label="Kullanım alanı" data-aria-tr="Kullanım alanı" data-aria-en="Application"><button type="button" class="use" data-use="xps" aria-pressed="false" aria-describedby="rq-use-error"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-tr="XPS yalıtım levhası" data-en="XPS insulation board">XPS yalıtım levhası</span></button>
+<button type="button" class="use" data-use="decor" aria-pressed="false" aria-describedby="rq-use-error"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3h18v5H9v13ZM9 13c3 0 5-2 5-5M9 17c5 0 9-4 9-9"/></svg><span data-tr="Dekoratif ürünler" data-en="Decorative products">Dekoratif ürünler</span></button>
+<button type="button" class="use" data-use="mb" aria-pressed="false" aria-describedby="rq-use-error"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span data-tr="Masterbatch" data-en="Masterbatch">Masterbatch</span></button>
+<button type="button" class="use" data-use="sheet" aria-pressed="false" aria-describedby="rq-use-error"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h14l4 4v12H3zM16 4v5h5M7 13h10m-10 3h7"/></svg><span data-tr="PS levha" data-en="PS sheet">PS levha</span></button>
+<button type="button" class="use" data-use="inj" aria-pressed="false" aria-describedby="rq-use-error"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 22V12"/></svg><span data-tr="Gıda dışı enjeksiyon" data-en="Non-food injection molding">Gıda dışı enjeksiyon</span></button>
+<button type="button" class="use" data-use="other" aria-pressed="false" aria-describedby="rq-use-error"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.2m6.8 0h.2m6.8 0h.2M4 12a1 1 0 1 1 2 0 1 1 0 1 1-2 0M11 12a1 1 0 1 1 2 0 1 1 0 1 1-2 0M18 12a1 1 0 1 1 2 0 1 1 0 1 1-2 0"/></svg><span data-tr="Diğer" data-en="Other">Diğer</span></button></div>
+      <label class="field other" hidden><span data-tr="Kullanım alanınızı yazın" data-en="Describe your application">Kullanım alanınızı yazın</span><input id="rq-other" name="other" type="text" aria-describedby="rq-other-error" placeholder="Örn. profil üretimi" data-hint-tr="Örn. profil üretimi" data-hint-en="e.g. profile extrusion" autocomplete="off" maxlength="120"><span class="error" id="rq-other-error" role="alert" hidden data-tr="Kullanım alanınızı yazın." data-en="Enter your application.">Kullanım alanınızı yazın.</span></label>
+      <span class="error" id="rq-use-error" role="alert" hidden data-tr="Kullanım alanını seçin." data-en="Select an application.">Kullanım alanını seçin.</span>
+    </div>
+    <button type="button" class="go next"><span data-tr="İletişim bilgilerine geç" data-en="Continue to contact details">İletişim bilgilerine geç</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+  </section>
+  <section class="second" hidden>
+    <div class="progress last"><i></i><i></i><span data-tr="Adım 2 / 2" data-en="Step 2 / 2">Adım 2 / 2</span></div>
+    <h3 tabindex="-1"><span data-tr="İletişim" data-en="Contact">İletişim</span> <span class="accent" data-tr="bilgileriniz" data-en="details">bilgileriniz</span></h3>
+    <div class="summary">
+      <div class="summary-head"><strong data-tr="Talebiniz" data-en="Your request">Talebiniz</strong><button class="rq-edit" type="button" data-tr="Düzenle" data-en="Edit">Düzenle</button></div>
+      <dl><div><dt data-tr="Talep türü" data-en="Request">Talep türü</dt><dd data-summary="kind"></dd></div>
+<div><dt data-tr="Ürün" data-en="Grade">Ürün</dt><dd data-summary="grade"></dd></div>
+<div><dt data-tr="Kullanım alanı" data-en="Application">Kullanım alanı</dt><dd data-summary="use"></dd></div></dl>
+    </div>
+    <label class="field"><span data-tr="Firma" data-en="Company">Firma</span><input id="rq-company" name="company" type="text" required aria-describedby="rq-company-error" placeholder="Firma adı" data-hint-tr="Firma adı" data-hint-en="Company name" autocomplete="organization" maxlength="120"><span class="error" id="rq-company-error" role="alert" hidden data-tr="Firma adını yazın." data-en="Enter your company name.">Firma adını yazın.</span></label>
+    <label class="field"><span data-tr="Kurumsal e-posta" data-en="Work email">Kurumsal e-posta</span><input id="rq-email" name="email" type="email" inputmode="email" autocapitalize="none" required aria-describedby="rq-email-error" placeholder="ad@firma.com" data-hint-tr="ad@firma.com" data-hint-en="name@company.com" autocomplete="email" maxlength="120"><span class="error" id="rq-email-error" role="alert" hidden data-tr="Geçerli bir e-posta adresi yazın." data-en="Enter a valid email address.">Geçerli bir e-posta adresi yazın.</span></label>
+    <details>
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg><span data-tr="Ad soyad ve not ekle" data-en="Add your name and notes">Ad soyad ve not ekle</span><span class="opt" data-tr="(isteğe bağlı)" data-en="(optional)">(isteğe bağlı)</span></summary>
+      <label class="field"><span data-tr="Ad soyad" data-en="Full name">Ad soyad</span><input id="rq-name" name="name" type="text" autocomplete="name" maxlength="120"></label>
+      <label class="field"><span data-tr="Talebiniz" data-en="Notes">Talebiniz</span><textarea id="rq-notes" name="notes" rows="2" maxlength="750" placeholder="Örn. deneme miktarı veya hedef MFI" data-hint-tr="Örn. deneme miktarı veya hedef MFI" data-hint-en="e.g. trial quantity or target MFI"></textarea></label>
+    </details>
+    <button type="submit" class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span data-tr="E-posta hazırla" data-en="Prepare email">E-posta hazırla</span></button>
+    <p class="fine" data-tr="Taslağı e-posta uygulamanızda inceleyip gönderebilirsiniz." data-en="Review and send the draft in your email app.">Taslağı e-posta uygulamanızda inceleyip gönderebilirsiniz.</p>
+    <p class="fine rq-status" role="status" hidden data-tr="E-posta uygulamanız açılmadıysa talebinizi info@reprovon.com adresine iletebilirsiniz." data-en="If your email app did not open, send your request to info@reprovon.com.">E-posta uygulamanız açılmadıysa talebinizi info@reprovon.com adresine iletebilirsiniz.</p>
+  </section>
+</form>
+<form class="sample-form" id="contactForm" novalidate>
         <div class="field">
           <label for="f-name" data-tr="Ad Soyad" data-en="Full name">Ad Soyad</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
@@ -1777,6 +1829,9 @@
         <p class="form-status" id="formStatus" role="status"></p>
         <p class="form-hint" data-tr="Gönderim varsayılan e-posta istemcinizi info@reprovon.com adresine hazır mesajla açar." data-en="Submitting opens your default mail client with a prepared message to info@reprovon.com.">Gönderim varsayılan e-posta istemcinizi info@reprovon.com adresine hazır mesajla açar.</p>
       </form>
+<button class="rq-switch rq-to-other" type="button" data-tr="Belge, portal erişimi ve diğer talepler" data-en="Documents, portal access and other inquiries">Belge, portal erişimi ve diğer talepler</button>
+<button class="rq-switch rq-to-sample" type="button" data-tr="Numune ve teklif formuna dön" data-en="Back to the sample and quote form">Numune ve teklif formuna dön</button>
+</div>
     </div>
   </section>
 

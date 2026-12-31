@@ -179,6 +179,7 @@
     if (typeof hairlineLabLangFn === 'function') hairlineLabLangFn();
     if (typeof sdgLangFn === 'function') sdgLangFn();
     formLangFn();
+    mobileRequestLangFn();
     scrollRefreshFn();
 
     if (persist) {
@@ -520,6 +521,143 @@
     setOpen(false);
   }
 
+  let mobileRequestLangFn = () => {};
+  let mobileRequestPrefill = () => {};
+  function initMobileSample() {
+    const slot = document.getElementById('sampleForm');
+    const form = document.getElementById('mobileSample');
+    if (!form || !slot) return;
+    const q = selector => form.querySelector(selector);
+    const first = q('.first');
+    const second = q('.second');
+    const status = q('.rq-status');
+    const field = k => form.elements.namedItem(k);
+    const value = k => field(k).value.trim();
+    const problem = k => document.getElementById('rq-' + k + '-error');
+    const groups = {};
+    const selected = {kind: 'sample', grade: '', use: ''};
+    const local = (tr, en) => currentLang === 'en' ? en : tr;
+    const label = k => {
+      const v = selected[k];
+      if (k === 'grade') return v === 'suggest' ? local('Ürün önerisi istiyorum', 'Please recommend a grade') : 'rGPPS ' + v;
+      if (k === 'use' && v === 'other') return value('other');
+      if (k === 'kind' && v === 'both') return local('Numune ve fiyat teklifi', 'Sample and quote');
+      const btn = groups[k].find(b => b.dataset[k] === v);
+      return btn ? btn.textContent.trim() : '';
+    };
+    function summary() {
+      for (const k of ['kind', 'grade', 'use']) q('[data-summary="' + k + '"]').textContent = label(k);
+    }
+    mobileRequestLangFn = () => {
+      form.querySelectorAll('[data-hint-tr]').forEach(input => {
+        input.placeholder = input.getAttribute('data-hint-' + currentLang);
+      });
+      if (!second.hidden) summary();
+    };
+    function mark(k, invalid) {
+      problem(k).hidden = !invalid;
+      field(k).setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    }
+    function pick(k, v) {
+      selected[k] = v;
+      for (const b of groups[k]) b.setAttribute('aria-pressed', b.dataset[k] === v ? 'true' : 'false');
+      if (k !== 'kind') problem(k).hidden = true;
+      if (k === 'use') {
+        q('.other').hidden = v !== 'other';
+        field('other').required = v === 'other';
+        mark('other', false);
+      }
+      status.hidden = true;
+    }
+    for (const k of ['kind','grade','use']) {
+      groups[k] = Array.from(form.querySelectorAll('[data-' + k + ']'));
+      for (const b of groups[k]) {
+        b.addEventListener('click', () => {
+          pick(k, b.dataset[k]);
+          if (k === 'use' && selected.use === 'other') field('other').focus();
+        });
+      }
+    }
+    function showStep(step, focus) {
+      first.hidden = step !== first;
+      second.hidden = step !== second;
+      if (step === second) summary();
+      if (focus) {
+        step.querySelector('h3').focus({preventScroll: true});
+        slot.scrollIntoView({block: 'start', behavior: 'instant'});
+      }
+      scrollRefreshFn();
+    }
+    function advance() {
+      problem('grade').hidden = !!selected.grade;
+      problem('use').hidden = !!selected.use;
+      const incomplete = selected.use === 'other' && value('other').length < 2;
+      mark('other', incomplete);
+      if (!selected.grade) return groups.grade[0].focus();
+      if (!selected.use) return groups.use[0].focus();
+      if (incomplete) return field('other').focus();
+      showStep(second, true);
+    }
+    q('.next').addEventListener('click', advance);
+    q('.rq-edit').addEventListener('click', () => showStep(first, true));
+    for (const k of ['company','email','other']) {
+      field(k).addEventListener('input', () => mark(k, false));
+    }
+    form.addEventListener('input', () => { status.hidden = true; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!first.hidden) return advance();
+      const company = value('company');
+      const email = value('email');
+      const invalidCompany = company.length < 2;
+      const invalidEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      mark('company', invalidCompany);
+      mark('email', invalidEmail);
+      if (invalidCompany || invalidEmail) return field(invalidCompany ? 'company' : 'email').focus();
+      const titleGrade = selected.grade === 'suggest' ? local('Ürün önerisi', 'Grade recommendation') : label('grade');
+      const title = ['[REPROVON] ' + label('kind'), titleGrade, label('use'), company].join(' · ');
+      const lines = [
+        local('Merhaba,', 'Hello,'), '',
+        local('Talep türü', 'Request') + ' · ' + label('kind'),
+        local('Ürün', 'Grade') + ' · ' + label('grade'),
+        local('Kullanım alanı', 'Application') + ' · ' + label('use')
+      ];
+      if (value('notes')) lines.push(local('Talep notu', 'Notes') + ' · ' + value('notes'));
+      lines.push('', local('Teşekkürler,', 'Thank you,'));
+      if (value('name')) lines.push(value('name'));
+      lines.push(company, email);
+      const subject = encodeURIComponent(title);
+      const body = encodeURIComponent(lines.join('\r\n'));
+      status.hidden = false;
+      window.location.href = 'mailto:info@reprovon.com?subject=' + subject + '&body=' + body;
+    });
+    const originalTopic = document.getElementById('f-topic');
+    const other = slot.querySelector('.rq-to-other');
+    const back = slot.querySelector('.rq-to-sample');
+    mobileRequestPrefill = topic => {
+      const grade = ['Honey','Crystal','Black'].find(v => topic === 'rGPPS ' + v);
+      const sample = grade || topic === 'Numune & Fiyat Teklifi';
+      slot.classList.toggle('rq-classic', !sample);
+      if (sample) {
+        if (grade) pick('grade', grade);
+        showStep(first, false);
+      }
+    };
+    other.addEventListener('click', () => {
+      if (originalTopic.selectedIndex < 4) originalTopic.value = 'Genel Bilgi';
+      slot.classList.add('rq-classic');
+      slot.scrollIntoView({block: 'start', behavior: 'instant'});
+      originalTopic.focus({preventScroll: true});
+      scrollRefreshFn();
+    });
+    back.addEventListener('click', () => {
+      slot.classList.remove('rq-classic');
+      showStep(second.hidden ? first : second, true);
+    });
+    slot.classList.add('rq-ready');
+    mobileRequestLangFn();
+  }
+
   function applyTopicPrefill(topicValue) {
     const topicEl = document.getElementById('f-topic');
     if (!topicEl || !topicValue) return;
@@ -528,11 +666,12 @@
     );
     if (match) {
       topicEl.value = match.value;
+      mobileRequestPrefill(match.value);
     }
   }
 
   function initSampleForm() {
-    const form = document.getElementById('sampleForm');
+    const form = document.getElementById('contactForm');
     if (!form) return;
 
     try {
@@ -4745,7 +4884,8 @@ var HL = (() => {
     const bar = document.getElementById('scrollProgressBar');
     const topControl = document.getElementById('backToTop');
     const homeQuick = document.getElementById('homeQuick');
-    const sampleSubmit = topControl && document.querySelector('#sampleForm button[type="submit"]');
+    const sampleSubmit = topControl && document.querySelector('#contactForm button[type="submit"]');
+    const requestSlot = topControl && document.getElementById('sampleForm');
     const topArc = topControl && topControl.querySelector('.mobile-return__arc');
     const footer = document.querySelector('.site-footer');
     const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav [data-nav-slug]'));
@@ -4773,7 +4913,10 @@ var HL = (() => {
           let nearSubmit = false;
           if (!hide && document.body.dataset.page === 'iletisim') {
             const button = topControl.getBoundingClientRect();
-            const submit = sampleSubmit.getBoundingClientRect();
+            // Keep the return control clear of both steps and the classic submit button.
+            const onMobileForm = requestSlot && requestSlot.classList.contains('rq-ready') &&
+              !requestSlot.classList.contains('rq-classic');
+            const submit = (onMobileForm ? requestSlot : sampleSubmit).getBoundingClientRect();
             const gap = 12;
             nearSubmit = button.width > 0 && submit.width > 0 &&
               submit.left < button.right + gap && submit.right > button.left - gap &&
@@ -4998,6 +5141,7 @@ var HL = (() => {
     initGranuleMorph();
     initMobileNav();
     initMobileSections();
+    initMobileSample();
     initSampleForm();
 
     initSectorShowcase();

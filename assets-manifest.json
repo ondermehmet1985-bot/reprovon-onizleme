@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T11:15:00Z",
+  "generated_at": "2026-12-31T11:33:37Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -146,11 +146,14 @@
     },
     {
       "file": "iletisim.html",
-      "bytes": 21306,
+      "bytes": 32548,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
+        "assets/client/rgpps-black.webp",
+        "assets/client/rgpps-crystal.webp",
+        "assets/client/rgpps-honey.webp",
         "docs/REPROVON-rGPPS-TDS.pdf",
         "hakkimizda.html",
         "iletisim.html",
@@ -165,7 +168,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 216424,
+      "bytes": 227666,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -426,6 +429,7 @@
       "bytes": 39004,
       "sha256": "b90aad665e4511a11bbc3fd975d54967998a3dc12015754be5bc9d4c917434ca",
       "referenced_by": [
+        "iletisim.html",
         "spa.html",
         "urunler.html"
       ]
@@ -436,6 +440,7 @@
       "bytes": 43834,
       "sha256": "761b86775aebfe72d3b860553ed6eec32441c8f792fea573b4c8b9fa0d723e01",
       "referenced_by": [
+        "iletisim.html",
         "spa.html",
         "urunler.html"
       ]
@@ -446,6 +451,7 @@
       "bytes": 44810,
       "sha256": "e77ba829ce5d985f42d805fa61136657a084c7168a983460c1a9350db0989e9e",
       "referenced_by": [
+        "iletisim.html",
         "spa.html",
         "urunler.html"
       ]
@@ -469,8 +475,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 127073,
-      "sha256": "0f6aefcc3231b7bc4d8974a523a77afc872e95e00c705e69712a43b03c5b9032",
+      "bytes": 136308,
+      "sha256": "0c55eb6cce370bbe5c465890febf1a61327d617064c665f9732c87f68b3064d2",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
@@ -485,8 +491,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 200362,
-      "sha256": "d6fbdd78e3ac2aaa8c5180d1f5432b652c8c64252f3bd747717150926d4763e9",
+      "bytes": 206831,
+      "sha256": "cb2551600d1d5898d9c90cb90175a8c3cd4376eb91b9685b63248f5ee7c45fa8",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
