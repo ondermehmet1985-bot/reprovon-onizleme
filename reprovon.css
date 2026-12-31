@@ -6258,10 +6258,11 @@ html.has-reveal .reveal-item.is-revealed {
 .request-slot { min-width: 0; }
 .request-slot .rq-form, .request-slot .rq-switch { display: none; }
 @media (max-width: 1023px) {
-  .request-slot.rq-ready { order: -1; }
-  .request-slot.rq-ready:not(.rq-classic) > .sample-form { display: none; }
-  .request-slot.rq-ready:not(.rq-classic) > .rq-form { display: block; }
-  .request-slot.rq-ready:not(.rq-classic) > .rq-to-other,
+  /* Keep the form first even before the mobile controls have initialized. */
+  #numune-talep .request-slot { order: -1; }
+  :is(.request-slot.rq-ready, .rq-boot .request-slot):not(.rq-classic) > .sample-form { display: none; }
+  :is(.request-slot.rq-ready, .rq-boot .request-slot):not(.rq-classic) > .rq-form { display: block; }
+  :is(.request-slot.rq-ready, .rq-boot .request-slot):not(.rq-classic) > .rq-to-other,
   .request-slot.rq-ready.rq-classic > .rq-to-sample {
     display: block;
     max-width: 100%;
@@ -6277,7 +6278,7 @@ html.has-reveal .reveal-item.is-revealed {
     text-underline-offset: 4px;
   }
   .request-slot .rq-switch:focus-visible { outline: 2px solid var(--focus-ring); }
-  #numune-talep:has(.request-slot.rq-ready) { padding-top: 12px; }
+  #numune-talep { padding-top: 12px; }
 }
 /* Mobile sample and quote request */
 @media (max-width: 1023px) {
@@ -7012,4 +7013,15 @@ html.has-reveal .reveal-item.is-revealed {
 @media screen and (max-width: 355px) {
   .pr-tiles button { font-size: 13.5px; padding: 10px 8px; }
   .pr-metrics { font-size: 12.5px; }
+}
+
+/* Applications: keep the opening text block stable while Outfit loads.
+   Allow the text to grow with zoom and longer translations. */
+@media (min-width: 961px) {
+  .page-opener--applications h1 { max-width: none; }
+  .page-opener--applications .page-opener__band { grid-template-columns: minmax(0, 1fr); }
+  .page-opener--applications .lead {
+    max-width: 37.25em;
+    min-height: 4.8em;
+  }
 }

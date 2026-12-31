@@ -1,9 +1,9 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T12:59:54Z",
+  "generated_at": "2026-12-31T13:43:45Z",
   "checks": {
     "passed": true,
-    "page_count": 8,
+    "page_count": 15,
     "asset_count": 26,
     "nested_prefix_violations": 0,
     "missing_files": 0,
@@ -13,15 +13,17 @@
   "pages": [
     {
       "file": "index.html",
-      "bytes": 16337,
+      "bytes": 18426,
       "local_refs": [
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/intro-loop.mp4",
         "assets/client/intro-loop.webm",
         "assets/client/intro-poster.webp",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
         "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
         "hakkimizda.html",
         "iletisim.html",
         "index.html",
@@ -35,9 +37,10 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 32877,
+      "bytes": 34334,
       "local_refs": [
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
         "assets/client/products-trio.webp",
@@ -49,6 +52,7 @@
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "products.html",
         "reprovon.css",
         "reprovon.js",
         "surdurulebilirlik.html",
@@ -58,14 +62,16 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 46715,
+      "bytes": 48287,
       "local_refs": [
+        "applications.html",
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
         "assets/client/app-masterbatch.webp",
         "assets/client/app-ps-sheet.webp",
         "assets/client/app-xps.webp",
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
         "docs/REPROVON-rGPPS-TDS.pdf",
@@ -82,9 +88,10 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 43682,
+      "bytes": 45278,
       "local_refs": [
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
         "assets/client/policy-quality.webp",
@@ -93,6 +100,7 @@
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "production-quality.html",
         "reprovon.css",
         "reprovon.js",
         "surdurulebilirlik.html",
@@ -102,9 +110,10 @@
     },
     {
       "file": "surdurulebilirlik.html",
-      "bytes": 88054,
+      "bytes": 89632,
       "local_refs": [
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
         "assets/client/policy-energy.webp",
@@ -121,15 +130,18 @@
         "reprovon.css",
         "reprovon.js",
         "surdurulebilirlik.html",
+        "sustainability.html",
         "urunler.html",
         "uygulamalar.html"
       ]
     },
     {
       "file": "hakkimizda.html",
-      "bytes": 37010,
+      "bytes": 38548,
       "local_refs": [
+        "about.html",
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
         "docs/REPROVON-rGPPS-TDS.pdf",
@@ -146,14 +158,16 @@
     },
     {
       "file": "iletisim.html",
-      "bytes": 32548,
+      "bytes": 34613,
       "local_refs": [
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/logo-dark-bg.svg",
         "assets/client/logo-light-bg.svg",
         "assets/client/rgpps-black.webp",
         "assets/client/rgpps-crystal.webp",
         "assets/client/rgpps-honey.webp",
+        "contact.html",
         "docs/REPROVON-rGPPS-TDS.pdf",
         "hakkimizda.html",
         "iletisim.html",
@@ -167,8 +181,177 @@
       ]
     },
     {
+      "file": "en.html",
+      "bytes": 18217,
+      "local_refs": [
+        "about.html",
+        "applications.html",
+        "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
+        "assets/client/intro-loop.mp4",
+        "assets/client/intro-loop.webm",
+        "assets/client/intro-poster.webp",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "contact.html",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
+        "index.html",
+        "production-quality.html",
+        "products.html",
+        "reprovon.css",
+        "reprovon.js",
+        "sustainability.html"
+      ]
+    },
+    {
+      "file": "products.html",
+      "bytes": 34005,
+      "local_refs": [
+        "about.html",
+        "applications.html",
+        "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "assets/client/products-trio.webp",
+        "assets/client/rgpps-black.webp",
+        "assets/client/rgpps-crystal.webp",
+        "assets/client/rgpps-honey.webp",
+        "contact.html",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
+        "production-quality.html",
+        "products.html",
+        "reprovon.css",
+        "reprovon.js",
+        "sustainability.html",
+        "urunler.html"
+      ]
+    },
+    {
+      "file": "applications.html",
+      "bytes": 47732,
+      "local_refs": [
+        "about.html",
+        "applications.html",
+        "assets/client/app-decorative.webp",
+        "assets/client/app-injection.webp",
+        "assets/client/app-masterbatch.webp",
+        "assets/client/app-ps-sheet.webp",
+        "assets/client/app-xps.webp",
+        "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "contact.html",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
+        "production-quality.html",
+        "products.html",
+        "reprovon.css",
+        "reprovon.js",
+        "sustainability.html",
+        "uygulamalar.html"
+      ]
+    },
+    {
+      "file": "production-quality.html",
+      "bytes": 44708,
+      "local_refs": [
+        "about.html",
+        "applications.html",
+        "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "assets/client/policy-quality.webp",
+        "contact.html",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
+        "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
+        "reprovon.css",
+        "reprovon.js",
+        "sustainability.html"
+      ]
+    },
+    {
+      "file": "sustainability.html",
+      "bytes": 87770,
+      "local_refs": [
+        "about.html",
+        "applications.html",
+        "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "assets/client/policy-energy.webp",
+        "assets/client/policy-environment.webp",
+        "assets/client/policy-ethics.webp",
+        "assets/client/policy-human-rights.webp",
+        "assets/client/policy-infosec.webp",
+        "assets/client/policy-supply-chain.webp",
+        "contact.html",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
+        "production-quality.html",
+        "products.html",
+        "reprovon.css",
+        "reprovon.js",
+        "surdurulebilirlik.html",
+        "sustainability.html"
+      ]
+    },
+    {
+      "file": "about.html",
+      "bytes": 37647,
+      "local_refs": [
+        "about.html",
+        "applications.html",
+        "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "contact.html",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
+        "hakkimizda.html",
+        "production-quality.html",
+        "products.html",
+        "reprovon.css",
+        "reprovon.js",
+        "sustainability.html"
+      ]
+    },
+    {
+      "file": "contact.html",
+      "bytes": 34170,
+      "local_refs": [
+        "about.html",
+        "applications.html",
+        "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
+        "assets/client/logo-dark-bg.svg",
+        "assets/client/logo-light-bg.svg",
+        "assets/client/rgpps-black.webp",
+        "assets/client/rgpps-crystal.webp",
+        "assets/client/rgpps-honey.webp",
+        "contact.html",
+        "docs/REPROVON-rGPPS-TDS.pdf",
+        "en.html",
+        "iletisim.html",
+        "production-quality.html",
+        "products.html",
+        "reprovon.css",
+        "reprovon.js",
+        "sustainability.html"
+      ]
+    },
+    {
       "file": "spa.html",
-      "bytes": 228208,
+      "bytes": 228781,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -176,6 +359,7 @@
         "assets/client/app-ps-sheet.webp",
         "assets/client/app-xps.webp",
         "assets/client/favicon.svg",
+        "assets/client/fonts/Outfit.woff2",
         "assets/client/intro-loop.mp4",
         "assets/client/intro-loop.webm",
         "assets/client/intro-poster.webp",
@@ -212,6 +396,7 @@
       "bytes": 13746,
       "sha256": "b878d0499750ac77760437461825021fa97ba948e4cb4caa967b6314792572d9",
       "referenced_by": [
+        "applications.html",
         "spa.html",
         "uygulamalar.html"
       ]
@@ -222,6 +407,7 @@
       "bytes": 40424,
       "sha256": "405983f9485a5beb10aac4da9b7d2ed34fffe10d467a228bd5bd195bb2205763",
       "referenced_by": [
+        "applications.html",
         "spa.html",
         "uygulamalar.html"
       ]
@@ -232,6 +418,7 @@
       "bytes": 131820,
       "sha256": "c743fc739e8641742b514191799d556f75c86769c14baca75c31b914e07e1939",
       "referenced_by": [
+        "applications.html",
         "spa.html",
         "uygulamalar.html"
       ]
@@ -242,6 +429,7 @@
       "bytes": 11400,
       "sha256": "c06605a7e7274475137632e1ff410f8c840a4cd6c249ddaf9dbfdf7c6cc1d8ad",
       "referenced_by": [
+        "applications.html",
         "spa.html",
         "uygulamalar.html"
       ]
@@ -252,6 +440,7 @@
       "bytes": 41748,
       "sha256": "1b930946666bb65cb00859f49130a7b646b5caa1fe4bb4bee8925825bbfed77c",
       "referenced_by": [
+        "applications.html",
         "spa.html",
         "uygulamalar.html"
       ]
@@ -262,12 +451,19 @@
       "bytes": 1049,
       "sha256": "ff50f9a84f0ff3f69fde202c03422b914d4019a7dba3e9188cc8143c0596b8c9",
       "referenced_by": [
+        "about.html",
+        "applications.html",
+        "contact.html",
+        "en.html",
         "hakkimizda.html",
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
         "spa.html",
         "surdurulebilirlik.html",
+        "sustainability.html",
         "urunler.html",
         "uygulamalar.html"
       ]
@@ -278,7 +474,21 @@
       "bytes": 45148,
       "sha256": "3f66efa4188b387e23fd7fae64c29132608b36c866d87c01d7681f3b7042efad",
       "referenced_by": [
-        "reprovon.css"
+        "about.html",
+        "applications.html",
+        "contact.html",
+        "en.html",
+        "hakkimizda.html",
+        "iletisim.html",
+        "index.html",
+        "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
+        "spa.html",
+        "surdurulebilirlik.html",
+        "sustainability.html",
+        "urunler.html",
+        "uygulamalar.html"
       ]
     },
     {
@@ -287,6 +497,7 @@
       "bytes": 1705856,
       "sha256": "303db97e9bb9b631251e1ade590a9589a15312644a0f223423e0a0194432667d",
       "referenced_by": [
+        "en.html",
         "index.html",
         "spa.html"
       ]
@@ -297,6 +508,7 @@
       "bytes": 1560379,
       "sha256": "acd49bba302f5a8683119bcaa95e595ee9c15974e7cef131da7448be560a7e24",
       "referenced_by": [
+        "en.html",
         "index.html",
         "spa.html"
       ]
@@ -307,6 +519,7 @@
       "bytes": 62368,
       "sha256": "93d487e875e940862345a1b7f6e9f727b152689ab2e34d9f30265d6aed9355c8",
       "referenced_by": [
+        "en.html",
         "index.html",
         "spa.html"
       ]
@@ -317,12 +530,19 @@
       "bytes": 5144,
       "sha256": "f7efd9785c4ee8c80aa80ecd5d0f99fc4642ce7ab7ba0b0d2c9fe6666573f1ca",
       "referenced_by": [
+        "about.html",
+        "applications.html",
+        "contact.html",
+        "en.html",
         "hakkimizda.html",
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
         "spa.html",
         "surdurulebilirlik.html",
+        "sustainability.html",
         "urunler.html",
         "uygulamalar.html"
       ]
@@ -333,12 +553,19 @@
       "bytes": 5144,
       "sha256": "3d91ffc87c0876db8a665544ce8031b4dfec9b19dc7c4d61fea6941943d0e9fb",
       "referenced_by": [
+        "about.html",
+        "applications.html",
+        "contact.html",
+        "en.html",
         "hakkimizda.html",
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
         "spa.html",
         "surdurulebilirlik.html",
+        "sustainability.html",
         "urunler.html",
         "uygulamalar.html"
       ]
@@ -350,7 +577,8 @@
       "sha256": "2843a9ad4459cfe2ae2160963aec1205b53f26f74e431999cbf81d29ddadc27e",
       "referenced_by": [
         "spa.html",
-        "surdurulebilirlik.html"
+        "surdurulebilirlik.html",
+        "sustainability.html"
       ]
     },
     {
@@ -360,7 +588,8 @@
       "sha256": "6e86451afaf62a15d3f75eecf03e033339205dfa8686cc9d4d74f45846531fe2",
       "referenced_by": [
         "spa.html",
-        "surdurulebilirlik.html"
+        "surdurulebilirlik.html",
+        "sustainability.html"
       ]
     },
     {
@@ -370,7 +599,8 @@
       "sha256": "8f334cf007423db98ebfb1eb64e562f64ff88dd666d38a33d533e0c17275d5bb",
       "referenced_by": [
         "spa.html",
-        "surdurulebilirlik.html"
+        "surdurulebilirlik.html",
+        "sustainability.html"
       ]
     },
     {
@@ -380,7 +610,8 @@
       "sha256": "e6832f60d03f9008dda94237939d1f26147e4d17fdb080c2a5d007cfecd42530",
       "referenced_by": [
         "spa.html",
-        "surdurulebilirlik.html"
+        "surdurulebilirlik.html",
+        "sustainability.html"
       ]
     },
     {
@@ -390,7 +621,8 @@
       "sha256": "726f06206c5efb8564f607645a1bf0c21c9e1f4461fd90348ec5a9a7539067d5",
       "referenced_by": [
         "spa.html",
-        "surdurulebilirlik.html"
+        "surdurulebilirlik.html",
+        "sustainability.html"
       ]
     },
     {
@@ -400,6 +632,7 @@
       "sha256": "891de45f39398037eba01d5762941a31c4e1fbad5f6499d4a3241a8117b5944f",
       "referenced_by": [
         "kalite-laboratuvar.html",
+        "production-quality.html",
         "spa.html"
       ]
     },
@@ -410,7 +643,8 @@
       "sha256": "81e04ba4cae5bcd14b78bb4e9e92ec9d2d6f62b393766ccc5909ff079108f0fc",
       "referenced_by": [
         "spa.html",
-        "surdurulebilirlik.html"
+        "surdurulebilirlik.html",
+        "sustainability.html"
       ]
     },
     {
@@ -419,6 +653,7 @@
       "bytes": 121094,
       "sha256": "15ba0085c7154a93408122c66095006d614e7b7d34cf73bca891dec82ab33708",
       "referenced_by": [
+        "products.html",
         "spa.html",
         "urunler.html"
       ]
@@ -429,7 +664,9 @@
       "bytes": 39004,
       "sha256": "b90aad665e4511a11bbc3fd975d54967998a3dc12015754be5bc9d4c917434ca",
       "referenced_by": [
+        "contact.html",
         "iletisim.html",
+        "products.html",
         "spa.html",
         "urunler.html"
       ]
@@ -440,7 +677,9 @@
       "bytes": 43834,
       "sha256": "761b86775aebfe72d3b860553ed6eec32441c8f792fea573b4c8b9fa0d723e01",
       "referenced_by": [
+        "contact.html",
         "iletisim.html",
+        "products.html",
         "spa.html",
         "urunler.html"
       ]
@@ -451,7 +690,9 @@
       "bytes": 44810,
       "sha256": "e77ba829ce5d985f42d805fa61136657a084c7168a983460c1a9350db0989e9e",
       "referenced_by": [
+        "contact.html",
         "iletisim.html",
+        "products.html",
         "spa.html",
         "urunler.html"
       ]
@@ -462,12 +703,19 @@
       "bytes": 1011160,
       "sha256": "d4010f018c531f8d5a957a4d10d09e1f8c1b73b5e2b4abc3853610ac180fe915",
       "referenced_by": [
+        "about.html",
+        "applications.html",
+        "contact.html",
+        "en.html",
         "hakkimizda.html",
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
         "spa.html",
         "surdurulebilirlik.html",
+        "sustainability.html",
         "urunler.html",
         "uygulamalar.html"
       ]
@@ -475,15 +723,22 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 150996,
-      "sha256": "17494db69327141cedb691a9cff05a499901eaba2708d08fa3bddd1bb9ad0493",
+      "bytes": 151537,
+      "sha256": "275d1561eb45fe5f7943d447a2552ed7f6b9bd731ef6f6c80d98a033f59931ae",
       "referenced_by": [
+        "about.html",
+        "applications.html",
+        "contact.html",
+        "en.html",
         "hakkimizda.html",
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
         "spa.html",
         "surdurulebilirlik.html",
+        "sustainability.html",
         "urunler.html",
         "uygulamalar.html"
       ]
@@ -491,15 +746,22 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 213749,
-      "sha256": "0368f3a2dbc311b78fc4099df4a8e52d1d953cef4d38ed2a9badd5e23e8204cd",
+      "bytes": 217836,
+      "sha256": "51d653e58c7651f023b2a4f1c1fad07ad8b0107698ef6503b6f96957dca807c9",
       "referenced_by": [
+        "about.html",
+        "applications.html",
+        "contact.html",
+        "en.html",
         "hakkimizda.html",
         "iletisim.html",
         "index.html",
         "kalite-laboratuvar.html",
+        "production-quality.html",
+        "products.html",
         "spa.html",
         "surdurulebilirlik.html",
+        "sustainability.html",
         "urunler.html",
         "uygulamalar.html"
       ]

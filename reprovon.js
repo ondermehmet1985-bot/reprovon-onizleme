@@ -131,6 +131,86 @@
     applyTheme(saved, false);
   }
 
+  // Each static language version has a permanent URL. The optional SPA owns its own routing.
+  const localizedFiles = {
+    "index": {
+      "tr": "index.html",
+      "en": "en.html"
+    },
+    "urunler": {
+      "tr": "urunler.html",
+      "en": "products.html"
+    },
+    "uygulamalar": {
+      "tr": "uygulamalar.html",
+      "en": "applications.html"
+    },
+    "kalite-laboratuvar": {
+      "tr": "kalite-laboratuvar.html",
+      "en": "production-quality.html"
+    },
+    "surdurulebilirlik": {
+      "tr": "surdurulebilirlik.html",
+      "en": "sustainability.html"
+    },
+    "hakkimizda": {
+      "tr": "hakkimizda.html",
+      "en": "about.html"
+    },
+    "iletisim": {
+      "tr": "iletisim.html",
+      "en": "contact.html"
+    }
+  };
+  const pairedDocument = document.querySelector('link[rel="alternate"][hreflang="en"]');
+  const pageFiles = Object.values(localizedFiles);
+  const byFile = new Map(pageFiles.flatMap(pair => [[pair.tr, pair], [pair.en, pair]]));
+
+  function refreshLanguageTargets() {
+    if (!pairedDocument) return;
+    const pair = localizedFiles[document.body.dataset.page];
+    document.querySelectorAll('a.lang-toggle').forEach(a => {
+      a.href = pair[a.hreflang] + location.search + location.hash;
+    });
+  }
+
+  function syncLanguageLinks(lang, persist) {
+    const page = localizedFiles[document.body.dataset.page];
+    if (!pairedDocument || !page) return;
+    const alternate = lang === 'en' ? 'tr' : 'en';
+    const url = document.querySelector('link[hreflang="' + lang + '"]').href;
+    const description = document.querySelector('meta[name="description"]');
+    description.content = description.getAttribute('data-desc-' + lang);
+    document.querySelector('link[rel="canonical"]').href = url;
+    document.querySelector('meta[property="og:title"]').content = document.title;
+    document.querySelector('meta[property="og:description"]').content = description.content;
+    document.querySelector('meta[property="og:url"]').content = url;
+    document.querySelector('meta[property="og:locale"]').content = lang === 'en' ? 'en_US' : 'tr_TR';
+    const menu = document.getElementById('navToggle');
+    if (menu) {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-label', lang === 'en'
+        ? (open ? 'Close menu' : 'Open menu')
+        : (open ? 'Menüyü kapat' : 'Menüyü aç'));
+    }
+    document.querySelectorAll('a[href]').forEach(a => {
+      if (a.classList.contains('lang-toggle')) {
+        a.hreflang = alternate;
+        a.href = page[alternate] + location.search + location.hash;
+        return;
+      }
+      const href = a.getAttribute('href');
+      const file = href.split(/[?#]/, 1)[0];
+      const pair = byFile.get(file);
+      if (pair && file !== pair[lang]) a.setAttribute('href', pair[lang] + href.slice(file.length));
+    });
+    if (persist && /^https?:$/.test(location.protocol)) {
+      // Keep the current section, sample choices and unsent fields intact.
+      try { history.replaceState(history.state, '', page[lang] + location.search + location.hash); }
+      catch { /* A sandbox may restrict history changes. Keep the translated document. */ }
+    }
+  }
+
   function applyLang(nextLang, persist) {
     const lang = nextLang === 'en' ? 'en' : 'tr';
     currentLang = lang;
@@ -163,7 +243,7 @@
     });
 
     document.querySelectorAll('.lang-toggle').forEach((btn) => {
-      btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      if (btn.tagName === 'BUTTON') btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
       btn.setAttribute('aria-label', lang === 'en' ? 'Türkçe diline geç' : 'Switch language to English');
       const trOpt = btn.querySelector('[data-lang-opt="tr"]');
       const enOpt = btn.querySelector('[data-lang-opt="en"]');
@@ -171,6 +251,7 @@
       if (enOpt) enOpt.classList.toggle('is-current', lang === 'en');
     });
 
+    syncLanguageLinks(lang, persist);
     renderVideoUi();
     renderThemeUi();
     if (typeof counterResetLangFn === 'function') counterResetLangFn();
@@ -188,12 +269,27 @@
   }
 
   function initLang() {
-    let saved = 'tr';
-    try { saved = localStorage.getItem(LANG_KEY) || 'tr'; } catch {}
+    let saved = html.lang;
+    if (!pairedDocument) {
+      try { saved = localStorage.getItem(LANG_KEY) || 'tr'; } catch {}
+    } else {
+      window.addEventListener('popstate', () => {
+        const file = location.pathname.split('/').pop() || 'index.html';
+        const pair = byFile.get(file);
+        if (!pair) return;
+        const lang = file === pair.en ? 'en' : 'tr';
+        if (currentLang !== lang) applyLang(lang, false);
+      });
+      window.addEventListener('hashchange', refreshLanguageTargets);
+    }
     applyLang(saved === 'en' ? 'en' : 'tr', false);
 
     document.querySelectorAll('.lang-toggle').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (event) => {
+        if (btn.tagName === 'A') {
+          if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button > 0) return;
+          event.preventDefault();
+        }
         applyLang(currentLang === 'tr' ? 'en' : 'tr', true);
       });
     });
@@ -347,6 +443,7 @@
       const state = key ? { ...history.state, view: key, section: '' } : history.state;
       try {
         history.replaceState(state, '', base + (key ? '#' + key : ''));
+        refreshLanguageTargets();
       } catch {} // Local documents may disallow rewriting history.
     }
     const logo = document.querySelector('.site-header .brand-logo');
@@ -366,7 +463,7 @@
     const icon = (path, size) => '<svg aria-hidden="true" width="' + size + '" height="' + size +
       '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
     const listIcon = icon('M3 6h1M3 12h1M3 18h1M8 6h13M8 12h13M8 18h13', 19);
-    const sectionWord = '<span data-tr="Bölümler" data-en="Sections">Bölümler</span>';
+    const sectionWord = '<span data-tr="Bölümler" data-en="Sections">' + (currentLang === 'en' ? 'Sections' : 'Bölümler') + '</span>';
 
     document.querySelectorAll('.jumpnav-bar').forEach((bar, i) => {
       const main = bar.closest('main');
@@ -391,6 +488,7 @@
         icon('M6 6l12 12M18 6L6 18',20) + '</button></div><nav class="pick-list" aria-labelledby="' + id + '-label"></nav>';
       const list = dialog.querySelector('nav');
       const close = dialog.querySelector('button');
+      close.setAttribute('aria-label', close.getAttribute('data-aria-' + currentLang));
       const choices = originals.map((link, j) => {
         const a = document.createElement('a');
         a.setAttribute('href', link.getAttribute('href'));
@@ -809,6 +907,7 @@
           target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
           if (!document.querySelector('.spa-view') && history && history.replaceState) {
             history.replaceState(null, '', '#' + targetId);
+            refreshLanguageTargets();
           }
         });
         tab.addEventListener('focus', () => activate(idx, false));
