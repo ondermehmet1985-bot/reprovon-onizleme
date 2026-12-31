@@ -4158,8 +4158,25 @@ html[data-theme="dark"] .hero__video {
   color: var(--ink-muted);
 }
 
-.portal-note .btn {
-  margin-top: 16px;
+.portal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.portal-actions .btn {
+  min-height: 46px;
+  padding-inline: 12px;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  .portal-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
 }
 
 .sample-form {
