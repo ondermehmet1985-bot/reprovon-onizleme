@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-30T13:40:55Z",
+  "generated_at": "2026-12-31T06:57:51Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -127,7 +127,7 @@
     },
     {
       "file": "hakkimizda.html",
-      "bytes": 36275,
+      "bytes": 36571,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -165,7 +165,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 214115,
+      "bytes": 214362,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
