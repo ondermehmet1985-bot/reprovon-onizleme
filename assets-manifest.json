@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T07:26:53Z",
+  "generated_at": "2026-12-31T07:40:39Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -82,7 +82,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 43883,
+      "bytes": 43612,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -165,7 +165,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 216218,
+      "bytes": 215947,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
