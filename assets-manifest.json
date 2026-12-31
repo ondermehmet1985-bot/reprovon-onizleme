@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T13:43:45Z",
+  "generated_at": "2026-12-31T13:48:02Z",
   "checks": {
     "passed": true,
     "page_count": 15,
@@ -62,7 +62,7 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 48287,
+      "bytes": 48398,
       "local_refs": [
         "applications.html",
         "assets/client/app-decorative.webp",
@@ -231,7 +231,7 @@
     },
     {
       "file": "applications.html",
-      "bytes": 47732,
+      "bytes": 47842,
       "local_refs": [
         "about.html",
         "applications.html",
@@ -351,7 +351,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 228781,
+      "bytes": 228892,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
