@@ -851,6 +851,7 @@
         panels.forEach((panel, i) => {
           panel.hidden = i !== clamped;
         });
+        root.dispatchEvent(new Event('policychange'));
       };
 
       tabs.forEach((tab, idx) => {
@@ -927,6 +928,155 @@
         });
       });
     });
+  }
+
+  // Mobile policy reader. Keep the existing translated articles and desktop controls.
+  function initPolicyReaders() {
+    const sections = document.querySelectorAll(
+      '#isg-politikasi, #cevre-politikasi, #kalite-politikasi, #kurumsal-politikalar .policy-panel'
+    );
+    if (!sections.length) return;
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const ohs = document.getElementById('isg-politikasi');
+    const tabs = document.querySelector('#kurumsal-politikalar [data-policy-tabs]');
+    const articles = new Map();
+    const make = (tag, cls) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (tag === 'button') node.type = 'button';
+      return node;
+    };
+    const label = (source, tag = 'span') => {
+      const el = make(tag);
+      for (const lang of ['tr', 'en']) el.dataset[lang] = source.dataset[lang].replace(/\s*→$/, '');
+      el.textContent = el.dataset[currentLang];
+      return el;
+    };
+
+    for (const section of sections) {
+      const grid = section.querySelector('.editorial-grid--2');
+      if (!grid) continue;
+      const cards = Array.from(grid.querySelectorAll('.editorial-block'));
+      const labels = section === ohs ? Array.from(section.querySelectorAll('.ohs-ruler__pillar-label'))
+        : cards.map(card => card.querySelector('h3'));
+      if (cards.length !== 4 || labels.length !== 4 || labels.some(l => !l || !l.dataset.tr || !l.dataset.en)) continue;
+
+      const tiles = make('div', 'pr-tiles');
+      tiles.setAttribute('role', 'group');
+      tiles.setAttribute('aria-labelledby', section.getAttribute('aria-labelledby'));
+      const select = index => {
+        cards.forEach((card, i) => {
+          card.classList.toggle('pr-current', i === index);
+          tiles.children[i].setAttribute('aria-pressed', String(i === index));
+        });
+      };
+      cards.forEach((card, index) => {
+        const number = make('span', 'pr-number');
+        number.textContent = card.querySelector('.editorial-block__num').textContent;
+        if (!card.id) card.id = section.id + '-ilke-' + number.textContent;
+        const button = make('button');
+        button.append(number, label(labels[index]));
+        button.setAttribute('aria-controls', card.id);
+        articles.set(card.id, () => {
+          if (section.classList.contains('policy-panel')) window.ReprovonSite.openPolicyTab(section.id);
+          select(index);
+        });
+        button.addEventListener('click', () => {
+          select(index);
+          // Leave room for the sticky section picker and floating return button.
+          const top = tiles.getBoundingClientRect().top;
+          const inset = parseFloat(getComputedStyle(tiles).scrollMarginTop);
+          if (top < inset - 1 || (top > inset + 1 && grid.getBoundingClientRect().bottom > window.innerHeight - 62)) {
+            tiles.scrollIntoView({ block: 'start', behavior: isReducedMotion() ? 'instant' : 'smooth' });
+          }
+        });
+        tiles.append(button);
+      });
+      select(0);
+      grid.before(tiles);
+      grid.classList.add('pr-grid');
+      grid.setAttribute('aria-live', 'polite');
+      grid.setAttribute('aria-atomic', 'true');
+      section.classList.add('pr-ready');
+    }
+
+    if (ohs && ohs.classList.contains('pr-ready')) {
+      const ruler = ohs.querySelector('[data-ohs-ruler]');
+      const stats = make('button', 'pr-metrics');
+      stats.setAttribute('aria-controls', ruler.id);
+      stats.setAttribute('aria-expanded', 'false');
+      ruler.querySelectorAll('.ohs-metric').forEach(metric => {
+        const fact = make('span');
+        fact.append(label(metric.querySelector('.ohs-metric__val'), 'strong'), label(metric.querySelector('.ohs-metric__title')));
+        stats.append(fact);
+      });
+      const tags = ohs.querySelector('.meta-tags').cloneNode(true);
+      tags.classList.add('pr-tags');
+      ruler.append(tags);
+      stats.addEventListener('click', () => {
+        stats.setAttribute('aria-expanded', String(stats.getAttribute('aria-expanded') !== 'true'));
+      });
+      ruler.before(stats);
+    }
+
+    if (tabs && ohs) {
+      const choices = [ohs, document.getElementById('cevre-politikasi'), ...tabs.querySelectorAll('.policy-panel')];
+      const names = choices.map(section => section.matches('.policy-panel')
+        ? tabs.querySelector('[aria-controls="' + section.id + '"] .policy-tab__title')
+        : document.querySelector('.page-jumpnav a[href="#' + section.id + '"]'));
+      if (names.every(Boolean) && choices.every(c => c.classList.contains('pr-ready'))) {
+        const menuFor = section => section.matches('.policy-panel') ? tabs : section.querySelector('.wrap');
+        const menus = new Set(choices.map(menuFor));
+        for (const host of menus) {
+          const menu = make('details', 'pr-menu');
+          const summary = make('summary');
+          const list = make('div', 'pr-list');
+          const links = choices.map((section, i) => {
+            const link = label(names[i], 'a');
+            link.href = '#' + section.id;
+            link.addEventListener('click', e => {
+              if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+              menu.open = false;
+              if (menuFor(section) === tabs) window.ReprovonSite.openPolicyTab(section.id);
+              // Leave navigation to the native fragment or the site's SPA router.
+              menuFor(section).querySelector('.pr-menu summary').focus({ preventScroll: true });
+            });
+            list.append(link);
+            return link;
+          });
+          const sync = () => {
+            const index = choices.findIndex(c => menuFor(c) === host && !c.hidden);
+            if (index < 0) return;
+            summary.replaceChildren(label(names[index]));
+            links.forEach((link, i) => {
+              if (index === i) link.setAttribute('aria-current', 'true');
+              else link.removeAttribute('aria-current');
+            });
+          };
+          sync();
+          if (host === tabs) tabs.addEventListener('policychange', sync);
+          menu.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && menu.open) {
+              menu.open = false;
+              summary.focus();
+            }
+          });
+          menu.append(summary, list);
+          host.prepend(menu);
+        }
+      }
+    }
+
+    function followFragment() {
+      const id = location.hash.slice(1).split('--').pop();
+      if (tabs && /^politika-\d\d$/.test(id)) window.ReprovonSite.openPolicyTab(id);
+      if (articles.has(id) && mobile.matches) {
+        articles.get(id)();
+        document.getElementById(id).parentElement.previousElementSibling.scrollIntoView({ block: 'start' });
+      }
+    }
+    followFragment();
+    window.addEventListener('hashchange', followFragment);
   }
 
   function initOhsInfographic() {
@@ -5148,6 +5298,7 @@ var HL = (() => {
     initPolicyTabs();
     initFaqAccordion();
     initOhsInfographic();
+    initPolicyReaders();
     initSdgWheel();
     initProductTrio();
     initHairlineProcess();
