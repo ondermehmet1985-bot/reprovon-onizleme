@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T08:38:26Z",
+  "generated_at": "2026-12-31T08:49:52Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -13,7 +13,7 @@
   "pages": [
     {
       "file": "index.html",
-      "bytes": 15299,
+      "bytes": 15300,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/intro-loop.mp4",
@@ -35,7 +35,7 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 30392,
+      "bytes": 30393,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -58,7 +58,7 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 46621,
+      "bytes": 46622,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -82,7 +82,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 42771,
+      "bytes": 42772,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -102,7 +102,7 @@
     },
     {
       "file": "surdurulebilirlik.html",
-      "bytes": 87137,
+      "bytes": 87138,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -127,7 +127,7 @@
     },
     {
       "file": "hakkimizda.html",
-      "bytes": 36386,
+      "bytes": 36243,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -146,7 +146,7 @@
     },
     {
       "file": "iletisim.html",
-      "bytes": 20417,
+      "bytes": 20467,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -165,7 +165,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 214187,
+      "bytes": 214044,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -469,8 +469,8 @@
     {
       "path": "reprovon.css",
       "mime": "text/css",
-      "bytes": 116445,
-      "sha256": "c8b47a5195cb015fcc676bbf708a0b5f865581cd5c8cb498c9bde2cd3aa1281a",
+      "bytes": 117063,
+      "sha256": "ba810dd50a7d5acd6417620d9594d4dfb5333d53a49f959103000fd3c5b57c19",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
