@@ -2419,6 +2419,12 @@ html[data-theme="dark"] .hero__video {
 }
 
 /* ---------------------------------------------------------------- Applications & FAQ */
+.app-grid .btn[data-select-topic] {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
 .app-grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -4816,6 +4822,9 @@ html[data-theme="dark"] .site-footer {
   }
   .btn-row > .btn {
     width: 100%;
+  }
+  .app-grid .sample-application {
+    display: none;
   }
   .btn-row > .btn:only-child {
     grid-column: 1 / -1;

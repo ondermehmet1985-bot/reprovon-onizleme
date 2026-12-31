@@ -178,6 +178,7 @@
     if (typeof hairlineProcessLangFn === 'function') hairlineProcessLangFn();
     if (typeof hairlineLabLangFn === 'function') hairlineLabLangFn();
     if (typeof sdgLangFn === 'function') sdgLangFn();
+    formLangFn();
 
     if (persist) {
       try { localStorage.setItem(LANG_KEY, lang); } catch {}
@@ -417,9 +418,28 @@
       }
     });
 
+    const statusEl = document.getElementById('formStatus');
+    const topicEl = document.getElementById('f-topic');
+    let status = null;
+
+    formLangFn = () => {
+      if (!statusEl || !status) return;
+      const en = currentLang === 'en';
+      if (status.invalidCount) {
+        const count = status.invalidCount;
+        statusEl.textContent = en
+          ? (count === 1 ? 'Please check the required field.' : `Please check the ${count} required fields.`)
+          : `Lütfen ${count} zorunlu alanı kontrol edin.`;
+        return;
+      }
+      const topic = status.option.textContent.trim();
+      statusEl.textContent = en
+        ? `Inquiry prepared for ${status.company} (${topic}). Opening your email app to contact info@reprovon.com.`
+        : `${status.company} için ${topic} talebiniz hazırlandı. info@reprovon.com adresine e-posta istemciniz yönlendiriliyor.`;
+    };
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const statusEl = document.getElementById('formStatus');
       const isEn = currentLang === 'en';
       const requiredFields = [
         { id: 'f-name', errId: 'f-name-err', check: (v) => v.trim().length >= 2 },
@@ -445,11 +465,8 @@
       });
 
       if (invalidCount > 0) {
-        if (statusEl) {
-          statusEl.textContent = isEn
-            ? `Please complete ${invalidCount} required field(s).`
-            : `Lütfen ${invalidCount} zorunlu alanı kontrol edin.`;
-        }
+        status = { invalidCount };
+        formLangFn();
         if (firstInvalid) firstInvalid.focus();
         return;
       }
@@ -457,18 +474,17 @@
       const name = document.getElementById('f-name').value.trim();
       const email = document.getElementById('f-email').value.trim();
       const company = document.getElementById('f-company').value.trim();
-      const topic = document.getElementById('f-topic').value;
+      const option = topicEl.options[topicEl.selectedIndex];
+      const topic = option.textContent.trim();
       const notes = document.getElementById('f-notes').value.trim();
-
-      const subject = encodeURIComponent(`[REPROVON ${isEn ? 'Sample / Quote' : 'Numune / Teklif'}] ${topic} — ${company}`);
-      const body = encodeURIComponent(
-        `Ad Soyad / Name: ${name}\nFirma / Company: ${company}\nE-posta / Email: ${email}\nKonu / Topic: ${topic}\n\nDetay / Details:\n${notes}`
+      const prefix = isEn ? '[REPROVON]' : '[REPROVON Numune / Teklif]';
+      const subject = encodeURIComponent(`${prefix} ${topic} — ${company}`);
+      const body = encodeURIComponent(isEn
+        ? `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nTopic: ${topic}\n\nDetails:\n${notes}`
+        : `Ad Soyad / Name: ${name}\nFirma / Company: ${company}\nE-posta / Email: ${email}\nKonu / Topic: ${topic}\n\nDetay / Details:\n${notes}`
       );
-      if (statusEl) {
-        statusEl.textContent = isEn
-          ? `Inquiry prepared for ${company} (${topic}). Opening mail client addressed to info@reprovon.com.`
-          : `${company} için ${topic} talebiniz hazırlandı. info@reprovon.com adresine e-posta istemciniz yönlendiriliyor.`;
-      }
+      status = { company, option };
+      formLangFn();
       try {
         window.location.href = `mailto:info@reprovon.com?subject=${subject}&body=${body}`;
       } catch {}
@@ -492,6 +508,7 @@
   let hairlineLabLangFn = () => {};
   let hairlineLabViewFn = () => {};
   let sdgLangFn = () => {};
+  let formLangFn = () => {};
 
   function initSectorShowcase() {
     document.querySelectorAll('.sector-showcase').forEach((root) => {
@@ -1422,7 +1439,7 @@ var HL = (() => {
       highlight: false,
       code: { tr: 'Faz II', en: 'Phase II' },
       title: { tr: 'Üretim', en: 'Production' },
-      note: { tr: 'Besleme · Ekstrüzyon · BigBag', en: 'Feeding · Extrusion · BigBag' },
+      note: { tr: 'Besleme · Ekstrüzyon · BigBag', en: 'Feeding · Extrusion · Bulk bag' },
     },
     {
       id: 'qc',
@@ -1430,7 +1447,7 @@ var HL = (() => {
       highlight: true,
       code: { tr: 'Faz III', en: 'Phase III' },
       title: { tr: 'Kalite Kontrol', en: 'Quality Control' },
-      note: { tr: 'Her BigBag için ayrı MFI kontrolü', en: 'Separate MFI test per BigBag' },
+      note: { tr: 'Her BigBag için ayrı MFI kontrolü', en: 'Separate MFI test per bulk bag' },
     },
     {
       id: 'final',
@@ -1512,7 +1529,7 @@ var HL = (() => {
       title: { tr: 'Granül Üretimi', en: 'Granule Production' },
       desc: {
         tr: 'İşlenmiş malzemenin granül formuna dönüştürülmesi ve BigBag ambalajlara alınması.',
-        en: 'Converting processed material into uniform granules and filling into BigBag packaging.',
+        en: 'We turn the processed material into pellets and pack them in bulk bags.',
       },
     },
     {
@@ -1521,11 +1538,11 @@ var HL = (() => {
       key: true,
       u: 80, v: 252, baseLift: 1.5,
       short: { tr: 'MFI Testi', en: 'MFI Check' },
-      badge: { tr: "Her BigBag'de MFI Kontrolü", en: 'Individual BigBag MFI' },
+      badge: { tr: "Her BigBag'de MFI Kontrolü", en: 'MFI test per bulk bag' },
       title: { tr: 'Kalite Güvencesi', en: 'Quality Assurance' },
       desc: {
         tr: 'Üretilen her BigBag için ayrı MFI kontrolü yapılması.',
-        en: 'Performing a separate MFI verification for every individual BigBag produced.',
+        en: 'We test the melt flow index of the pellets in each bulk bag separately.',
       },
     },
     {
@@ -1537,7 +1554,7 @@ var HL = (() => {
       title: { tr: 'Ürün Sınıflandırma ve Paketleme', en: 'Classification & Packaging' },
       desc: {
         tr: 'Ürünlerin belirlenen kalite gruplarına göre uygun şekilde sınıflandırılması ve paketlenmesi.',
-        en: 'Classifying and packaging finished granules neatly by product group.',
+        en: 'We sort and package the pellets by quality grade.',
       },
     },
     {
