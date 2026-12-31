@@ -6740,3 +6740,46 @@ html.has-reveal .reveal-item.is-revealed {
   #specReadings tbody td.is-num { font-size: 20px; }
   #specReadings tbody td:nth-child(2) { font-size: 13px; }
 }
+
+/* Product shortcuts. Preserve the full button labels on larger screens. */
+.product-actions > .product-spec-link,
+.product-actions .product-short-label { display: none; }
+@media screen and (max-width: 767px) {
+  .page-opener .product-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .86fr) minmax(0, 1.14fr);
+    align-items: stretch;
+    gap: 6px;
+  }
+  .product-actions .product-long-label { display: none; }
+  .product-actions .product-short-label { display: inline; }
+  .product-actions > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 4px;
+    min-width: 0;
+    min-height: 46px;
+    font-size: 13px;
+    font-weight: 560;
+    line-height: 1.18;
+    letter-spacing: 0;
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
+  }
+  .product-actions .product-spec-link {
+    color: var(--ink-accent);
+    background: var(--proc-accent-soft);
+    border-color: var(--proc-accent-mid);
+  }
+  .product-actions .product-spec-link:is(:hover,:active) {
+    border-color: currentColor;
+    text-decoration: none;
+  }
+}
+@media screen and (max-width: 355px) {
+  .page-opener .product-actions { gap: 5px; }
+  .product-actions > .btn { font-size: 12.5px; padding-inline: 2px; }
+}
