@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T07:40:39Z",
+  "generated_at": "2026-12-31T07:47:45Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -35,7 +35,7 @@
     },
     {
       "file": "urunler.html",
-      "bytes": 30228,
+      "bytes": 30392,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -58,7 +58,7 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 44964,
+      "bytes": 46597,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -82,7 +82,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 43612,
+      "bytes": 43532,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -165,7 +165,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 215947,
+      "bytes": 217664,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
