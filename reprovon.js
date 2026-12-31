@@ -179,6 +179,7 @@
     if (typeof hairlineLabLangFn === 'function') hairlineLabLangFn();
     if (typeof sdgLangFn === 'function') sdgLangFn();
     formLangFn();
+    scrollRefreshFn();
 
     if (persist) {
       try { localStorage.setItem(LANG_KEY, lang); } catch {}
@@ -335,6 +336,135 @@
     } else {
       syncPlayback();
     }
+  }
+
+  function returnToPageStart() {
+    const view = document.querySelector('.spa-view:not([hidden])');
+    if (location.hash) {
+      const base = location.pathname + location.search;
+      const key = view ? view.dataset.view : '';
+      const state = key ? { ...history.state, view: key, section: '' } : history.state;
+      try {
+        history.replaceState(state, '', base + (key ? '#' + key : ''));
+      } catch {} // Local documents may disallow rewriting history.
+    }
+    const logo = document.querySelector('.site-header .brand-logo');
+    if (logo) logo.focus({ preventScroll: true });
+    const quickJump = isReducedMotion() || window.scrollY > window.innerHeight * 1.5;
+    window.scrollTo({ left: 0, top: 0, behavior: quickJump ? 'auto' : 'smooth' });
+  }
+
+  // The desktop links remain the single source of section names and anchors.
+  const mobilePickers = new WeakMap();
+
+  function initMobileSections() {
+    const top = document.getElementById('backToTop');
+    if (top) top.addEventListener('click', returnToPageStart);
+    if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+    const narrow = window.matchMedia('(max-width: 1023px)');
+    const icon = (path, size) => '<svg aria-hidden="true" width="' + size + '" height="' + size +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+    const listIcon = icon('M3 6h1M3 12h1M3 18h1M8 6h13M8 12h13M8 18h13', 19);
+    const sectionWord = '<span data-tr="Bölümler" data-en="Sections">Bölümler</span>';
+
+    document.querySelectorAll('.jumpnav-bar').forEach((bar, i) => {
+      const main = bar.closest('main');
+      const originals = Array.from(bar.querySelectorAll('.page-jumpnav a[href^="#"]'));
+      if (!main || originals.length < 3) return;
+      const scope = main.closest('.spa-view') || document;
+      const id = 'sectionPicker-' + i;
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'section-trigger';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', id);
+      trigger.innerHTML = listIcon + sectionWord + '<span class="section-place"></span>' + icon('M6 9l6 6 6-6', 16);
+      const place = trigger.querySelector('.section-place');
+      const dialog = document.createElement('dialog');
+      dialog.className = 'section-picker';
+      dialog.id = id;
+      dialog.setAttribute('aria-labelledby', id + '-label');
+      dialog.innerHTML = '<div class="picker-top">' + listIcon + '<span id="' + id + '-label">' + sectionWord +
+        '</span><button type="button" aria-label="Bölümleri kapat" data-aria-tr="Bölümleri kapat" data-aria-en="Close sections">' +
+        icon('M6 6l12 12M18 6L6 18',20) + '</button></div><nav class="pick-list" aria-labelledby="' + id + '-label"></nav>';
+      const list = dialog.querySelector('nav');
+      const close = dialog.querySelector('button');
+      const choices = originals.map((link, j) => {
+        const a = document.createElement('a');
+        a.setAttribute('href', link.getAttribute('href'));
+        a.innerHTML = '<span class="pick-num" aria-hidden="true">' + String(j + 1).padStart(2, '0') +
+          '</span><span class="pick-title"></span>' + icon('M12 4v16M6 14l6 6 6-6', 16);
+        const title = a.querySelector('.pick-title');
+        for (const lang of ['tr', 'en']) {
+          title.dataset[lang] = (link.dataset[lang] || link.textContent).replace(/\s*→\s*$/, '');
+        }
+        title.textContent = title.dataset[currentLang];
+        a.addEventListener('click', e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          dismiss();
+          // Keep normal anchor navigation and the SPA's existing history handler.
+          const target = document.getElementById(a.hash.slice(1));
+          requestAnimationFrame(() => {
+            if (!target || !target.getClientRects().length) return;
+            const heading = target.querySelector('h2, h1') || target;
+            if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+          });
+        });
+        list.append(a);
+        return a;
+      });
+      let active = -2, lastLanguage = '';
+      const refresh = link => {
+        const index = originals.indexOf(link);
+        if (active === index && lastLanguage === currentLang) return;
+        active = index;
+        lastLanguage = currentLang;
+        choices.forEach((a, j) => {
+          if (j === active) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+        place.textContent = index < 0 ? choices.length + (currentLang === 'tr' ? ' başlık' : ' topics')
+          : choices[index].querySelector('.pick-title').dataset[currentLang];
+        trigger.setAttribute('aria-label', (currentLang === 'tr' ? 'Bölümler, ' : 'Sections, ') + place.textContent);
+      };
+      function restore() {
+        if (dialog.open) return;
+        trigger.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('section-picking');
+      }
+      function dismiss() {
+        if (dialog.open) dialog.close();
+        restore();
+      }
+      trigger.addEventListener('click', () => {
+        if (dialog.open || !narrow.matches) return;
+        scrollRefreshFn();
+        trigger.setAttribute('aria-expanded', 'true');
+        dialog.showModal();
+        document.documentElement.classList.add('section-picking');
+        const current = choices[Math.max(0, active)];
+        current.focus({ preventScroll: true });
+        list.scrollTop = Math.max(0, current.offsetTop - (list.clientHeight - current.offsetHeight) / 2);
+      });
+      close.addEventListener('click', dismiss);
+      dialog.addEventListener('close', restore);
+      dialog.addEventListener('click', e => {
+        if (e.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (e.clientY < box.top || e.clientY > box.bottom) dismiss();
+      });
+      const cancelOnChange = () => { if (dialog.open) dismiss(); };
+      if (narrow.addEventListener) narrow.addEventListener('change', cancelOnChange);
+      window.addEventListener('popstate', cancelOnChange);
+      window.addEventListener('hashchange', cancelOnChange);
+      main.prepend(trigger);
+      main.append(dialog);
+      main.classList.add('mobile-sections');
+      mobilePickers.set(scope, { refresh, trigger });
+      refresh(null);
+    });
   }
 
   function initMobileNav() {
@@ -4613,6 +4743,8 @@ var HL = (() => {
 
   function initScrollProgressAndSpy() {
     const bar = document.getElementById('scrollProgressBar');
+    const topControl = document.getElementById('backToTop');
+    const topArc = topControl && topControl.querySelector('.mobile-return__arc');
     const footer = document.querySelector('.site-footer');
     const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav [data-nav-slug]'));
     let ticking = false;
@@ -4632,10 +4764,16 @@ var HL = (() => {
         bar.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
 
+      if (topControl) {
+        const hide = document.body.dataset.page === 'index' || window.innerWidth >= 1024 || sy < 150;
+        if (topControl.hidden !== hide) topControl.hidden = hide;
+        if (topArc && !hide) topArc.setAttribute('stroke-dashoffset', (100 * (1 - progress)).toFixed(2));
+      }
       const scope = getActiveScope();
+      const picker = window.innerWidth < 1024 && mobilePickers.get(scope);
       const headerEl = document.querySelector('.site-header');
       const navH = headerEl ? headerEl.getBoundingClientRect().height : 76;
-      const spyOffset = navH + 88;
+      const spyOffset = navH + (picker ? picker.trigger.offsetHeight + 12 : 88);
 
       // Subpage sticky jumpnav tracking
       const jumpLinks = Array.from(scope.querySelectorAll('.page-jumpnav a[href^="#"]'));
@@ -4650,6 +4788,7 @@ var HL = (() => {
             activeLink = jumpLinks[i];
           }
         }
+        if (picker) picker.refresh(activeLink);
         jumpLinks.forEach((lnk) => {
           const on = lnk === activeLink;
           lnk.classList.toggle('is-section-active', on);
@@ -4716,6 +4855,7 @@ var HL = (() => {
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
+    if (topControl && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
     scrollRefreshFn = () => {
       lastScrollY = window.scrollY || 0;
       update();
@@ -4840,6 +4980,7 @@ var HL = (() => {
     initHomeKineticStage();
     initGranuleMorph();
     initMobileNav();
+    initMobileSections();
     initSampleForm();
 
     initSectorShowcase();
