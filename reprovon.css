@@ -4160,23 +4160,29 @@ html[data-theme="dark"] .hero__video {
 
 .portal-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr));
   gap: 12px;
 }
 
 .portal-actions .btn {
   min-height: 46px;
   padding-inline: 12px;
+  border: 1px solid var(--line-control);
+  border-radius: 0;
+  background: #101111;
+  color: var(--ink-on-dark);
   white-space: normal;
   text-align: center;
   text-wrap: balance;
 }
 
-@media (max-width: 639px) {
-  .portal-actions {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
+.portal-actions .btn[data-select-topic] {
+  color: #5ED093;
+}
+
+.portal-actions .btn:is(:hover, :focus-visible) {
+  background: #1B211E;
+  border-color: currentColor;
 }
 
 .sample-form {
