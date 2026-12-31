@@ -6518,3 +6518,225 @@ html.has-reveal .reveal-item.is-revealed {
     .rq-form .summary dl > div { font-size: 13.5px; gap: 7px; }
   }
 }
+
+/* Technical data: one table for both the desktop view and mobile cards. */
+.spec-phone-heading,
+.spec-typical,
+#specConditions,
+.spec-switch-label {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  #teknik-tablo {
+    padding-block: 32px;
+  }
+  #teknik-tablo > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "head head" "intro toggle" "values values" "note note";
+    align-items: center;
+    column-gap: 6px;
+  }
+  #teknik-tablo .section-head {
+    display: contents;
+  }
+  #spec-table-h {
+    grid-area: head;
+    margin: 0 0 6px;
+    font-size: clamp(22px, 5vw, 28px);
+    line-height: 1.2;
+    font-weight: 625;
+    letter-spacing: -.02em;
+  }
+  .spec-wide-heading {
+    display: none;
+  }
+  .spec-phone-heading {
+    display: inline;
+  }
+  #teknik-tablo .section-head--asym__copy {
+    grid-area: note;
+    margin-top: 16px;
+  }
+  #teknik-tablo .section-head--asym__copy p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: none;
+    padding-left: 12px;
+  }
+  .spec-typical,
+  .spec-switch-label {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .spec-typical {
+    grid-area: intro;
+    color: var(--ink-muted);
+    font-weight: 520;
+  }
+  #specConditions,
+  .spec-switch-label {
+    grid-area: toggle;
+    cursor: pointer;
+  }
+  #specConditions {
+    display: block;
+    justify-self: end;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    margin: 0;
+    width: 40px;
+    height: 44px;
+  }
+  .spec-switch-label {
+    position: relative;
+    min-height: 44px;
+    padding-right: 42px;
+    color: var(--brand-forest);
+  }
+  .spec-switch-label::before,
+  .spec-switch-label::after {
+    content: "";
+    position: absolute;
+    border-radius: 20px;
+  }
+  .spec-switch-label::before {
+    right: 0;
+    height: 20px;
+    width: 34px;
+    border: 1px solid #74847a;
+  }
+  .spec-switch-label::after {
+    right: 18px;
+    width: 12px;
+    height: 12px;
+    background: var(--ink-muted);
+  }
+  #specConditions:checked + .spec-switch-label::before {
+    border-color: var(--ink-accent);
+    background: var(--ink-accent);
+  }
+  #specConditions:checked + .spec-switch-label::after {
+    transform: translateX(14px);
+    background: var(--bg-primary);
+  }
+  #specConditions:focus-visible + .spec-switch-label {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  #teknik-tablo .spec-table-wrap {
+    grid-area: values;
+    overflow: visible;
+    border: 0;
+  }
+  #specReadings {
+    display: block;
+    min-width: 0;
+  }
+  #specReadings thead {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #specReadings tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+  }
+  #specReadings tbody tr:not(:last-child) {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: baseline;
+    column-gap: 5px;
+    min-height: 103px;
+    padding: 13px 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--line-hairline);
+    border-radius: 7px;
+  }
+  html[data-theme="dark"] #specReadings tbody tr:not(:last-child) {
+    background: var(--surface-cream);
+    border-color: var(--line-strong);
+  }
+  #specReadings tbody td {
+    display: block;
+    text-align: left;
+    border: 0;
+    padding: 0;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--ink-muted);
+    background: transparent;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  #specReadings tbody td:first-child {
+    flex-basis: 100%;
+    min-height: 2.46em;
+    margin-bottom: 12px;
+    font-weight: 510;
+    font-size: 15px;
+    line-height: 1.23;
+    white-space: normal;
+    color: var(--brand-forest);
+  }
+  #specReadings tbody td.is-num {
+    order: 1;
+    font-size: 22px;
+    line-height: 1.15;
+    color: var(--ink-accent);
+    letter-spacing: -.015em;
+  }
+  #specReadings tbody td.is-nowrap {
+    order: 2;
+    font-size: 13px;
+  }
+  #specReadings tbody tr:not(:last-child) td:nth-child(2) {
+    flex-basis: 100%;
+    order: 3;
+    margin-top: 12px;
+    border-top: 1px solid var(--line-hairline);
+    padding-top: 9px;
+  }
+  #specConditions:not(:checked) ~ .spec-table-wrap tbody tr:not(:last-child) td:nth-child(2),
+  #specReadings tbody tr:last-child td.is-nowrap {
+    display: none;
+  }
+  #specReadings tbody tr:last-child {
+    display: block;
+    grid-column: 1 / -1;
+    margin-top: 7px;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 15px;
+  }
+  #specReadings tbody tr:last-child td:first-child {
+    font-weight: 560;
+    min-height: 0;
+    margin-bottom: 4px;
+  }
+  #specReadings tbody td.is-num-wrap {
+    color: var(--ink-accent);
+    font-weight: 540;
+    font-size: 14px;
+    margin-top: 7px;
+  }
+}
+
+@media screen and (max-width: 345px) {
+  #specReadings tbody tr:not(:last-child) {
+    padding: 11px 7px;
+    column-gap: 4px;
+    min-height: 98px;
+  }
+  #specReadings tbody td:first-child { font-size: 14px; }
+  #specReadings tbody td.is-num { font-size: 20px; }
+  #specReadings tbody td:nth-child(2) { font-size: 13px; }
+}

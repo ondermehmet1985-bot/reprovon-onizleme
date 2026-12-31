@@ -21,7 +21,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="reprovon.css?v=fb49aca93edb">
+<link rel="stylesheet" href="reprovon.css?v=f0d47d559bdd">
 <script defer src="reprovon.js?v=cb2551600d1d"></script>
 </head>
 <body data-page="index" data-title-tr="REPROVON · Endüstriyel GPPS Granül Üretimi" data-title-en="REPROVON · Industrial GPPS Granule Manufacturing">
@@ -299,63 +299,66 @@
   <section class="section section--subtle" id="teknik-tablo" aria-labelledby="spec-table-h">
     <div class="wrap">
       <div class="section-head section-head--asym">
-        <h2 id="spec-table-h" data-tr='Üretiminiz için <span class="h-accent">Şeffaf Veri</span>' data-en='Transparent Data <span class="h-accent">for Your Production</span>'>Üretiminiz için <span class="h-accent">Şeffaf Veri</span></h2>
+        <h2 id="spec-table-h"><span class="spec-wide-heading" data-tr='Üretiminiz için <span class="h-accent">Şeffaf Veri</span>' data-en='Transparent Data <span class="h-accent">for Your Production</span>'>Üretiminiz için <span class="h-accent">Şeffaf Veri</span></span><span class="spec-phone-heading" data-tr='rGPPS teknik <span class="h-accent">değerleri</span>' data-en='rGPPS <span class="h-accent">specifications</span>'>rGPPS teknik <span class="h-accent">değerleri</span></span></h2>
         <div class="section-head--asym__copy">
           <p data-tr="Her sevkiyat parti bazlı Analiz Sertifikası (CoA) ile belgelenir; ürün gruplarının Teknik Bilgi Föyü (TDS) belirli dönemlerde güncellenir." data-en="Every shipment is documented with a batch-specific Certificate of Analysis (CoA); product Technical Data Sheets (TDS) are updated periodically.">Her sevkiyat parti bazlı Analiz Sertifikası (CoA) ile belgelenir; ürün gruplarının Teknik Bilgi Föyü (TDS) belirli dönemlerde güncellenir.</p>
         </div>
       </div>
+      <span class="spec-typical" data-tr="Tipik değerler" data-en="Typical values">Tipik değerler</span>
+      <input type="checkbox" id="specConditions" role="switch" aria-controls="specReadings">
+      <label for="specConditions" class="spec-switch-label" data-tr="Test koşulları" data-en="Test conditions">Test koşulları</label>
       <div class="spec-table-wrap">
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th scope="col" data-tr="Parametre" data-en="Property">Parametre</th>
-              <th scope="col" data-tr="Test Koşulu" data-en="Test Condition">Test Koşulu</th>
-              <th scope="col" class="is-nowrap" data-tr="Birim" data-en="Unit">Birim</th>
-              <th scope="col" class="is-num" data-tr="Tipik Değer" data-en="Typical Value">Tipik Değer</th>
+        <table class="spec-table" id="specReadings" aria-labelledby="spec-table-h" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col" data-tr="Parametre" data-en="Property">Parametre</th>
+              <th role="columnheader" scope="col" data-tr="Test Koşulu" data-en="Test Condition">Test Koşulu</th>
+              <th role="columnheader" scope="col" class="is-nowrap" data-tr="Birim" data-en="Unit">Birim</th>
+              <th role="columnheader" scope="col" class="is-num" data-tr="Tipik Değer" data-en="Typical Value">Tipik Değer</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td class="spec-table__grade" data-tr="Erime akış hızı (MFI)" data-en="Melt flow index (MFI)">Erime akış hızı (MFI)</td>
-              <td>200°C / 5 kg</td>
-              <td class="is-nowrap">g/10 min</td>
-              <td class="is-num is-strong">10–25</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td role="cell" class="spec-table__grade" data-tr="Erime akış hızı (MFI)" data-en="Melt flow index (MFI)">Erime akış hızı (MFI)</td>
+              <td role="cell">200°C / 5 kg</td>
+              <td role="cell" class="is-nowrap">g/10 min</td>
+              <td role="cell" class="is-num is-strong">10–25</td>
             </tr>
-            <tr>
-              <td class="spec-table__grade" data-tr="Filtrasyon sınıfı" data-en="Filtration">Filtrasyon sınıfı</td>
-              <td data-tr="Sürekli eriyik filtrasyonu" data-en="Continuous melt filtration">Sürekli eriyik filtrasyonu</td>
-              <td class="is-nowrap">mesh</td>
-              <td class="is-num is-strong">60–100</td>
+            <tr role="row">
+              <td role="cell" class="spec-table__grade" data-tr="Filtrasyon sınıfı" data-en="Filtration">Filtrasyon sınıfı</td>
+              <td role="cell" data-tr="Sürekli eriyik filtrasyonu" data-en="Continuous melt filtration">Sürekli eriyik filtrasyonu</td>
+              <td role="cell" class="is-nowrap">mesh</td>
+              <td role="cell" class="is-num is-strong">60–100</td>
             </tr>
-            <tr>
-              <td class="spec-table__grade" data-tr="Uçucu madde ve nem" data-en="Volatiles &amp; moisture">Uçucu madde ve nem</td>
-              <td data-tr="200 °C’de kütle kaybı" data-en="Loss on drying at 200 °C">200 °C’de kütle kaybı</td>
-              <td class="is-nowrap">%</td>
-              <td class="is-num is-strong" data-tr="&lt;0,50" data-en="&lt;0.50">&lt;0,50</td>
+            <tr role="row">
+              <td role="cell" class="spec-table__grade" data-tr="Uçucu madde ve nem" data-en="Volatiles &amp; moisture">Uçucu madde ve nem</td>
+              <td role="cell" data-tr="200 °C’de kütle kaybı" data-en="Loss on drying at 200 °C">200 °C’de kütle kaybı</td>
+              <td role="cell" class="is-nowrap">%</td>
+              <td role="cell" class="is-num is-strong" data-tr="&lt;0,50" data-en="&lt;0.50">&lt;0,50</td>
             </tr>
-            <tr>
-              <td class="spec-table__grade" data-tr="Kül içeriği" data-en="Ash content">Kül içeriği</td>
-              <td data-tr="Kontrollü yakma testi" data-en="Controlled furnace test">Kontrollü yakma testi</td>
-              <td class="is-nowrap">%</td>
-              <td class="is-num is-strong" data-tr="&lt;0,50" data-en="&lt;0.50">&lt;0,50</td>
+            <tr role="row">
+              <td role="cell" class="spec-table__grade" data-tr="Kül içeriği" data-en="Ash content">Kül içeriği</td>
+              <td role="cell" data-tr="Kontrollü yakma testi" data-en="Controlled furnace test">Kontrollü yakma testi</td>
+              <td role="cell" class="is-nowrap">%</td>
+              <td role="cell" class="is-num is-strong" data-tr="&lt;0,50" data-en="&lt;0.50">&lt;0,50</td>
             </tr>
-            <tr>
-              <td class="spec-table__grade" data-tr="Vicat yumuşama sıcaklığı" data-en="Vicat softening temperature">Vicat yumuşama sıcaklığı</td>
-              <td data-tr="Standart ısıl yöntem" data-en="Standard thermal method">Standart ısıl yöntem</td>
-              <td class="is-nowrap">°C</td>
-              <td class="is-num is-strong">101</td>
+            <tr role="row">
+              <td role="cell" class="spec-table__grade" data-tr="Vicat yumuşama sıcaklığı" data-en="Vicat softening temperature">Vicat yumuşama sıcaklığı</td>
+              <td role="cell" data-tr="Standart ısıl yöntem" data-en="Standard thermal method">Standart ısıl yöntem</td>
+              <td role="cell" class="is-nowrap">°C</td>
+              <td role="cell" class="is-num is-strong">101</td>
             </tr>
-            <tr>
-              <td class="spec-table__grade" data-tr="Charpy darbe dayanımı" data-en="Charpy impact strength">Charpy darbe dayanımı</td>
-              <td data-tr="Mekanik darbe testi" data-en="Mechanical impact test">Mekanik darbe testi</td>
-              <td class="is-nowrap">kJ/m²</td>
-              <td class="is-num is-strong">6–12</td>
+            <tr role="row">
+              <td role="cell" class="spec-table__grade" data-tr="Charpy darbe dayanımı" data-en="Charpy impact strength">Charpy darbe dayanımı</td>
+              <td role="cell" data-tr="Mekanik darbe testi" data-en="Mechanical impact test">Mekanik darbe testi</td>
+              <td role="cell" class="is-nowrap">kJ/m²</td>
+              <td role="cell" class="is-num is-strong">6–12</td>
             </tr>
-            <tr>
-              <td class="spec-table__grade" data-tr="Belgelendirme &amp; İzlenebilirlik" data-en="Documentation &amp; Traceability">Belgelendirme &amp; İzlenebilirlik</td>
-              <td data-tr="Parti bazlı lot takibi" data-en="Batch-level lot tracking">Parti bazlı lot takibi</td>
-              <td class="is-nowrap">—</td>
-              <td class="is-num-wrap is-strong" data-tr="Parti Bazlı CoA · Periyodik TDS" data-en="Batch CoA · Periodic TDS">Parti Bazlı CoA · Periyodik TDS</td>
+            <tr role="row">
+              <td role="cell" class="spec-table__grade" data-tr="Belgelendirme &amp; İzlenebilirlik" data-en="Documentation &amp; Traceability">Belgelendirme &amp; İzlenebilirlik</td>
+              <td role="cell" data-tr="Parti bazlı lot takibi" data-en="Batch-level lot tracking">Parti bazlı lot takibi</td>
+              <td role="cell" class="is-nowrap">—</td>
+              <td role="cell" class="is-num-wrap is-strong" data-tr="Parti Bazlı CoA · Periyodik TDS" data-en="Batch CoA · Periodic TDS">Parti Bazlı CoA · Periyodik TDS</td>
             </tr>
           </tbody>
         </table>
