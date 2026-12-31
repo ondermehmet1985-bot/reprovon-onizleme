@@ -4744,6 +4744,7 @@ var HL = (() => {
   function initScrollProgressAndSpy() {
     const bar = document.getElementById('scrollProgressBar');
     const topControl = document.getElementById('backToTop');
+    const homeQuick = document.getElementById('homeQuick');
     const topArc = topControl && topControl.querySelector('.mobile-return__arc');
     const footer = document.querySelector('.site-footer');
     const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav [data-nav-slug]'));
@@ -4799,6 +4800,9 @@ var HL = (() => {
 
       // Home page section hint on desktop nav (never interferes with subpage .is-active)
       const activePage = (document.body && document.body.dataset.page) || 'index';
+      if (homeQuick && footer && activePage === 'index' && window.innerWidth < 1024) {
+        homeQuick.classList.toggle('at-footer', footer.getBoundingClientRect().top < vh);
+      }
       const navMatchSections = activePage === 'index' ? Array.from(scope.querySelectorAll('[data-nav-match]')) : [];
       let hintSlug = '';
       if (navMatchSections.length) {
@@ -4855,7 +4859,7 @@ var HL = (() => {
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
-    if (topControl && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+    if ((topControl || homeQuick) && 'ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
     scrollRefreshFn = () => {
       lastScrollY = window.scrollY || 0;
       update();
