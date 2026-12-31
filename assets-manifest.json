@@ -1,6 +1,6 @@
 {
   "root": ".",
-  "generated_at": "2026-12-31T07:47:45Z",
+  "generated_at": "2026-12-31T08:38:26Z",
   "checks": {
     "passed": true,
     "page_count": 8,
@@ -58,7 +58,7 @@
     },
     {
       "file": "uygulamalar.html",
-      "bytes": 46597,
+      "bytes": 46621,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -82,7 +82,7 @@
     },
     {
       "file": "kalite-laboratuvar.html",
-      "bytes": 43532,
+      "bytes": 42771,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -102,7 +102,7 @@
     },
     {
       "file": "surdurulebilirlik.html",
-      "bytes": 89655,
+      "bytes": 87137,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -127,7 +127,7 @@
     },
     {
       "file": "hakkimizda.html",
-      "bytes": 36571,
+      "bytes": 36386,
       "local_refs": [
         "assets/client/favicon.svg",
         "assets/client/logo-dark-bg.svg",
@@ -165,7 +165,7 @@
     },
     {
       "file": "spa.html",
-      "bytes": 217664,
+      "bytes": 214187,
       "local_refs": [
         "assets/client/app-decorative.webp",
         "assets/client/app-injection.webp",
@@ -485,8 +485,8 @@
     {
       "path": "reprovon.js",
       "mime": "text/javascript",
-      "bytes": 192079,
-      "sha256": "7e254c232a594238d98d24c189f495eaa43f55690aeaa3c8579ab477ab58d706",
+      "bytes": 191342,
+      "sha256": "80858ab30faac4cf8cce6fd4d97effce6893ab708b68277c14e3206c1c15723d",
       "referenced_by": [
         "hakkimizda.html",
         "iletisim.html",
