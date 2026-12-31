@@ -4745,6 +4745,7 @@ var HL = (() => {
     const bar = document.getElementById('scrollProgressBar');
     const topControl = document.getElementById('backToTop');
     const homeQuick = document.getElementById('homeQuick');
+    const sampleSubmit = topControl && document.querySelector('#sampleForm button[type="submit"]');
     const topArc = topControl && topControl.querySelector('.mobile-return__arc');
     const footer = document.querySelector('.site-footer');
     const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav [data-nav-slug]'));
@@ -4768,6 +4769,18 @@ var HL = (() => {
       if (topControl) {
         const hide = document.body.dataset.page === 'index' || window.innerWidth >= 1024 || sy < 150;
         if (topControl.hidden !== hide) topControl.hidden = hide;
+        if (sampleSubmit) {
+          let nearSubmit = false;
+          if (!hide && document.body.dataset.page === 'iletisim') {
+            const button = topControl.getBoundingClientRect();
+            const submit = sampleSubmit.getBoundingClientRect();
+            const gap = 12;
+            nearSubmit = button.width > 0 && submit.width > 0 &&
+              submit.left < button.right + gap && submit.right > button.left - gap &&
+              submit.top < button.bottom + gap && submit.bottom > button.top - gap;
+          }
+          topControl.classList.toggle('is-near-submit', nearSubmit);
+        }
         if (topArc && !hide) topArc.setAttribute('stroke-dashoffset', (100 * (1 - progress)).toFixed(2));
       }
       const scope = getActiveScope();

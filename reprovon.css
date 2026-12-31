@@ -4491,6 +4491,8 @@ html[data-theme="dark"] .site-footer {
     display: block;
     padding: 0;
     aspect-ratio: 16 / 9;
+    width: 100%;
+    min-height: 0;
     height: auto;
   }
   .hero--video-only .hero__bg {
@@ -6013,8 +6015,10 @@ html.has-reveal .reveal-item.is-revealed {
     .mobile-return__disc { transition: transform .15s ease; }
     .mobile-return:active .mobile-return__disc { transform: scale(.94); }
   }
+  /* Keep the fixed hit area measurable even while the control is hidden. */
   .nav-locked .mobile-return,
-  body:has(.sample-form :is(input, select, textarea):focus) .mobile-return { display: none; }
+  .mobile-return.is-near-submit { visibility: hidden; pointer-events: none; }
+  body:has(.sample-form :is(input, select, textarea):focus) .mobile-return { visibility: hidden; pointer-events: none; }
   body[data-page="index"] .mobile-return,
   .section-picking .mobile-return { display: none; }
   .mobile-sections {
